@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000ue6n",
+  "mag": 5.1,
+  "place": "53 km SSW of Watson Lake, Canada",
+  "time": 1795896813040,
+  "lat": 59.6,
+  "lon": -129.1,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": "green",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue6n"
+ },
+ {
   "id": "us6000ue52",
   "mag": 5.2,
   "place": "169 km N of Hicks Bay, New Zealand",

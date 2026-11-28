@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000ue77",
+  "mag": 5.1,
+  "place": "191 km NW of Tobelo, Indonesia",
+  "time": 1795900465196,
+  "lat": 2.8,
+  "lon": 126.7,
+  "depth": 31,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue77"
+ },
+ {
   "id": "us6000ue72",
   "mag": 5.2,
   "place": "171 km NW of Tobelo, Indonesia",
@@ -985,9 +997,9 @@
  },
  {
   "id": "us7000ty14",
-  "mag": 5.2,
-  "place": "79 km NE of Kuqa, China",
-  "time": 1794586671680,
+  "mag": 5.3,
+  "place": "82 km NE of Kuqa, China",
+  "time": 1794586671762,
   "lat": 42.2,
   "lon": 83.7,
   "depth": 10,

@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000ue72",
+  "mag": 5.2,
+  "place": "171 km NW of Tobelo, Indonesia",
+  "time": 1795899806866,
+  "lat": 2.9,
+  "lon": 127,
+  "depth": 34,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue72"
+ },
+ {
   "id": "us6000ue6n",
   "mag": 5.1,
   "place": "53 km SSW of Watson Lake, Canada",
@@ -987,9 +999,9 @@
   "id": "us7000ty0s",
   "mag": 5.2,
   "place": "West Chile Rise",
-  "time": 1794579167843,
+  "time": 1794579167937,
   "lat": -36.4,
-  "lon": -98,
+  "lon": -97.9,
   "depth": 10,
   "tsunami": 0,
   "alert": null,

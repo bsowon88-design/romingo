@@ -12,6 +12,18 @@
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue77"
  },
  {
+  "id": "us6000ue76",
+  "mag": 5,
+  "place": "174 km NW of Tobelo, Indonesia",
+  "time": 1795900366768,
+  "lat": 2.9,
+  "lon": 126.9,
+  "depth": 36,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue76"
+ },
+ {
   "id": "us6000ue72",
   "mag": 5.2,
   "place": "171 km NW of Tobelo, Indonesia",
@@ -746,8 +758,8 @@
  {
   "id": "us7000tywi",
   "mag": 5.8,
-  "place": "150 km SW of Merizo Village, Guam",
-  "time": 1794968576671,
+  "place": "151 km SSW of Merizo Village, Guam",
+  "time": 1794968576742,
   "lat": 12.1,
   "lon": 143.9,
   "depth": 10,
@@ -986,11 +998,11 @@
  {
   "id": "us7000ty1a",
   "mag": 5.8,
-  "place": "79 km WSW of Changuillo, Peru",
-  "time": 1794588182131,
+  "place": "87 km WSW of Changuillo, Peru",
+  "time": 1794588182810,
   "lat": -15,
-  "lon": -75.9,
-  "depth": 10,
+  "lon": -76,
+  "depth": 14,
   "tsunami": 0,
   "alert": "green",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000ty1a"

@@ -672,6 +672,16 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   body.home.photo .hcr { display: block; position: absolute; right: 12px; bottom: 14px; margin: 0; font-size: 11px; color: rgba(255,255,255,.8); z-index: 6; }
   body.home.photo .hcr .hmb { display: none; }
   @media (max-width: 760px) { body.home.photom .hcr .hpc { display: none; } body.home.photom .hcr .hmb { display: inline; } }
+  /* 상세 페이지 머리글: 본문 바로 아래의 crumb · h1 · lead 를 가운데 정렬 */
+  main.wrap > .crumb { text-align: center; margin: 44px 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+  main.wrap > h1 { text-align: center; margin: 0 0 14px; font-size: 52px; line-height: 1.12; letter-spacing: -0.045em; font-weight: 800; color: #0f2233; }
+  main.wrap > h1 { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  main.wrap > .lead { text-align: center; max-width: 40em; margin: 0 auto 28px; font-size: 16.5px; font-weight: 500; color: #243c4e; }
+  .phead { text-align: center; margin-bottom: 22px; }
+  .phead h1 { font-size: 48px; letter-spacing: -0.045em; font-weight: 800; margin: 10px 0; }
+  .phead .pcat, .phead .ptag { display: inline-block; margin: 0 3px; }
+  @media (max-width: 760px) { .phead h1 { font-size: 30px; } }
+  @media (max-width: 760px) { main.wrap > .crumb { margin-top: 26px; } main.wrap > h1 { font-size: 31px; } main.wrap > .lead { font-size: 14.5px; } }
   /* 맨 위 한 줄 */
   @media (min-width: 1024px) {
     .mast { max-width: none; margin: 0; justify-content: center; gap: 22px; padding: 9px 24px; background: #fff; border-bottom: 1px solid #dfe6ea; }

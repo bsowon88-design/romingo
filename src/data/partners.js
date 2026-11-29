@@ -49,6 +49,16 @@ export const PARTNERS = [
     pros: ['아고다·호텔스닷컴·트립닷컴·부킹닷컴 등 가격을 한 화면에', '찜한 호텔 값이 내려가면 알림', '항공편·렌터카도 같이 비교'],
   },
   {
+    id: 'rakuten', cat: 'stay', name: '라쿠텐 트래블', url: 'https://click.linkprice.com/click.php?m=rakutentr&a=A100710605&l=0000',
+    best: '일본 호텔·료칸을 한국어로 둘러보는 라쿠텐 그룹 여행 사이트',
+    pros: ['일본 전역의 호텔·료칸 예약', '한국어 사이트로 간편하게', '일본 여행을 준비한다면 한 번 더 비교'],
+  },
+  {
+    id: 'nol', cat: 'stay', name: 'NOL (야놀자)', url: 'https://click.linkprice.com/click.php?m=yanolja&a=A100710605&l=0000',
+    best: '국내 숙소부터 해외 여행까지 한 앱에서',
+    pros: ['국내 숙소·레저·티켓 예약', '해외 숙소·항공도 함께', '앱 하나로 여행 준비'],
+  },
+  {
     id: 'ttang', cat: 'flight', name: '땡처리닷컴', url: 'https://click.linkprice.com/click.php?m=072com&a=A100710605&l=0000',
     best: '출발이 임박한 특가 항공권을 가장 먼저 만나는 곳',
     pros: ['땡처리 전문 여행사 (마감 임박 특가)', '항공권·호텔·패키지·입장권·여행자 보험까지', '회원가입 없이도 예약 가능'],

@@ -10,7 +10,7 @@ import { GUIDES, guideByCity } from '../data/guides.js';
 import { popularCities } from '../data/popular.js';
 import { cityBySlug } from '../data/cities.js';
 import PhotoCredit from '../components/PhotoCredit.astro';
-import { cityPhoto } from '../data/photos.js';
+import { cityPhoto, countryPhoto } from '../data/photos.js';
 import Icon from '../components/Icon.astro';
 import HeroStack from '../components/HeroStack.astro';
 import VideoRow from '../components/VideoRow.astro';
@@ -41,7 +41,8 @@ const G_GROUPS = [
   ['유럽', ['france', 'uk', 'italy', 'spain', 'greece', 'czechia', 'switzerland', 'germany', 'turkiye']],
   ['미주', ['usa', 'canada', 'mexico']],
 ];
-const gGroups = G_GROUPS.map(([label, cs]) => ({ label, list: guides.filter((c) => cs.includes(c.country)) }));
+const G_PHOTO = { 일본: 'japan', 동남아: 'vietnam', '중국·대만·홍콩': 'hongkong', '괌·하와이·대양주': 'australia', 유럽: 'switzerland', 미주: 'usa' };
+const gGroups = G_GROUPS.map(([label, cs]) => ({ label, list: guides.filter((c) => cs.includes(c.country)), ph: countryPhoto(G_PHOTO[label]) }));
 const gUsed = new Set(G_GROUPS.flatMap(([, cs]) => cs));
 const gEtc = guides.filter((c) => !gUsed.has(c.country));
 if (gEtc.length) gGroups.push({ label: '그 밖의 아시아', list: gEtc });
@@ -152,9 +153,9 @@ const QUICK = [
   )}
 
   <section class="core" aria-label="트립베리 핵심 기능">
-    <a href="/find/"><span class="ctx"><b>나에게 맞는 여행지 찾기</b><small>여행 시기·비행시간·여행 스타일로 찾는 여행지</small></span><i>→</i></a>
-    <a href="/compare/"><span class="ctx"><b>여행지 비교</b><small>다낭 vs 나트랑, 어디가 더 좋을까?</small></span><i>→</i></a>
-    <a href="/my/"><span class="ctx"><b>나의 여행</b><small>D-day·안전·날씨·준비물을 한눈에</small></span><i>→</i></a>
+    <a class="ct c1" href="/find/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span class="ctx"><b>나에게 맞는 여행지 찾기</b><small>여행 시기·비행시간·여행 스타일로 찾는 여행지</small></span></a>
+    <a class="ct c2" href="/compare/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15m-4-4l4 4-4 4M20 16H5m4 4l-4-4 4-4"/></svg><span class="ctx"><b>여행지 비교</b><small>다낭 vs 나트랑, 어디가 더 좋을까?</small></span></a>
+    <a class="ct c3" href="/my/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg><span class="ctx"><b>나의 여행</b><small>D-day·안전·날씨·준비물을 한눈에</small></span></a>
   </section>
 
   <div class="lower">
@@ -195,9 +196,12 @@ const QUICK = [
       <div class="gcols">
         {gGroups.filter((g) => g.list.length > 0).map((g) => (
           <div class="gcol">
-            <p class="gk"><b>{g.label}</b><span>{g.list.length}</span></p>
+            <a class="gph" href="/guide/" aria-label={`${g.label} 여행가이드`}>
+              {g.ph ? <img src={g.ph.src(640, 400)} srcset={g.ph.srcset(640, 400)} alt={g.label} loading="lazy" style={`background:${g.ph.color}`} /> : <span class="gph0"></span>}
+              <span class="gphn"><b>{g.label}</b><em>{g.list.length}개 도시</em></span>
+            </a>
             <ul>{g.list.slice(0, 6).map((x) => <li><a href={`/guide/${x.slug}/`}>{x.ko}</a></li>)}</ul>
-            {g.list.length > 6 && <a class="gm" href="/guide/">+{g.list.length - 6}곳 더 보기</a>}
+            {g.list.length > 6 && <a class="gm" href="/guide/">+{g.list.length - 6}곳 더 보기 →</a>}
           </div>
         ))}
       </div>
@@ -363,6 +367,37 @@ const QUICK = [
     .gtabs button[aria-selected='true'] small { color: #fde3d6; }
     .gpage { display: inline-block; margin-top: 12px; color: var(--sea); font-weight: 700; text-decoration: none; font-size: 14px; }
   }
+  /* 여행가이드: 지역 사진 카드 */
+  .gcols { gap: 28px 24px !important; }
+  .gcol { padding: 0 !important; border: 1px solid #dbe6ec !important; border-radius: 8px !important; overflow: hidden; background: #fff; }
+  .gph { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #173B56; }
+  .gph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+  .gph:hover img { transform: scale(1.05); }
+  .gph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,30,48,.72), rgba(10,30,48,0) 60%); }
+  .gphn { position: absolute; left: 16px; right: 16px; bottom: 12px; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; color: #fff; }
+  .gphn b { font-size: 22px; letter-spacing: -0.04em; color: #fff; }
+  .gphn em { font-style: normal; font-size: 13px; font-weight: 600; opacity: .9; }
+  .gcol ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; padding: 10px 16px 2px !important; }
+  .gcol li a { padding: 9px 2px !important; font-size: 15px !important; border-bottom: 1px solid #e6eef2 !important; }
+  .gcol .gm { display: block; padding: 8px 16px 14px; font-size: 13.5px; font-weight: 700; color: #2684A8; text-decoration: none; }
+  /* 핵심 기능 3칸: 은은한 색 + 선 아이콘 */
+  .core::before { background: transparent !important; }
+  .core { gap: 18px !important; padding: 8px 0 0 !important; margin-top: 40px !important; }
+  .core a.ct { border: 0 !important; border-radius: 8px !important; padding: 24px 22px !important; align-items: flex-start; flex-direction: column; gap: 18px; }
+  .core .c1 { background: #EAF4F9; } .core .c2 { background: #FDF1E9; } .core .c3 { background: #E9F5F1; }
+  .core svg { width: 34px; height: 34px; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .core .c1 svg { stroke: #2684A8; } .core .c2 svg { stroke: #E8794A; } .core .c3 svg { stroke: #1F8A70; }
+  .core a.ct b { font-size: 20px; color: #173B56; }
+  @media (max-width: 1023px) { .core a.ct { padding: 18px 18px !important; flex-direction: row; align-items: center; } .core a.ct:nth-of-type(n) { border-top: 0 !important; } }
+  /* 안전 정보: 진한 네이비 칸 */
+  .sbox { background: #173B56 !important; border: 0 !important; border-radius: 8px !important; padding: 24px !important; color: #fff; }
+  .sbox p, .sbox b, .sbox .muted { color: #fff !important; }
+  .sbox .muted { opacity: .8; }
+  .sbox * { color: #fff !important; }
+  .qlist, .qlist li, .qrow { border-color: #e1e9ee !important; }
+  .sbox .btn { background: #fff !important; color: #173B56 !important; border: 0 !important; }
+  .sbox .btn.ghost { background: transparent !important; color: #fff !important; border: 1px solid rgba(255,255,255,.6) !important; }
+  @media (max-width: 760px) { .gcols { grid-template-columns: 1fr !important; } }
   .gidx { margin-top: 8px; }
   .sh2 { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--edge); margin: 44px 0 6px; }
   .sh2 h2 { margin: 0 !important; padding-bottom: 8px !important; border-bottom: 0 !important; }

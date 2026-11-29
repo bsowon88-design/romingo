@@ -68,6 +68,7 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
       {FILTERS.map(([k, l, n, cls], i) => <button type="button" data-lv={k} class:list={[{ on: i === 0 }]}><i class={`dot ${cls}`}></i>{l} <small>{n}</small></button>)}
     </div>
     <p class="muted lvn">국가 내 최고 경보 단계 기준이에요. 일부 지역에만 내려진 경보는 카드에 “일부 지역”으로 표시하니, 국가 페이지에서 해당 지역을 확인하세요. 입국 정보는 한국 일반 여권·관광 목적 기준이고 2026-11-25에 확인한 내용이에요. 규칙은 바뀔 수 있으니 출발 전 공식 안내를 확인하세요. 경보가 없다고 해서 안전을 보장하는 것은 아니에요. 카드의 환율 숫자는 한국은행 기록에서 가장 오래된 날(약 한 달 전)과 최근 값을 비교한 변동률이고, +는 그 통화를 사는 데 필요한 원화가 늘었다는 뜻이에요.</p>
+    <p class="tlinks"><a href="/visa-free/">비자 없이 갈 수 있는 곳</a><a href="/first-trip/">처음 해외여행 가기 좋은 곳</a><a href="/compare/country/">두 나라 비교하기</a></p>
     {guides.length > 0 && <a class="gall" href="/guide/">도시별 여행가이드 {guides.length}곳 보기 <span>→</span></a>}
   </section>
   <section class="blk cmapsec" id="cmapsec" hidden>
@@ -220,6 +221,8 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
 </script>
 
 <style>
+  .tlinks { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0 0; font-size: 14px; font-weight: 800; }
+  .tlinks a { color: #2684A8; text-decoration: none; border-bottom: 2px solid #2684A8; padding-bottom: 1px; }
   .gl { font-weight: 800; font-size: 14px; margin-right: 4px; }
   .lvf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .lvf button { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; font-weight: 700; background: #fff; border: 1px solid var(--edge); padding: 7px 13px; cursor: pointer; color: var(--ink); }

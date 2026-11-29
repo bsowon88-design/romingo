@@ -6,7 +6,7 @@ import { bySlug, flagOf } from '../data/countries.js';
 import Flag from './Flag.astro';
 const { order = [] } = Astro.props;
 const seen = new Set();
-const keys = [...new Set([...order.filter((k) => VIDEOS[k]), ...Object.keys(VIDEOS)])].filter((k) => !seen.has(VIDEOS[k].id) && seen.add(VIDEOS[k].id)).slice(0, 8);
+const keys = [...new Set([...order.filter((k) => VIDEOS[k]), ...Object.keys(VIDEOS)])].filter((k) => !seen.has(VIDEOS[k].id) && seen.add(VIDEOS[k].id)).slice(0, 9);
 const list = keys.map((k) => ({ k, v: VIDEOS[k], c: cityBySlug[k] })).filter((x) => x.c);
 ---
 {list.length > 0 && (
@@ -59,6 +59,11 @@ const list = keys.map((k) => ({ k, v: VIDEOS[k], c: cityBySlug[k] })).filter((x)
   .vr-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .vt { display: flex; flex-direction: column; gap: 8px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: inherit; }
   .vt[hidden] { display: none; }
+  /* 첫 영상은 크게(2칸×2줄), 나머지는 작게 */
+  .vr-g { grid-auto-flow: dense; }
+  .vr-g .vt:first-child { grid-column: span 2; grid-row: span 2; }
+  .vr-g .vt:first-child .vt-img { aspect-ratio: auto; flex: 1; min-height: 200px; }
+  .vr-g .vt:first-child .vt-n { font-size: 19px; }
   .vt-img { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0f2233; }
   .vt-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
   .vt-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 50%, rgba(0,0,0,.35)); }
@@ -77,6 +82,8 @@ const list = keys.map((k) => ({ k, v: VIDEOS[k], c: cityBySlug[k] })).filter((x)
     .vr-g { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin: 0 -18px; padding: 0 18px 4px; scrollbar-width: none; }
     .vr-g::-webkit-scrollbar { display: none; }
     .vt { flex: 0 0 72%; scroll-snap-align: start; }
+    .vr-g .vt:first-child { grid-column: auto; grid-row: auto; flex-basis: 86%; }
+    .vr-g .vt:first-child .vt-img { aspect-ratio: 16 / 9; flex: none; min-height: 0; }
     .vt-n span { display: none; }
   }
 </style>

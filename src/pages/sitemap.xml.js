@@ -25,6 +25,8 @@ export function GET() {
     ...PREP_GUIDES.map((g) => [`/prep/${g.slug}/`, new Date(g.date).toISOString()]),
     ['/compare/', null],
     ['/compare/country/', null],
+    ['/visa-free/', null],
+    ['/first-trip/', null],
     ...COUNTRY_PAIRS.map(([a, b]) => [`/compare/country/${a}-vs-${b}/`, null]),
     ...PAIRS.map(([a, b]) => [`/compare/${a}-vs-${b}/`, null]),
     ['/popular/', now],

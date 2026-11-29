@@ -1,0 +1,115 @@
+---
+// 비자 없이 갈 수 있는 곳 모음 — 입국 방식(무비자·사전 허가·비자 필요)별 나라 목록
+import Base from '../../layouts/Base.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import Flag from '../../components/Flag.astro';
+import { countryCards, ALARM_KO } from '../../data/load.js';
+import { ENTRY, ENTRY_CHECKED, MOFA_URL } from '../../data/entry.js';
+import { flagOf, GROUP_OF } from '../../data/countries.js';
+import { CC_DATA } from '../../data/ctrycompare.js';
+
+const days = (s) => { const m = String(s).match(/(\d+)\s*(일|개월)/); return m ? +m[1] * (m[2] === '개월' ? 30 : 1) : 0; };
+const row = (c) => {
+  const e = ENTRY[c.slug];
+  const d = CC_DATA[c.slug];
+  const must = (e.items || []).filter((x) => x.need === 'must').map((x) => x.t.replace(/ \(.*\)$/, ''));
+  return { c, e, d, must, until: e.until ? `${+e.until.slice(5, 7)}/${+e.until.slice(8, 10)}까지 한시` : '' };
+};
+const all = countryCards.filter((c) => ENTRY[c.slug]).map(row);
+const kindOf = (r) => r.e.kind;
+const byStay = (list) => {
+  const g = new Map();
+  for (const r of list) { const k = r.e.stay; if (!g.has(k)) g.set(k, []); g.get(k).push(r); }
+  return [...g.entries()].sort((a, b) => days(b[0]) - days(a[0]));
+};
+const free = all.filter((r) => kindOf(r) === 'free');
+const auth = all.filter((r) => kindOf(r) === 'auth');
+const visa = all.filter((r) => kindOf(r) === 'visa');
+const none = countryCards.filter((c) => !ENTRY[c.slug]);
+const SECS = [
+  ['free', '무비자로 들어갈 수 있는 곳', '여권만 있으면 입국할 수 있어요. 머무를 수 있는 기간별로 묶었어요.', byStay(free), free.length],
+  ['auth', '무비자지만 사전 허가가 필요한 곳', '비자는 없어도 출발 전에 온라인으로 전자 여행 허가를 받아야 해요.', byStay(auth), auth.length],
+  ['visa', '비자가 필요한 곳', '도착비자나 전자비자를 받아야 해요. 출발 전에 방법을 확인하세요.', byStay(visa), visa.length],
+];
+const al = (d) => (d.al ? { t: `${d.al.part ? '일부 지역 ' : ''}${d.al.lv}단계 ${d.al.label}`, cls: d.al.cls } : { t: '여행경보 없음', cls: 'm0' });
+---
+<Base band="p-fujisakura" blocks={true} title="비자 없이 갈 수 있는 해외여행지 - 한국 여권 무비자·사전 허가·비자 필요 나라 모음" desc={`한국 일반 여권으로 비자 없이 갈 수 있는 나라 ${free.length}곳과 사전 허가·비자가 필요한 나라를 체류 기간별로 정리했어요. ${ENTRY_CHECKED} 확인 기준이에요.`}>
+  <PageBanner name="country">
+    <p class="crumb"><a href="/">홈</a> › <a href="/country/">나라별</a> › 비자 없이 갈 수 있는 곳</p>
+    <h1>비자 없이 갈 수 있는 곳</h1>
+    <p class="lead">한국 일반 여권 · 관광 목적 기준으로 입국 방식과 머무를 수 있는 기간을 나라별로 정리</p>
+  </PageBanner>
+
+  <section class="blk vfsum">
+    <div><b>{free.length}</b><span>무비자</span></div>
+    <div><b>{auth.length}</b><span>사전 허가 필요</span></div>
+    <div><b>{visa.length}</b><span>비자 필요</span></div>
+  </section>
+
+  {SECS.map(([key, title, note, groups, n]) => n > 0 && (
+    <section class="blk vfsec" id={key}>
+      <h2 class="rh">{title} <small>{n}곳</small></h2>
+      <p class="muted vfn">{note}</p>
+      {groups.map(([stay, rows]) => (
+        <div class="vfg">
+          <h3>{stay}</h3>
+          <ul class="vfl">
+            {rows.map((r) => {
+              const a = al(r.d);
+              return (
+                <li>
+                  <a class="vfr" href={`/country/${r.c.slug}/info/`}>
+                    <span class="vfn1"><Flag iso={flagOf(r.c)} size={24} alt="" /><b>{r.c.ko}</b></span>
+                    <span class="vfm">
+                      {r.until && <em class="vfu">{r.until}</em>}
+                      {r.must.length > 0 && <span>출발 전 꼭: {r.must.join(' · ')}</span>}
+                      {r.d.fl && <span class="vff">비행 {r.d.fl}</span>}
+                    </span>
+                    <span class={`mchip ${a.cls}`}>{a.t}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </section>
+  ))}
+
+  {none.length > 0 && (
+    <section class="blk vfsec">
+      <h2 class="rh">입국 정보를 확인 중인 곳 <small>{none.length}곳</small></h2>
+      <p class="muted vfn">{none.map((c) => c.ko).join(' · ')} — 정리가 끝나기 전까지는 <a href={MOFA_URL} target="_blank" rel="noopener">외교부 해외안전여행</a>에서 확인하세요.</p>
+    </section>
+  )}
+
+  <p class="muted lvn">한국 일반 여권·관광 목적 기준이고 {ENTRY_CHECKED}에 공식 사이트·외교부·각국 정부 발표로 확인한 내용이에요. 입국 규칙은 바뀔 수 있으니 출발 전에 공식 안내를 확인하세요. 한시 무비자는 표시한 날짜까지만 적용돼요. 여행경보 칩은 외교부 발표 기준이고, 경보가 없다고 해서 안전을 보장하는 것은 아니에요. 한국 여권 외에는 적용되지 않을 수 있어요.</p>
+  <p><a class="btn ghost" href="/country/">나라별 여행 정보 보기</a> <a class="btn ghost" href="/first-trip/">처음 해외여행 가기 좋은 곳</a></p>
+</Base>
+
+<style>
+  .vfsum { display: flex; justify-content: center; margin-bottom: 8px; }
+  .vfsum div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 34px; border-left: 1px solid #dfe7ec; }
+  .vfsum div:first-child { border-left: 0; }
+  .vfsum b { font-size: 30px; letter-spacing: -0.03em; color: #173B56; }
+  .vfsum span { font-size: 12.5px; color: var(--sub); font-weight: 600; }
+  .rh { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; padding-bottom: 10px; border-bottom: 2px solid #173B56; font-size: 24px; letter-spacing: -0.02em; }
+  .rh small { font-size: 13px; font-weight: 700; color: var(--sub); }
+  .vfn { margin: 8px 0 0; font-size: 14px; }
+  .vfg { margin-top: 22px; }
+  .vfg h3 { margin: 0 0 4px; font-size: 16px; color: #2684A8; font-weight: 800; }
+  .vfl { list-style: none; margin: 0; padding: 0; }
+  .vfr { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 2px; border-bottom: 1px solid #edf2f5; text-decoration: none; color: #173B56; }
+  .vfr:hover { background: #F7FAFC; }
+  .vfn1 { display: flex; align-items: center; gap: 10px; font-size: 17px; }
+  .vfm { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13.5px; color: #243c4e; }
+  .vfu { font-style: normal; font-weight: 800; color: #b8610c; }
+  .vff { color: var(--sub); }
+  .lvn { font-size: 12.5px; margin: 24px 0 0; }
+  @media (max-width: 640px) {
+    .vfr { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
+    .vfm { grid-column: 1 / -1; order: 3; }
+    .vfsum div { padding: 4px 16px; }
+    .vfsum b { font-size: 24px; }
+  }
+</style>

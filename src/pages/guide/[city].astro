@@ -102,7 +102,7 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
   </div></section>
 
   <section class="gsec"><div class="gl"><h2 id="airport">공항에서 시내 가기</h2>{sph(1) && <figure class="gfig"><img src={sph(1).src(720, 540)} srcset={sph(1).srcset(720, 540)} alt={sph(1).alt || city.ko} loading="lazy" style={`background:${sph(1).color}`} /><PhotoCredit p={sph(1)} /></figure>}</div><div class="gr">
-  <ul class="card list">{[...g.airport, ...(AX.add || [])].map((x) => <li>{x}</li>)}</ul>
+  <ul class="card list">{[...g.airport.filter((x) => !(AX.drop || []).some((d) => x.includes(d))), ...(AX.add || [])].map((x) => <li>{x}</li>)}</ul>
   {AX.night && <div class="card night"><b>밤늦게 도착한다면</b><ul class="list">{AX.night.map((x) => <li>{x}</li>)}</ul></div>}
   <a class="agoda" href={ttangSearch(city.ko)} target="_blank" rel="sponsored nofollow noopener">
     <b>땡처리닷컴에서 {city.ko} 특가 항공·패키지 보기</b><small>출발이 가까운 마감 특가</small><em>광고</em><i>↗</i>

@@ -52,11 +52,12 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
       <button type="button" data-rg="all" class="on">전체 <small>{countryCards.length}</small></button>
       {GROUPS.map(([k, l]) => <button type="button" data-rg={k}>{l} <small>{grpCount[k]}</small></button>)}
     </div>
+    <div class="vtog" role="group" aria-label="보기 방식"><button type="button" id="v-card" class="on">카드로 보기</button><button type="button" id="v-list">리스트로 보기</button></div>
     <div class="lvf" role="group" aria-label="외교부 여행경보 단계로 거르기">
       <span class="gl">외교부 여행경보</span>
       {FILTERS.map(([k, l, n, cls], i) => <button type="button" data-lv={k} class:list={[{ on: i === 0 }]}><i class={`dot ${cls}`}></i>{l} <small>{n}</small></button>)}
     </div>
-    <p class="muted lvn">국가 내 최고 경보 단계 기준이에요. 일부 지역에만 내려진 경보는 카드에 “일부 지역”으로 표시하니, 국가 페이지에서 해당 지역을 확인하세요. 경보가 없다고 해서 안전을 보장하는 것은 아니에요.</p>
+    <p class="muted lvn">국가 내 최고 경보 단계 기준이에요. 일부 지역에만 내려진 경보는 카드에 “일부 지역”으로 표시하니, 국가 페이지에서 해당 지역을 확인하세요. 입국 정보는 한국 일반 여권·관광 목적 기준이고 2026-11-25에 확인한 내용이에요. 규칙은 바뀔 수 있으니 출발 전 공식 안내를 확인하세요. 경보가 없다고 해서 안전을 보장하는 것은 아니에요.</p>
     {guides.length > 0 && <a class="gall" href="/guide/">도시별 여행가이드 {guides.length}곳 보기 <span>→</span></a>}
   </section>
   <div id="hl">
@@ -136,6 +137,10 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
     f = f.includes(s) ? f.filter((x) => x !== s) : [s, ...f];
     wr('tb-fav-c', f.slice(0, 30)); paint();
   });
+  const vc = document.getElementById('v-card'), vl = document.getElementById('v-list');
+  function view(list: boolean) { document.body.classList.toggle('cl', list); vc?.classList.toggle('on', !list); vl?.classList.toggle('on', list); try { localStorage.setItem('tb-cview', list ? 'list' : 'card'); } catch {} }
+  vc?.addEventListener('click', () => view(false)); vl?.addEventListener('click', () => view(true));
+  try { if (localStorage.getItem('tb-cview') === 'list') view(true); } catch {}
   paint();
   document.getElementById('n3more')?.addEventListener('click', (e) => { document.getElementById('n3')?.classList.add('open'); (e.currentTarget as HTMLElement).hidden = true; });
 </script>
@@ -154,6 +159,15 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
   .gall { display: inline-flex; gap: 8px; margin-top: 14px; padding: 9px 16px; background: #0f2233; color: #fff; text-decoration: none; font-weight: 800; font-size: 14px; }
   .gall:hover { background: var(--emerald-d); }
   .cw[hidden], .rsec[hidden] { display: none; }
+  .vtog { display: inline-flex; margin: 0 0 12px; border: 1px solid var(--edge); border-radius: 999px !important; overflow: hidden; }
+  .vtog button { font: inherit; font-size: 13.5px; font-weight: 700; padding: 7px 15px; background: #fff; border: 0; cursor: pointer; color: var(--ink); }
+  .vtog button.on { background: #0f2233; color: #fff; }
+  :global(body.cl) .rsec .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  :global(body.cl) .rsec :global(.ccard) { flex-direction: row; }
+  :global(body.cl) .rsec :global(.ctop) { flex: 0 0 38%; aspect-ratio: auto; min-height: 120px; }
+  :global(body.cl) .rsec :global(.cbody) { flex: 1; min-width: 0; justify-content: center; }
+  :global(body.cl) .rsec .favc { top: 8px; left: 8px; right: auto; width: 28px; height: 28px; font-size: 15px; }
+  @media (max-width: 760px) { :global(body.cl) .rsec .cgrid { grid-template-columns: 1fr; } :global(body.cl) .rsec :global(.ctop) { flex-basis: 40%; min-height: 104px; } }
   .cw, .cx { position: relative; }
   .favc { position: absolute; top: 10px; right: 10px; z-index: 3; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; font-size: 18px; line-height: 1; color: #0f2233; background: rgba(255,255,255,.92); border: 0; border-radius: 50% !important; cursor: pointer; box-shadow: 0 1px 4px rgba(15,34,51,.25); }
   .favc.on { color: #e5484d; }

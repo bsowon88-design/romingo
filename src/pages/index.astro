@@ -21,7 +21,7 @@ import '../components/kr/kr.css';
 import { festWeekend, festNow, festSoon } from '../data/domestic.js';
 
 // 인기 여행지 (처음에 보이는 카드)
-const POP = ['japan', 'taiwan', 'vietnam', 'thailand', 'china'];
+const POP = ['japan', 'vietnam', 'thailand', 'taiwan', 'china', 'philippines', 'singapore', 'france'];
 const warn = countryCards.filter((c) => c.st.level !== 'calm');
 
 
@@ -54,6 +54,15 @@ const popCards = popTop.map((r) => ({ r, c: r.city ? cityBySlug[r.city] : null }
 const ed = popTop.map((r) => ({ r, c: r.city ? cityBySlug[r.city] : null })).map((x) => ({ ...x, ph: x.c ? cityPhoto(x.c.slug) : null })).filter((x) => x.ph && x.c).slice(0, 10);
 const edHref = (c) => (guideByCity[c.slug] ? `/guide/${c.slug}/` : `/weather/${c.slug}/${nowM}/`);
 const edNote = (r) => (r.change != null && Math.abs(r.change) >= 5 ? `지난주보다 출발편이 ${Math.abs(r.change)}% ${r.change > 0 ? '늘었어요' : '줄었어요'}.` : '인천·김포·김해·제주 출발 운항편 기준이에요.');
+const SEASON_NOW = nowM >= 3 && nowM <= 5 ? 'spring' : nowM >= 6 && nowM <= 8 ? 'summer' : nowM >= 9 && nowM <= 11 ? 'autumn' : 'winter';
+const SEA4 = [
+  { k: 'spring', ko: '봄', alt: '벚꽃과 붉은 탑', sub: '벚꽃 시즌 가기 좋은 곳', href: '/weather/' },
+  { k: 'summer', ko: '여름', alt: '해 질 녘 바닷가', sub: '바다와 휴양지', href: '/weather/' },
+  { k: 'autumn', ko: '가을', alt: '가을 단풍과 성', sub: '단풍과 선선한 도시', href: '/weather/' },
+  { k: 'winter', ko: '겨울', alt: '눈 덮인 마을', sub: '눈 여행지 찾기', href: '/find/?st=snow' },
+].map((x) => ({ ...x, cur: x.k === SEASON_NOW }));
+// 나의 여행 한 줄용 도시 이름
+const CITY_KO = Object.fromEntries(CITIES.map((c) => [c.slug, c.ko]));
 // 홈 아이콘 줄 — [주소, 이름, 설명, 아이콘, 색]
 const QUICK = [
   ['/find/', '여행지 찾기', '시기·스타일로 찾기'],
@@ -106,13 +115,17 @@ const QUICK = [
   </nav>
 
 
+  <a class="mytrip" id="mytrip" href="/my/" hidden></a>
+
+  <BestNow />
+
   {ed.length >= 4 && (
-    <section class="ed" aria-label="이번 주 인기 도시">
+    <section class="ed" aria-label="이번 주 출발 항공편이 많은 도시">
       <div class="ed-l">
         {ed.slice(1, 3).map(({ r, c, ph }, i) => (
           <a class="ec" href={edHref(c)}>
             <span class="ecimg hasbg"><img class="bgimg" src={ph.src(560, 380)} alt={r.ko} loading="lazy" /><PhotoCredit p={ph} link={false} /></span>
-            <span class="eck">인기 도시 · {i + 2}위</span>
+            <span class="eck">출발 항공편 {i + 2}위</span>
             <b class="ect">{r.ko}, 이번 주 출발 {r.flights}편</b>
             <span class="ecb">{edNote(r)}</span>
             <span class="ecs">자료 · 인천국제공항공사</span>
@@ -122,17 +135,14 @@ const QUICK = [
       <div class="ed-c">
         <a class="ec lead1" href={edHref(ed[0].c)}>
           <span class="ecimg hasbg"><img class="bgimg" src={ed[0].ph.src(1000, 640)} alt={ed[0].r.ko} loading="eager" /><PhotoCredit p={ed[0].ph} link={false} /></span>
-          <span class="eck">인기 도시 1위</span>
-          <b class="ect">{ed[0].r.ko}, 이번 주 가장 많이 떠난 도시</b>
+          <span class="eck">출발 항공편 1위</span>
+          <b class="ect">{ed[0].r.ko}, 이번 주 출발 항공편이 가장 많아요</b>
           <span class="ecb">출발 {ed[0].r.flights}편. {edNote(ed[0].r)}</span>
-          <span class="ecs">자료 · 인천국제공항공사 · 한국공항공사</span>
-        </a>
-        <a class="ec wide" href="/safety/">
-          <span class="ecw"><span class="eck">안전 정보</span><b class="ect">{activeDisasters.length ? `지금 주의·위험 단계 재난 경보 ${activeDisasters.length}건` : '지금 주의·위험 단계의 국제 재난 경보는 없어요'}</b><span class="ecb">외교부 여행경보, 재난 경보, 실시간 지진을 한곳에서 확인하세요.</span></span>
+          <span class="ecs">자료 · 인천국제공항공사 · 한국공항공사 · 항공편 수는 실제 이용객 수와 다를 수 있어요</span>
         </a>
       </div>
       <div class="ed-r">
-        <p class="edk">이번 주 순위 <a href="/popular/">전체 →</a></p>
+        <p class="edk">이번 주 출발 항공편 순위 <a href="/popular/">전체 →</a></p>
         {ed.slice(3, 10).map(({ r, c, ph }, i) => (
           <a class="er" href={edHref(c)}>
             <span class="ert"><span class="eck">{i + 4}위</span><b>{r.ko} · 출발 {r.flights}편</b></span>
@@ -143,35 +153,23 @@ const QUICK = [
     </section>
   )}
 
-  {[11, 12, 1, 2].includes(+new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date())) && (
-    <section class="wint" aria-label="겨울 여행">
-      <div class="wint-h"><h2>이번 겨울, 눈과 불빛을 찾아서</h2><a href="/find/?st=snow">겨울·눈 여행지 찾기 →</a></div>
-      <div class="wint-g">
-        <a class="wa" href="/find/?st=snow"><img src="/bg/winter-a.webp" alt="눈 덮인 알프스 마을" loading="lazy" /><span><b>눈 덮인 마을</b><small>겨울에 가기 좋은 곳 보기</small></span><i class="cr">Photo · Patrick Robert Doyle / Unsplash</i></a>
-        <a class="wb" href="/weather/"><img src="/bg/winter-b.webp" alt="겨울 밤의 알프스 마을" loading="lazy" /><span><b>겨울 밤 풍경</b><small>월별 날씨 비교</small></span><i class="cr">Photo · Miguel Joya / Unsplash</i></a>
-        <a class="wc" href="/guide/"><img src="/bg/winter-c.webp" alt="유럽 크리스마스 마켓" loading="lazy" /><span><b>크리스마스 마켓</b><small>도시별 여행가이드</small></span><i class="cr">Photo · Krisztian Tabori / Unsplash</i></a>
-      </div>
-    </section>
-  )}
-
-  <section class="sea4" aria-label="계절별 여행">
-    <div class="wint-h"><h2>계절 따라 떠나는 여행</h2><a href="/weather/">월별 날씨 보기 →</a></div>
-    <div class="sea4-g">
-      <a href="/weather/"><img src="/bg/h-spring.webp" alt="벚꽃과 붉은 탑" loading="lazy" /><span><b>봄</b><small>벚꽃 시즌 가기 좋은 곳</small></span></a>
-      <a href="/weather/"><img src="/bg/h-summer.webp" alt="해 질 녘 바닷가" loading="lazy" /><span><b>여름</b><small>바다와 휴양지</small></span></a>
-      <a href="/weather/"><img src="/bg/h-autumn.webp" alt="가을 단풍과 성" loading="lazy" /><span><b>가을</b><small>단풍과 선선한 도시</small></span></a>
-      <a href="/weather/"><img src="/bg/h-winter.webp" alt="눈 덮인 마을" loading="lazy" /><span><b>겨울</b><small>눈과 온천 여행</small></span></a>
-    </div>
-  </section>
-
   <section class="core" aria-label="트립베리 핵심 기능">
     <a class="ct c1" href="/find/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span class="ctx"><b>나에게 맞는 여행지 찾기</b><small>여행 시기·비행시간·여행 스타일로 찾는 여행지</small></span></a>
     <a class="ct c2" href="/compare/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15m-4-4l4 4-4 4M20 16H5m4 4l-4-4 4-4"/></svg><span class="ctx"><b>여행지 비교</b><small>다낭 vs 나트랑, 어디가 더 좋을까?</small></span></a>
     <a class="ct c3" href="/my/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg><span class="ctx"><b>나의 여행</b><small>D-day·안전·날씨·준비물을 한눈에</small></span></a>
   </section>
 
+  <section class="sea4" aria-label="계절별 여행">
+    <div class="wint-h"><h2>계절 따라 떠나는 여행</h2><a href="/weather/">월별 날씨 보기 →</a></div>
+    <div class="sea4-g">
+      {SEA4.map((x) => (
+        <a href={x.href} class:list={{ cur: x.cur }}><img src={`/bg/h-${x.k}.webp`} alt={x.alt} loading="lazy" />{x.cur && <i class="nowchip">지금</i>}<span><b>{x.ko}</b><small>{x.sub}</small></span></a>
+      ))}
+    </div>
+  </section>
+
+
   <div class="lower">
-  <BestNow />
 
   {krFest.length > 0 && (
     <section class="krfest">
@@ -244,6 +242,22 @@ const QUICK = [
     </section>
   </div>
   </div>
+<script is:inline define:vars={{ CITY_KO }}>
+  (function () {
+    var el = document.getElementById('mytrip'); if (!el) return;
+    try {
+      var t = JSON.parse(localStorage.getItem('romingo-trips') || '[]');
+      var td = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+      var dn = function (x) { return Date.UTC(+x.slice(0, 4), +x.slice(5, 7) - 1, +x.slice(8, 10)) / 864e5; };
+      var nx = t.filter(function (x) { return x.to >= td; }).sort(function (a, b) { return a.from.localeCompare(b.from); })[0];
+      if (!nx) return;
+      var d = dn(nx.from) - dn(td);
+      var lb = d > 0 ? 'D-' + d : '여행 중';
+      el.innerHTML = '<span class="mtk">나의 다음 여행</span><b>' + (CITY_KO[nx.city] || nx.city) + '</b><em>' + lb + '</em><span class="mtg">날씨·안전·준비물 보기 →</span>';
+      el.hidden = false;
+    } catch (e) {}
+  })();
+</script>
 </Base>
 
 
@@ -270,6 +284,14 @@ const QUICK = [
   .warnline a { color: var(--sea); }
   .hero-r { min-width: 0; }
 
+  .mytrip { display: flex; align-items: center; gap: 12px; margin: 18px 0 0; padding: 14px 18px; background: #EAF4F9; border: 1px solid #cfe3ee; border-radius: 10px !important; color: #173B56; text-decoration: none; font-size: 15px; }
+  .mytrip[hidden] { display: none; }
+  .mytrip .mtk { font-size: 12.5px; font-weight: 700; color: #2684A8; }
+  .mytrip b { font-size: 18px; letter-spacing: -0.03em; }
+  .mytrip em { font-style: normal; font-weight: 800; color: #E8794A; font-size: 18px; }
+  .mytrip .mtg { margin-left: auto; font-weight: 700; font-size: 13.5px; }
+  .sea4-g a.cur { outline: 3px solid #E8794A; outline-offset: -3px; }
+  .nowchip { position: absolute; z-index: 3; top: 12px; left: 12px; font-style: normal; font-size: 12px; font-weight: 800; color: #fff; background: #E8794A; padding: 3px 9px; border-radius: 999px !important; }
   .sea4 { margin: 56px 0 0; }
   .sea4-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .sea4-g a { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; color: #fff; text-decoration: none; background: #1d2b38; }

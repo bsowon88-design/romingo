@@ -49,7 +49,7 @@ function pick(m) {
     const fm = flightMin(x);
     s -= fm > 600 ? 14 : fm > 360 ? 7 : 0; // 멀수록 조금 감점 (가볍게 떠나기 좋은 곳 위주)
     if (popSet.has(x.slug)) s += 5; // 요즘 운항편 많은 곳
-    out.push({ x, c, d, s, max, partial, mv, rain: rainInfo(d) });
+    out.push({ x, c, d, s, max, partial, mv, fm, rain: rainInfo(d) });
   }
   out.sort((a, b) => b.s - a.s);
   const seen = new Set();
@@ -63,6 +63,8 @@ function pick(m) {
   return top;
 }
 const groups = months.map((m) => ({ m, list: pick(m) })).filter((g) => g.list.length);
+const tempWord = (d) => { const a = (d.hi + d.lo) / 2; return a < 5 ? '추운 겨울 여행' : a < 15 ? '선선한 날씨' : a < 24 ? '걷기 좋은 날씨' : a < 29 ? '따뜻한 날씨' : '더운 편이라 물과 그늘 필수'; };
+const hours = (m) => (m ? `비행 약 ${(m / 60).toFixed(1).replace(/\.0$/, '')}시간` : '');
 const label = (k) => (k === 0 ? '이번 달' : k === 1 ? '다음 달' : '다다음 달');
 ---
 {groups.length > 0 && (
@@ -87,10 +89,11 @@ const label = (k) => (k === 0 ? '이번 달' : k === 1 ? '다음 달' : '다다�
               <span class="bb">
                 <span class="bn-name"><Flag iso={flagOf(r.c)} size={18} /> <b>{r.x.ko}</b><small>{r.c.ko}</small></span>
                 <span class="tags">
-                  <span class="tg w">{r.rain.snow ? '❄︎' : r.rain.lv >= 2 ? '☂︎' : '☀︎'} {Math.round(r.d.hi)}° / {Math.round(r.d.lo)}° · {r.rain.label}</span>
+                  <span class="tg w">{r.rain.snow ? '❄︎' : r.rain.lv >= 2 ? '☂︎' : '☀︎'} {g.m}월 평균 {Math.round(r.d.hi)}° / {Math.round(r.d.lo)}° · {r.rain.label}</span>
                   {r.max ? <span class={`tg mchip ${ALARM_KO[r.max].cls}`}>여행경보 {r.partial ? '일부 지역 ' : ''}{r.max}단계</span> : <span class="tg ok">여행경보 없음</span>}
                   {r.mv < -1 && <span class="tg fx">{CUR_KO[r.c.cur] || r.c.cur} 한 달 새 {Math.abs(r.mv).toFixed(1)}% ↓</span>}
                 </span>
+                <span class="why"><b>추천 이유</b> {tempWord(r.d)}{r.fm ? ` · ${hours(r.fm)}` : ''}</span>
               </span>
             </a>
           );
@@ -130,6 +133,7 @@ const label = (k) => (k === 0 ? '이번 달' : k === 1 ? '다음 달' : '다다�
   .bb { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px; }
   .bn-name { display: flex; align-items: center; gap: 6px; font-size: 17px; }
   .bn-name small { font-size: 12.5px; color: var(--sub); margin-left: 2px; }
+  .why { font-size: 12.5px; color: #4a5c6a; line-height: 1.45; } .why b { color: #173B56; margin-right: 4px; }
   .tags { display: flex; flex-wrap: wrap; gap: 5px; }
   .tg { font-size: 12px; font-weight: 600; border-radius: 7px; padding: 3px 7px; line-height: 1.35; }
   .tg.w { background: #f2f6f9; color: #8A4A26; }

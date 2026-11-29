@@ -34,7 +34,7 @@ const tabOn = (href) => (href === '/' ? path === '/' : path.startsWith(href));
 const allMenu = [
   ['해외여행', [['/popular/', '', '인기 도시'], ['/country/', '', '나라별'], ['/guide/', '', '여행가이드'], ['/videos/', '', '여행 영상'], ['/find/', '', '여행지 찾기'], ['/compare/', '', '여행지 비교']]],
   ['국내여행', [['/domestic/', '', '국내여행 홈'], ['/domestic/festival/', '', '축제 달력']]],
-  ['여행 정보', [['/weather/', '', '날씨'], ['/safety/', '', '안전 정보'], ['/map/', '', '안전 지도'], ['/rates/', '', '환율'], ['/holidays/', '', '연차 꿀팁'], ['/my/', '', '나의 여행']]],
+  ['여행 정보', [['/weather/', '', '날씨'], ['/safety/', '', '안전 정보'], ['/map/', '', '안전 지도'], ['/rates/', '', '환율'], ['/holidays/', '', '연차 꿀팁'], ['/checklist/', '', '여행 체크리스트'], ['/time/', '', '세계 시각'], ['/my/', '', '나의 여행']]],
 ];
 const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (href === '/safety/' && (path.startsWith('/quakes') || path.startsWith('/disasters') || path.startsWith('/quake/'))));
 ---
@@ -359,6 +359,39 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
       });
     });
   </script>
+<script is:inline>
+  /* 최근 본 곳 · 찜한 곳 — 이 기기(localStorage)에만 저장 */
+  (function () {
+    function get(k) { try { return JSON.parse(localStorage.getItem(k) || '[]') || []; } catch (e) { return []; } }
+    function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    var m = location.pathname.match(/^\/guide\/([a-z0-9-]+)\/$/);
+    if (m) {
+      var h = document.querySelector('.ghero h1');
+      var name = h ? h.textContent.replace(/\s*여행가이드\s*$/, '') : m[1];
+      var r = get('tb-recent').filter(function (x) { return x.s !== m[1]; });
+      r.unshift({ s: m[1], n: name }); put('tb-recent', r.slice(0, 12));
+      var hero = document.querySelector('.ghero');
+      if (hero) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'favbtn';
+        var paint = function () { var on = get('tb-fav').some(function (x) { return x.s === m[1]; }); b.classList.toggle('on', on); b.textContent = on ? '♥ 찜한 곳' : '♡ 찜하기'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+        b.addEventListener('click', function () {
+          var f = get('tb-fav'); var has = f.some(function (x) { return x.s === m[1]; });
+          f = has ? f.filter(function (x) { return x.s !== m[1]; }) : [{ s: m[1], n: name }].concat(f);
+          put('tb-fav', f.slice(0, 40)); paint();
+        });
+        hero.appendChild(b); paint();
+      }
+    }
+    function fill(id, key, empty) {
+      var box = document.getElementById(id); if (!box) return;
+      var l = get(key); box.innerHTML = '';
+      if (!l.length) { var p = document.createElement('p'); p.className = 'tbempty'; p.textContent = empty; box.appendChild(p); return; }
+      l.forEach(function (x) { var a = document.createElement('a'); a.href = '/guide/' + x.s + '/'; a.textContent = x.n; box.appendChild(a); });
+    }
+    fill('tb-favs', 'tb-fav', '아직 찜한 곳이 없어요. 여행가이드에서 ♡ 찜하기를 눌러 보세요.');
+    fill('tb-recent', 'tb-recent', '아직 본 곳이 없어요.');
+  })();
+</script>
 </body>
 </html>
 
@@ -661,6 +694,14 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   body { background: #fff; position: relative; }
   body::before { position: absolute; left: 0; right: 0; top: 0; bottom: auto; height: 360px; background: linear-gradient(to bottom, rgba(255,255,255,0) 78%, #fff 100%), #cdeefb var(--bandimg, url('/bg/sky-pc.webp')) center top / cover no-repeat; }
   body.home::before { height: 760px; }
+  /* 찜 버튼 · 찜/최근 본 목록 */
+  .favbtn { position: absolute; top: 14px; right: 14px; z-index: 3; border: 1px solid rgba(255,255,255,.7); background: rgba(8,20,32,.45); color: #fff; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 999px !important; cursor: pointer; }
+  .favbtn.on { background: #E8794A; border-color: #E8794A; }
+  .tbchips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tbchips a { padding: 8px 14px; border: 1px solid #cfdbe2; border-radius: 999px !important; text-decoration: none; font-size: 14px; font-weight: 700; color: #173B56; background: #fff; }
+  .tbchips a:hover { border-color: #2684A8; color: #2684A8; }
+  .tbempty { margin: 0; font-size: 13.5px; color: var(--sub); }
+
   /* 사진 띠(p- 사진): 위에 어두운 막을 깔고 글자는 흰색 */
   body.bdark::before { background: linear-gradient(to bottom, rgba(8,20,32,.42) 0%, rgba(8,20,32,.34) 55%, rgba(255,255,255,0) 80%, #fff 100%), #1b2f3f var(--bandimg) center / cover no-repeat; }
   @media (max-width: 760px) { body.bdark::before { background: linear-gradient(to bottom, rgba(8,20,32,.42) 0%, rgba(8,20,32,.34) 50%, rgba(255,255,255,0) 72%, #fff 100%), #1b2f3f var(--bandimg) center / cover no-repeat; } }
@@ -668,6 +709,13 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   body.bdark .pbn .pbn-in h1 { color: #fff !important; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
   body.bdark .pbn .pbn-in .lead, body.bdark .pbn .pbn-in .lead b, body.bdark .pbn .pbn-in p { color: #fff !important; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
   body.bdark .pbn .pbn-in .lead a { color: #fff !important; }
+  body.bdark main.wrap > .crumb, body.bdark main.wrap > .crumb a, body.bdark .phead .crumb, body.bdark .phead .crumb a { color: rgba(255,255,255,.92) !important; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+  body.bdark .khero .crumb, body.bdark .khero .crumb a { color: rgba(255,255,255,.92) !important; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+  body.bdark .khero .kchips a, body.bdark .khero .kchips a:hover { color: #fff !important; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+  body.bdark .khero h1 { color: #fff !important; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
+  body.bdark .khero .lead { color: #fff !important; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  body.bdark main.wrap > h1, body.bdark .phead h1 { color: #fff !important; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
+  body.bdark main.wrap > .lead, body.bdark .phead .lead, body.bdark .phead p { color: #fff !important; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
   @media (max-width: 760px) {
     body::before { height: 300px; background: linear-gradient(to bottom, rgba(255,255,255,0) 55%, #fff 100%), #cdeefb var(--bandimg, url('/bg/sky-m.webp')) center top / cover no-repeat; }
     body.home::before { height: 640px; }

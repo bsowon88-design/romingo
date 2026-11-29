@@ -46,6 +46,14 @@ const quick = ['danang', 'osaka', 'tokyo', 'bangkok', 'cebu', 'taipei'];
     </div>
   </div>
 
+  <section class="tbsec">
+    <h2>찜한 곳</h2>
+    <div class="tbchips" id="tb-favs"></div>
+    <h2>최근 본 곳</h2>
+    <div class="tbchips" id="tb-recent"></div>
+    <p class="tbempty">여행가이드 맨 위 ♡ 버튼으로 찜해 두세요. 이 기기에만 저장돼요. · <a href="/checklist/">여행 체크리스트</a> · <a href="/time/">세계 시각</a></p>
+  </section>
+
   <Updated />
   <p class="muted small">안전 현황은 위 시각 기준입니다. 운항 현황과 날씨 예보는 페이지를 열 때마다 최신 정보로 불러옵니다. 예보: 노르웨이 기상청(MET Norway) · 환율: 한국은행</p>
 
@@ -361,4 +369,6 @@ const quick = ['danang', 'osaka', 'tokyo', 'bangkok', 'cebu', 'taipei'];
     .tform .btn { grid-column: 1 / -1; }
     .trips :global(.ttiles) { grid-template-columns: 1fr 1fr; }
   }
+  .tbsec { margin-top: 34px; } .tbsec h2 { margin: 24px 0 10px; font-size: 20px; } .tbsec .tbempty { margin-top: 18px; }
+  .tbsec .tbempty a { color: #2684A8; }
 </style>

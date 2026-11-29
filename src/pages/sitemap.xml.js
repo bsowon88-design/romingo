@@ -28,6 +28,8 @@ export function GET() {
     ['/airport/', now],
     ['/find/', null],
     ['/holidays/', now],
+    ['/checklist/', null],
+    ['/time/', null],
     ['/videos/', now],
     ['/domestic/', now],
     ['/domestic/festival/', now],

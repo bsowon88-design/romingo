@@ -1,0 +1,82 @@
+---
+// 세계 시각 — 나라별 현지 시각과 한국과의 시차 (서머타임 자동 반영, 브라우저 시계 사용)
+import Base from '../layouts/Base.astro';
+import PageBanner from '../components/PageBanner.astro';
+import Flag from '../components/Flag.astro';
+import { COUNTRIES } from '../data/countries.js';
+
+const list = COUNTRIES.filter((c) => c.tz).map((c) => ({ slug: c.slug, ko: c.ko, cap: c.capital, tz: c.tz, iso: c.iso2?.[0] }));
+---
+<Base band="p-jersey" title="세계 시각 - 나라별 현지 시간과 한국과의 시차" desc="여행 가는 나라의 지금 현지 시각과 한국과의 시차를 한눈에. 서머타임도 자동으로 반영돼요.">
+  <PageBanner name="time">
+    <p class="crumb"><a href="/">홈</a> › 세계 시각</p>
+    <h1>세계 시각</h1>
+    <p class="lead">지금 그 나라는 몇 시일까? 한국과의 시차도 함께 보여드려요.</p>
+    <input class="fsearch" type="search" data-fsearch="#wcgrid .wcc" placeholder="나라 이름으로 찾기 (예: 일본, 프랑스)" autocomplete="off" aria-label="나라 검색" />
+  </PageBanner>
+
+  <div class="wckr"><span>한국</span><b id="kr">--:--</b><small id="krd"></small></div>
+
+  <div class="wcgrid" id="wcgrid">
+    {list.map((c) => (
+      <a class="wcc" href={`/country/${c.slug}/`} data-zone={c.tz}>
+        <span class="wcn"><Flag iso={c.iso} size={22} /> <b>{c.ko}</b><small>{c.cap}</small></span>
+        <span class="wct">--:--</span>
+        <span class="wcd">&nbsp;</span>
+        <span class="wcdiff">&nbsp;</span>
+      </a>
+    ))}
+  </div>
+  <p class="wcnote">시각은 이 기기의 시계를 기준으로 계산해요. 나라 안에 시간대가 여러 개인 곳은 수도 기준이에요.</p>
+</Base>
+
+<style>
+  .wckr { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin: 0 0 22px; padding: 16px; border: 1px solid #E5EDF3; border-radius: 8px !important; background: #F7FAFC; }
+  .wckr span { font-weight: 800; color: #173B56; }
+  .wckr b { font-size: 34px; letter-spacing: -0.03em; color: #173B56; font-variant-numeric: tabular-nums; }
+  .wckr small { color: var(--sub); }
+  .wcgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .wcc { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border: 1px solid #E5EDF3; border-radius: 8px !important; background: #fff; text-decoration: none; color: #173B56; }
+  .wcc:hover { border-color: #2684A8; }
+  .wcn { display: flex; align-items: center; gap: 6px; font-size: 15px; }
+  .wcn small { color: var(--sub); font-size: 12.5px; margin-left: auto; }
+  .wct { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .wcd { font-size: 12.5px; color: var(--sub); }
+  .wcdiff { font-size: 13px; font-weight: 700; color: #2684A8; }
+  .wcdiff.minus { color: #E8794A; }
+  .wcnote { margin: 20px 0 0; text-align: center; font-size: 12.5px; color: var(--sub); }
+  @media (max-width: 960px) { .wcgrid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .wcgrid { grid-template-columns: 1fr 1fr; } .wct { font-size: 24px; } .wckr b { font-size: 28px; } }
+</style>
+
+<script>
+  const wd = ['일', '월', '화', '수', '목', '금', '토'];
+  function parts(tz: string, d: Date) {
+    const f = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour12: false, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' });
+    const o: Record<string, number> = {};
+    f.formatToParts(d).forEach((p) => { if (p.type !== 'literal') o[p.type] = +p.value; });
+    if (o.hour === 24) o.hour = 0;
+    return o;
+  }
+  const asUtc = (o: Record<string, number>) => Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute, o.second);
+  const two = (n: number) => String(n).padStart(2, '0');
+  function tick() {
+    const now = new Date();
+    const kr = parts('Asia/Seoul', now);
+    const k = asUtc(kr);
+    (document.getElementById('kr') as HTMLElement).textContent = `${two(kr.hour)}:${two(kr.minute)}`;
+    (document.getElementById('krd') as HTMLElement).textContent = `${kr.month}월 ${kr.day}일 (${wd[new Date(k).getUTCDay()]})`;
+    document.querySelectorAll<HTMLElement>('.wcc').forEach((el) => {
+      const o = parts(el.dataset.zone as string, now);
+      const diffMin = Math.round((asUtc(o) - k) / 60000);
+      (el.querySelector('.wct') as HTMLElement).textContent = `${two(o.hour)}:${two(o.minute)}`;
+      (el.querySelector('.wcd') as HTMLElement).textContent = `${o.month}월 ${o.day}일 (${wd[new Date(asUtc(o)).getUTCDay()]})`;
+      const dd = el.querySelector('.wcdiff') as HTMLElement;
+      const a = Math.abs(diffMin), h = Math.floor(a / 60), m = a % 60;
+      const amt = h + '시간' + (m ? ` ${m}분` : '');
+      dd.textContent = diffMin === 0 ? '한국과 같은 시간' : `한국보다 ${amt} ${diffMin < 0 ? '느림' : '빠름'}`;
+      dd.classList.toggle('minus', diffMin < 0);
+    });
+  }
+  tick(); setInterval(tick, 10000);
+</script>

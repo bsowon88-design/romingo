@@ -7,6 +7,10 @@ const { title, desc = SITE_DESC, noindex = false, bare = false, blocks = false }
 const full = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} - ${SITE_TAGLINE}`;
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
 const path = Astro.url.pathname;
+import { existsSync } from 'node:fs';
+// 홈 맨 위 겨울 사진: public/bg/hero-winter-pc.webp 가 있으면 사진 모드
+const heroPhoto = bare && existsSync('public/bg/hero-winter-pc.webp');
+const heroPhotoM = heroPhoto && existsSync('public/bg/hero-winter-m.webp');
 // [주소, 이름, 아이콘, 폰 아래 메뉴에 넣을지]
 const nav = [
   ['/popular/', '인기 도시', 'plane', true],
@@ -76,7 +80,7 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <slot name="head" />
 </head>
-<body class:list={{ home: bare }}>
+<body class:list={{ home: bare, photo: heroPhoto, photom: heroPhotoM }}>
   
   <header class="top">
     <div class="wrap top-in">
@@ -651,6 +655,17 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
     body::before { height: 300px; background: linear-gradient(to bottom, rgba(255,255,255,0) 55%, #fff 100%), #cdeefb url('/bg/sky-m.webp') center top / cover no-repeat; }
     body.home::before { height: 640px; }
   }
+  /* 홈 맨 위 큰 사진(겨울) — 사진 파일이 있을 때만 켜짐 */
+  body.home.photo::before { height: 780px; background: linear-gradient(to bottom, rgba(8,20,32,.30) 0%, rgba(8,20,32,.10) 40%, rgba(8,20,32,.55) 100%), #cfe3ee url('/bg/hero-winter-pc.webp') center / cover no-repeat; }
+  body.home.photo .hero { min-height: 560px; align-items: end; grid-template-columns: 1fr; padding-bottom: 56px; }
+  body.home.photo .hero-r { display: none; }
+  body.home.photo .hero h1, body.home.photo .hero h1 em { color: #fff; }
+  body.home.photo .hero h1 em { color: #ffd9c4; }
+  body.home.photo .hero .lead, body.home.photo .hero .rec, body.home.photo .hero .ipop, body.home.photo .hero .idis { color: #fff; }
+  body.home.photo .hero a, body.home.photo .hero p, body.home.photo .hero span, body.home.photo .hero small, body.home.photo .hero label { color: #fff; }
+  body.home.photo .hero .isearch input, body.home.photo .hero .search input { color: #0f2233; }
+  body.home.photo .hero .search .sb, body.home.photo .hero button { color: #fff; }
+  @media (max-width: 760px) { body.home.photo::before { height: 700px; background-position: 70% center;} body.home.photom::before { background-image: linear-gradient(to bottom, rgba(8,20,32,.30) 0%, rgba(8,20,32,.10) 40%, rgba(8,20,32,.55) 100%), url('/bg/hero-winter-m.webp'); } }
   /* 맨 위 한 줄 */
   @media (min-width: 1024px) {
     .mast { max-width: none; margin: 0; justify-content: center; gap: 22px; padding: 9px 24px; background: #fff; border-bottom: 1px solid #dfe6ea; }

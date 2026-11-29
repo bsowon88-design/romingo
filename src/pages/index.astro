@@ -42,11 +42,13 @@ const G_GROUPS = [
   ['미주', ['usa', 'canada', 'mexico']],
 ];
 const G_PHOTO = { 일본: 'japan', 동남아: 'vietnam', '중국·대만·홍콩': 'hongkong', '괌·하와이·대양주': 'australia', 유럽: 'switzerland', 미주: 'usa' };
-const gGroups = G_GROUPS.map(([label, cs]) => ({ label, list: guides.filter((c) => cs.includes(c.country)), ph: countryPhoto(G_PHOTO[label]) }));
+const G_COVER_CITY = { 일본: 'kyoto' }; // 나라별·상세와 같은 사진이 겹치지 않게 일본은 교토 사진
+const gGroups = G_GROUPS.map(([label, cs]) => ({ label, list: guides.filter((c) => cs.includes(c.country)), ph: (G_COVER_CITY[label] && cityPhoto(G_COVER_CITY[label])) || countryPhoto(G_PHOTO[label]) }));
 const gUsed = new Set(G_GROUPS.flatMap(([, cs]) => cs));
 const gEtc = guides.filter((c) => !gUsed.has(c.country));
 if (gEtc.length) gGroups.push({ label: '그 밖의 아시아', list: gEtc });
 const gTop = guides.slice(0, 12);
+const gWide = gGroups.reduce((m, g) => (g.list.length > (m ? m.list.length : 0) ? g : m), null);
 // 첫 화면 '이번 주 인기' 칩 · 인기 도시 사진 카드 (실제 운항편 자료)
 const chips = popTop.slice(0, 6);
 const popCards = popTop.map((r) => ({ r, c: r.city ? cityBySlug[r.city] : null })).map((x) => ({ ...x, ph: x.c ? cityPhoto(x.c.slug) : null })).filter((x) => x.ph).slice(0, 4);
@@ -204,16 +206,23 @@ const QUICK = [
         <a class="gmoreb" href="/guide/">전체 {guides.length}곳 →</a>
       </div>
       <div class="gcols">
-        {gGroups.filter((g) => g.list.length > 0).map((g) => (
-          <div class="gcol">
+        {gGroups.filter((g) => g.list.length > 0).map((g) => { const wide = gWide === g && g.list.length >= 16; const cap = wide ? 10 : 6; return (
+          <div class:list={['gcol', { wide }]}>
             <a class="gph" href="/guide/" aria-label={`${g.label} 여행가이드`}>
-              {g.ph ? <img src={g.ph.src(640, 400)} srcset={g.ph.srcset(640, 400)} alt={g.label} loading="lazy" style={`background:${g.ph.color}`} /> : <span class="gph0"></span>}
+              {g.ph ? <img src={g.ph.src(wide ? 900 : 640, wide ? 700 : 400)} srcset={g.ph.srcset(wide ? 900 : 640, wide ? 700 : 400)} alt={g.label} loading="lazy" style={`background:${g.ph.color}`} /> : <span class="gph0"></span>}
               <span class="gphn"><b>{g.label}</b><em>{g.list.length}개 도시</em></span>
             </a>
-            <ul>{g.list.slice(0, 6).map((x) => <li><a href={`/guide/${x.slug}/`}>{x.ko}</a></li>)}</ul>
-            {g.list.length > 6 && <a class="gm" href="/guide/">+{g.list.length - 6}곳 더 보기 →</a>}
+            <div class="gbody">
+              <div class="gtop2">{g.list.slice(0, 2).map((x) => { const cp = cityPhoto(x.slug); return (
+                <a class="gfeat" href={`/guide/${x.slug}/`}>
+                  <span class="gth">{cp && <img src={cp.src(160, 160)} alt="" loading="lazy" />}</span>
+                  <span class="gft"><b>{x.ko}</b><small>가이드 보기 →</small></span>
+                </a>); })}</div>
+              <div class="gpill">{g.list.slice(2, cap).map((x) => <a href={`/guide/${x.slug}/`}>{x.ko}</a>)}</div>
+              {g.list.length > cap && <a class="gm" href="/guide/">+{g.list.length - cap}곳 더 보기 →</a>}
+            </div>
           </div>
-        ))}
+        ); })}
       </div>
     </section>
   )}
@@ -421,6 +430,24 @@ const QUICK = [
   .gphn { position: absolute; left: 16px; right: 16px; bottom: 12px; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; color: #fff; }
   .gphn b { font-size: 22px; letter-spacing: -0.04em; color: #fff; }
   .gphn em { font-style: normal; font-size: 13px; font-weight: 600; opacity: .9; }
+  .gcol.wide { grid-column: span 2; display: grid; grid-template-columns: 1.1fr 1fr; }
+  .gcol.wide .gph { aspect-ratio: auto; min-height: 100%; }
+  .gcol.wide .gphn b { font-size: 28px; }
+  .gcol.wide .gbody { display: flex; flex-direction: column; justify-content: center; padding: 8px 0; }
+  @media (max-width: 760px) { .gcol.wide { grid-column: auto; display: block; } .gcol.wide .gph { aspect-ratio: 16 / 9; } .gcol.wide .gphn b { font-size: 22px; } .gtop2 { gap: 8px; padding: 12px 12px 4px; } .gpill { padding: 6px 12px 2px; } }
+  .gtop2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 16px 6px; }
+  .gfeat { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 6px; text-decoration: none; border: 1px solid #e3ecf1; border-radius: 12px !important; background: #fff; transition: border-color .15s, box-shadow .15s; }
+  .gfeat:hover { border-color: #2684A8; box-shadow: 0 4px 12px rgba(15,34,51,.1); }
+  .gth { flex: none; width: 46px; height: 46px; border-radius: 9px !important; overflow: hidden; background: linear-gradient(135deg, #cfe3ee, #a9cde0); }
+  .gth img { width: 100%; height: 100%; object-fit: cover; display: block; color: transparent; font-size: 0; }
+  .gft { display: flex; flex-direction: column; min-width: 0; }
+  .gft b { font-size: 16px; letter-spacing: -0.03em; color: #0f2233; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gft small { font-size: 11.5px; font-weight: 600; color: #2684A8; }
+  .gpill { display: flex; flex-wrap: wrap; gap: 7px; padding: 6px 16px 4px; }
+  .gpill a { padding: 6px 13px; font-size: 14px; font-weight: 600; color: #243c4e; text-decoration: none; background: #f2f7fa; border: 1px solid #dfe9ef; border-radius: 999px !important; transition: background .15s, color .15s, border-color .15s; }
+  .gpill a:hover { background: #fff; border-color: #2684A8; color: #0f2233; }
+  .gcol .gm { padding-top: 10px; border-bottom: 0 !important; }
+  .gmoreb { white-space: nowrap; }
   .gcol ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; padding: 10px 16px 2px !important; }
   .gcol li a { padding: 9px 2px !important; font-size: 15px !important; border-bottom: 1px solid #e6eef2 !important; }
   .gcol .gm { display: block; padding: 8px 16px 14px; font-size: 13.5px; font-weight: 700; color: #2684A8; text-decoration: none; }

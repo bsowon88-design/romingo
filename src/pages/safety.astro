@@ -14,6 +14,8 @@ const isoSlug = {};
 for (const c of COUNTRIES) for (const i of c.iso2) if (!isoSlug[i]) isoSlug[i] = c.slug;
 const byLevel = [4, 3, 2, 1].map((lv) => ({ lv, items: alarmList.filter((a) => a.max === lv) }));
 const adj = (adjustAll || []).slice(0, 15);
+const LVC = { 4: '#D9534F', 3: '#F08A24', 2: '#E5B94B', 1: '#4A90A4' };
+const LVBG = { 4: '#FCEEEE', 3: '#FEF3E7', 2: '#FCF6E3', 1: '#EAF4F8' };
 const linkOf = (iso) => (isoSlug[iso] ? `/country/${isoSlug[iso]}/safety/` : null);
 ---
 <Base blocks={true} title="해외 안전 정보 - 외교부 여행경보 단계·재난 경보·지진" desc="외교부 여행경보 단계별 나라 목록, 최근 여행경보 조정 소식, 국제 재난 경보와 실시간 지진 정보를 한곳에서 확인하세요.">
@@ -24,34 +26,74 @@ const linkOf = (iso) => (isoSlug[iso] ? `/country/${isoSlug[iso]}/safety/` : nul
   </PageBanner>
   <Updated />
 
+  {HAS_ALARMS && (
+    <div class="sumcards">
+      {byLevel.map(({ lv, items }) => (
+        <a class="sc" href={`#lv${lv}`} style={`--c:${LVC[lv]};--bg:${LVBG[lv]}`}>
+          <span class="sct"><b>{lv}단계 {ALARM_KO[lv].label}</b><small>{ALARM_KO[lv].act}</small></span>
+          <span class="scn"><em>{items.length}</em>개국</span>
+        </a>
+      ))}
+    </div>
+  )}
+
   <nav class="stabs">
-    <a href="#alarm">여행경보 단계</a><a href="#adjust">경보 조정 소식</a><a href="#disaster">재난 경보</a><a href="#quake">실시간 지진</a><a href="/map/">안전 지도</a>
+    <a class="on" href="#alarm">여행경보 단계</a><a href="#adjust">경보 조정 소식</a><a href="#disaster">재난 경보</a><a href="#quake">실시간 지진</a><a href="/map/">안전 지도</a>
   </nav>
 
-  <section class="blk">
-  <h2 id="alarm">외교부 여행경보 단계</h2>
+  <div class="slayout">
+  <section class="blk smain">
+  <h2 id="alarm">여행경보 단계 <small>국가별 최고 경보 단계 기준</small></h2>
   {HAS_ALARMS ? (
+    <>
+    <div class="sfilter">
+      <input id="ssearch" type="search" placeholder="나라 이름으로 찾기" autocomplete="off" aria-label="나라 검색" />
+      <div class="slv" role="group" aria-label="경보 단계 거르기">
+        <button type="button" class="on" data-lv="all">전체</button>
+        {byLevel.map(({ lv }) => <button type="button" data-lv={String(lv)}>{lv}단계</button>)}
+      </div>
+    </div>
     <div class="levels">
       {byLevel.map(({ lv, items }) => items.length > 0 && (
-        <section class={`card lvbox lv${lv}`}>
-          <div class="lvh"><span class={`mchip ${ALARM_KO[lv].cls}`}>{lv}단계 {ALARM_KO[lv].label}</span><small class="muted">{ALARM_KO[lv].act}</small></div>
+        <section class={`slv-box lv${lv}`} id={`lv${lv}`} data-lv={String(lv)} style={`--c:${LVC[lv]};--bg:${LVBG[lv]}`}>
+          <div class="lvh">
+            <span class="lvbadge"><b>{lv}단계</b><small>{ALARM_KO[lv].label}</small></span>
+            <span class="lvd"><b>{ALARM_KO[lv].act}</b></span>
+            <span class="lvn">{items.length}개국</span>
+          </div>
           <div class="ncl">
-            {items.map((a) => {
+            {items.map((a, i) => {
               const href = linkOf(a.iso);
               const partial = a.levels.filter((l) => l.lvl === lv).every((l) => /일부/.test(l.region));
               const inner = <><Flag iso={a.iso.toLowerCase()} size={18} /> {a.name}{partial && <small>일부</small>}</>;
-              return href ? <a class="nc mine" href={href}>{inner}</a> : <span class="nc">{inner}</span>;
+              return href ? <a class:list={['nc', 'mine', { more: i >= 12 }]} href={href} data-n={a.name}>{inner}</a> : <span class:list={['nc', { more: i >= 12 }]} data-n={a.name}>{inner}</span>;
             })}
+            {items.length > 12 && <button type="button" class="nmore" data-open="0">+ {items.length - 12}곳 더보기</button>}
           </div>
         </section>
       ))}
-      <p class="muted">"일부"는 해당 국가의 일부 지역에만 그 단계가 발령됐다는 뜻입니다. 한 국가가 여러 단계에 함께 표시될 수 있습니다. 파란 테두리 국가는 누르면 트립베리 안전 페이지로 이동합니다.</p>
+      <p class="muted">"일부"는 해당 국가의 일부 지역에만 그 단계가 발령됐다는 뜻입니다. 한 국가가 여러 단계에 함께 표시될 수 있습니다. 파란 글씨 국가는 누르면 트립베리 국가 안전 페이지로 이동합니다.</p>
     </div>
+    </>
   ) : (
     <p class="card empty">여행경보 자료 수집 중</p>
   )}
   <p><a class="btn" href={MOFA_URL} target="_blank" rel="noopener">외교부 해외안전여행 ↗</a></p>
   </section>
+
+  <aside class="sside">
+    <h3>최근 경보 조정 소식</h3>
+    <ul>
+      {adj.slice(0, 4).map((a) => {
+        const href = linkOf(a.iso) || '#adjust';
+        const kind = /해제/.test(a.title) ? '해제' : /상향|상황 조정|조정/.test(a.title) ? '조정' : '발령';
+        return <li><a href={href}><em class={`k k-${kind}`}>{kind}</em><span><b>{a.title}</b><small>{a.date}</small></span></a></li>;
+      })}
+    </ul>
+    <a class="smap" href="/map/"><b>안전 지도</b><small>국가별 여행경보를 지도에서 확인</small></a>
+    <a class="smap q" href="#quake"><b>실시간 지진</b><small>전 세계 지진 발생 현황</small></a>
+  </aside>
+  </div>
 
   {adj.length > 0 && (
     <>
@@ -86,6 +128,48 @@ const linkOf = (iso) => (isoSlug[iso] ? `/country/${isoSlug[iso]}/safety/` : nul
 </Base>
 
 <style>
+  .sumcards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
+  .sc { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 20px; background: var(--bg); border: 1px solid color-mix(in srgb, var(--c) 28%, #fff); border-left: 5px solid var(--c); border-radius: 8px; text-decoration: none; color: #173B56; }
+  .sct { display: flex; flex-direction: column; gap: 2px; }
+  .sct b { font-size: 17px; letter-spacing: -0.03em; }
+  .sct small { font-size: 12.5px; color: #4b6070; }
+  .scn { font-size: 14px; font-weight: 700; color: var(--c); white-space: nowrap; }
+  .scn em { font-style: normal; font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; margin-right: 2px; }
+  .sc:hover { box-shadow: 0 2px 10px rgba(23,59,86,.12) !important; }
+  .stabs { background: transparent !important; border-top: 0 !important; gap: 8px !important; margin-top: 22px !important; }
+  .stabs a { color: #173B56 !important; border: 1px solid #173B56 !important; border-radius: 8px !important; background: #fff; padding: 11px 20px !important; }
+  .stabs a.on, .stabs a:hover { background: #173B56 !important; color: #fff !important; }
+  .slayout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
+  .sfilter { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .sfilter input { flex: 1; min-width: 200px; padding: 12px 14px; font: inherit; font-size: 15px; border: 1px solid #c8d6df; border-radius: 8px !important; }
+  .slv { display: flex; gap: 6px; }
+  .slv button { font: inherit; font-size: 14px; font-weight: 700; padding: 10px 14px; border: 1px solid #c8d6df; background: #fff; color: #173B56; border-radius: 8px !important; cursor: pointer; }
+  .slv button.on { background: #173B56; color: #fff; border-color: #173B56; }
+  .slv-box { margin-bottom: 14px; padding: 18px; background: var(--bg); border-radius: 8px !important; border-left: 5px solid var(--c); }
+  .slv-box[hidden] { display: none; }
+  .lvh { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .lvbadge { display: flex; flex-direction: column; align-items: center; min-width: 78px; padding: 8px 10px; background: var(--c); color: #fff; border-radius: 8px !important; line-height: 1.2; }
+  .lvbadge b { font-size: 17px; } .lvbadge small { font-size: 12px; opacity: .95; }
+  .lvd { flex: 1; font-size: 15.5px; color: #173B56; }
+  .lvn { font-weight: 800; color: var(--c); font-size: 18px; white-space: nowrap; }
+  .ncl { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nc { background: #fff !important; border: 1px solid #dbe6ec !important; border-radius: 999px !important; padding: 6px 12px; font-size: 14.5px; font-weight: 600; text-decoration: none; color: #173B56; }
+  .nc.mine:hover { border-color: var(--c) !important; }
+  .nc small { margin-left: 4px; font-size: 11.5px; color: #6a7b88; font-weight: 600; }
+  .nc.more { display: none; } .ncl.open .nc.more { display: inline-flex; }
+  .nmore { font: inherit; font-size: 14px; font-weight: 700; color: var(--c); background: transparent; border: 0; cursor: pointer; padding: 6px 8px; }
+  .sside { position: sticky; top: 80px; padding-top: 52px; }
+  .sside h3 { margin: 0 0 8px; font-size: 18px; color: #173B56; }
+  .sside ul { list-style: none; margin: 0 0 16px; padding: 0; border-top: 2px solid #173B56; }
+  .sside li a { display: flex; gap: 12px; align-items: center; padding: 13px 2px; border-bottom: 1px solid #e1e9ee; text-decoration: none; color: #173B56; }
+  .sside li b { display: block; font-size: 14.5px; line-height: 1.4; } .sside li small { color: #6a7b88; font-size: 12.5px; }
+  .k { font-style: normal; flex: none; font-size: 12px; font-weight: 800; padding: 5px 8px; border-radius: 6px !important; }
+  .k-발령 { background: #FCEEEE; color: #D9534F; } .k-해제 { background: #E7F5EE; color: #1F8A70; } .k-조정 { background: #FEF3E7; color: #F08A24; }
+  .smap { display: block; padding: 18px 20px; margin-bottom: 10px; background: #EAF4F9; border-radius: 8px !important; text-decoration: none; color: #173B56; }
+  .smap b { font-size: 18px; display: block; } .smap small { font-size: 13px; color: #4b6070; }
+  .smap.q { background: #EEF1F9; }
+  @media (max-width: 960px) { .sumcards { grid-template-columns: 1fr 1fr; } .slayout { grid-template-columns: 1fr; gap: 0; } .sside { position: static; padding-top: 0; } }
+  @media (max-width: 560px) { .sumcards { grid-template-columns: 1fr; } .lvh { flex-wrap: wrap; } .stabs a { padding: 9px 12px !important; font-size: 14px !important; } }
   .stabs { display: flex; flex-wrap: wrap; gap: 0; margin-top: 14px; background: #0f2233; border-top: 4px solid var(--sky); }
   .stabs a { text-decoration: none; color: #fff; padding: 13px 20px; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; border-right: 1px solid #28506e; }
   .stabs a:hover { background: var(--emerald-d); }
@@ -102,3 +186,32 @@ const linkOf = (iso) => (isoSlug[iso] ? `/country/${isoSlug[iso]}/safety/` : nul
   .nc.mine { background: #fff; border: 1px solid var(--sky); font-weight: 700; }
   .nc.mine:hover { background: #e9f7fb; }
 </style>
+
+<script>
+  const q = document.getElementById('ssearch') as HTMLInputElement | null;
+  let lvSel = 'all';
+  const apply = () => {
+    const v = (q?.value || '').trim().toLowerCase();
+    document.querySelectorAll<HTMLElement>('.slv-box').forEach((box) => {
+      const lvOk = lvSel === 'all' || box.dataset.lv === lvSel;
+      let any = false;
+      box.querySelectorAll<HTMLElement>('.nc').forEach((n) => {
+        const hit = !v || (n.dataset.n || '').toLowerCase().includes(v);
+        n.style.display = hit ? '' : 'none';
+        if (hit) any = true;
+        if (v && hit) n.classList.remove('more');
+      });
+      box.hidden = !lvOk || !any;
+    });
+  };
+  q?.addEventListener('input', apply);
+  document.querySelectorAll<HTMLButtonElement>('.slv button').forEach((b) => b.addEventListener('click', () => {
+    lvSel = b.dataset.lv || 'all';
+    document.querySelectorAll('.slv button').forEach((x) => x.classList.toggle('on', x === b));
+    apply();
+  }));
+  document.querySelectorAll<HTMLButtonElement>('.nmore').forEach((b) => { b.dataset.t = b.textContent || ''; b.addEventListener('click', () => {
+    const ncl = b.closest('.ncl'); ncl?.classList.toggle('open');
+    b.textContent = ncl?.classList.contains('open') ? '접기' : b.dataset.t || '';
+  }); });
+</script>

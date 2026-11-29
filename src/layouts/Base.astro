@@ -649,7 +649,7 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
 
   /* ══ v3 — CN Traveller 구조: 맨 위 하늘 띠 + 흰 종이 · 가는 선 · 큰 제목 ══ */
   body { background: #fff; position: relative; }
-  body::before { position: absolute; left: 0; right: 0; top: 0; bottom: auto; height: 400px; background: linear-gradient(to bottom, rgba(255,255,255,0) 55%, #fff 100%), #cdeefb var(--bandimg, url('/bg/sky-pc.webp')) center top / cover no-repeat; }
+  body::before { position: absolute; left: 0; right: 0; top: 0; bottom: auto; height: 360px; background: linear-gradient(to bottom, rgba(255,255,255,0) 78%, #fff 100%), #cdeefb var(--bandimg, url('/bg/sky-pc.webp')) center top / cover no-repeat; }
   body.home::before { height: 760px; }
   @media (max-width: 760px) {
     body::before { height: 300px; background: linear-gradient(to bottom, rgba(255,255,255,0) 55%, #fff 100%), #cdeefb var(--bandimg, url('/bg/sky-m.webp')) center top / cover no-repeat; }

@@ -16,6 +16,7 @@ const guides = GUIDES.map((g) => cityBySlug[g.city]).filter(Boolean);
     <p class="crumb"><a href="/">홈</a> › 나라별</p>
     <h1>나라별 여행 정보</h1>
     <p class="lead">나라별 안전 상태 · 날씨 · 환율 · 여행가이드</p>
+    <input id="csearch" class="csearch" type="search" placeholder="나라 이름으로 찾기 (예: 일본, 베트남)" autocomplete="off" aria-label="나라 검색" />
   </PageBanner>
   <section class="blk fbar">
     <div class="lvf" role="group" aria-label="외교부 여행경보 단계로 거르기">
@@ -63,3 +64,21 @@ const guides = GUIDES.map((g) => cityBySlug[g.city]).filter(Boolean);
   .cgrid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
   @media (max-width: 520px) { .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 </style>
+
+<style is:global>
+  .cw.sh, .rsec.sh { display: none; }
+  .csearch { display: block; width: min(560px, 90%); margin: 22px auto 0; padding: 15px 18px; font: inherit; font-size: 17px; font-weight: 600; border: 0; border-bottom: 3px solid #0f2233; background: rgba(255,255,255,.85); color: #0f2233; outline: none; }
+  .csearch::placeholder { color: #5b6f7e; font-weight: 500; }
+</style>
+<script>
+  const q = document.getElementById('csearch') as HTMLInputElement | null;
+  q?.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase();
+    document.querySelectorAll<HTMLElement>('.cw').forEach((el) => {
+      el.classList.toggle('sh', !!v && !(el.textContent || '').toLowerCase().includes(v));
+    });
+    document.querySelectorAll<HTMLElement>('.rsec').forEach((sec) => {
+      sec.classList.toggle('sh', !!v && ![...sec.querySelectorAll<HTMLElement>('.cw')].some((e) => !e.classList.contains('sh')));
+    });
+  });
+</script>

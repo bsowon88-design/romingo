@@ -92,11 +92,17 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
       </nav>
       <div class="tact">
         {path !== '/' && <button class="ibtn" id="sopen" aria-label="검색"><Icon name="search" size={20} /></button>}
+        <button class="ibtn" id="favopen" aria-label="찜한 곳·최근 본 곳" aria-expanded="false"><Icon name="heart" size={20} /></button>
         <a class:list={['sbtn', 'mytrip', { on: path.startsWith('/my/') }]} href="/my/" aria-label="나의 여행"><Icon name="luggage" size={18} /><span>나의 여행</span></a>
         <button class="sbtn" id="share" aria-label="공유하기"><Icon name="share" size={18} /><span>공유하기</span></button>
       </div>
     </div>
   </header>
+  <div id="favpanel" class="favpanel" hidden>
+    <p class="fph">찜한 곳</p><div class="fpl" id="fp-fav"></div>
+    <p class="fph">최근 본 곳</p><div class="fpl" id="fp-rec"></div>
+    <a class="fpm" href="/my/">나의 여행에서 전체 보기 →</a>
+  </div>
 
 
   <div class="sbox-wrap" id="sbox" hidden>
@@ -390,6 +396,17 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
     }
     fill('tb-favs', 'tb-fav', '아직 찜한 곳이 없어요. 여행가이드에서 ♡ 찜하기를 눌러 보세요.');
     fill('tb-recent', 'tb-recent', '아직 본 곳이 없어요.');
+    var fb = document.getElementById('favopen'), fp = document.getElementById('favpanel');
+    if (fb && fp) {
+      fb.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = fp.hidden;
+        if (open) { fill('fp-fav', 'tb-fav', '아직 찜한 곳이 없어요.'); fill('fp-rec', 'tb-recent', '아직 본 곳이 없어요.'); }
+        fp.hidden = !open; fb.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', function (e) { if (!fp.hidden && !fp.contains(e.target)) { fp.hidden = true; fb.setAttribute('aria-expanded', 'false'); } });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fp.hidden = true; fb.setAttribute('aria-expanded', 'false'); } });
+    }
   })();
 </script>
 </body>
@@ -440,6 +457,14 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   .top nav a:hover .ico, .top nav a.on .ico { color: var(--sea); }
   .top nav a.on { color: var(--sea); }
   .top nav a.on::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: -3px; height: 3px; border-radius: 3px; background: var(--sea); }
+  .favpanel { position: fixed; z-index: 60; top: 64px; right: 16px; width: min(340px, calc(100vw - 24px)); max-height: 70vh; overflow: auto; padding: 14px 16px 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px !important; box-shadow: 0 10px 30px rgba(15,34,51,.18); }
+  .favpanel[hidden] { display: none; }
+  .fph { margin: 0 0 6px; font-weight: 800; font-size: 14px; color: #173B56; }
+  .fpl { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .fpl a { padding: 5px 11px; font-size: 13.5px; font-weight: 600; text-decoration: none; color: #173B56; background: #F2F6F9; border: 1px solid var(--line); border-radius: 14px !important; }
+  .fpl a:hover { border-color: var(--sea); color: var(--sea); }
+  .fpl .tbempty { margin: 0; font-size: 13px; color: var(--sub); }
+  .fpm { display: block; font-size: 13px; font-weight: 700; color: var(--sea); text-decoration: none; }
   .sbtn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 700; font-size: 15px; color: #243c4e; background: #f2f6f9; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
   .sbtn:hover { border-color: var(--sea); color: var(--sea); }
   .snone { display: flex; flex-direction: column; gap: 8px; padding: 4px 2px; }

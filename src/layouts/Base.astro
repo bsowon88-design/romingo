@@ -349,6 +349,16 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
       });
     })();
   </script>
+  <script is:inline>
+    document.addEventListener('input', function (e) {
+      var inp = e.target;
+      if (!inp || !inp.matches || !inp.matches('input[data-fsearch]')) return;
+      var v = inp.value.trim().toLowerCase();
+      document.querySelectorAll(inp.getAttribute('data-fsearch')).forEach(function (el) {
+        el.classList.toggle('fs-hide', !!v && (el.textContent || '').toLowerCase().indexOf(v) === -1);
+      });
+    });
+  </script>
 </body>
 </html>
 
@@ -687,6 +697,10 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   .lvbox { border: 0 !important; border-top: 1px solid #0f2233 !important; border-left: 0 !important; background: transparent !important; }
   .nc { background: transparent !important; border: 0 !important; border-bottom: 1px solid #cfd8df !important; }
   .shr { background: transparent !important; border: 0 !important; border-bottom: 1px solid #c43c0c !important; }
+  .fsearch { display: block; width: min(520px, 92%); margin: 20px auto 0; padding: 14px 18px; font: inherit; font-size: 16.5px; font-weight: 600; border: 0; border-bottom: 3px solid #173B56; background: rgba(255,255,255,.88); color: #0f2233; outline: none; }
+  .fsearch.left { margin: 0 0 16px; width: min(460px, 100%); border: 1px solid #cfdbe2; border-radius: 8px !important; }
+  .fsearch::placeholder { color: #5b6f7e; font-weight: 500; }
+  .fs-hide { display: none !important; }
   /* 상세 페이지 머리글 */
   main.wrap > .crumb { text-align: center; margin: 44px 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .16em; }
   main.wrap > h1 { text-align: center; margin: 0 0 14px; font-size: 52px; line-height: 1.12; letter-spacing: -0.045em; font-weight: 800; color: #0f2233; }

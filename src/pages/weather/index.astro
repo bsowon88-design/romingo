@@ -1,7 +1,7 @@
 ---
 import Flag from '../../components/Flag.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
-import { flagOf, COUNTRIES } from '../../data/countries.js';
+import { flagOf, COUNTRIES, REGIONS } from '../../data/countries.js';
 import Base from '../../layouts/Base.astro';
 import { CITIES } from '../../data/cities.js';
 import { HAS_CLIMATE, climateOf, travelScore, rainInfo, MONTHS } from '../../data/weather.js';
@@ -66,27 +66,31 @@ const tCls = (d) => { const t = (d.hi + d.lo) / 2; return t >= 28 ? 'hot' : t < 
   {rows.length > 0 && (
     <section id="table" class="blk">
       <h2>12달 날씨 한눈에</h2>
-      <div class="filt" role="group" aria-label="나라 고르기">
-        <button type="button" class="on" data-c="">전체</button>
-        {countries.map((c) => <button type="button" data-c={c.slug}><Flag iso={flagOf(c)} size={16} /> {c.ko}</button>)}
+      <div class="wsearch"><input id="wsearch" type="search" placeholder="도시·나라 이름으로 찾기 (예: 오사카, 일본)" autocomplete="off" aria-label="도시 검색" /></div>
+      <div class="filt" role="group" aria-label="지역 고르기" id="rg">
+        <button type="button" class="on" data-r="">전체</button>
+        {REGIONS.map(([k, l]) => <button type="button" data-r={k}>{l}</button>)}
+      </div>
+      <div class="filt sub" role="group" aria-label="나라 고르기" id="cg">
+        {countries.map((c) => <button type="button" data-c={c.slug} data-r={c.region}><Flag iso={flagOf(c)} size={16} /> {c.ko}</button>)}
       </div>
       <p class="legend">
         <span><i class="sw g3"></i>여행하기 좋음</span><span><i class="sw g2"></i>무난</span><span><i class="sw g1"></i>조금 아쉬움</span><span><i class="sw g0"></i>비추천</span>
-        <span>숫자 = 낮 최고기온 · 우기 · 눈 많음 · <b class="hotx">빨간 글씨</b> 무더위 · <b class="coldx">파란 글씨</b> 추위</span>
+        <span>낮 최고기온 · 우산 아이콘 = 비 많음 · 눈 아이콘 = 눈 많음 · <b class="hotx">빨간 글씨</b> 무더위 · <b class="coldx">파란 글씨</b> 추위</span>
       </p>
       <div class="tw">
         <table class="mt">
           <thead>
-            <tr><th class="ch">도시</th>{MONTHS.map((m) => <th class={m === nowM ? 'now' : ''}>{m}월</th>)}</tr>
+            <tr><th class="ch">여행 도시</th>{MONTHS.map((m) => <th data-m={m} class={m === nowM ? 'now' : ''}>{m}월</th>)}</tr>
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr data-c={r.c.slug}>
+              <tr data-c={r.c.slug} data-r={r.c.region} data-n={`${r.x.ko} ${r.c.ko}`}>
                 <th class="ch"><a href={`/weather/${r.x.slug}/`}><Flag iso={flagOf(r.c)} size={16} /> {r.x.ko}</a></th>
                 {r.cells.map((k) => (
-                  <td class:list={[lvCls(k.s), { now: k.m === nowM }]}>
+                  <td data-m={k.m} class:list={[lvCls(k.s), { now: k.m === nowM }]}>
                     <a href={`/weather/${r.x.slug}/${k.m}/`} title={`${r.x.ko} ${k.m}월 · 최고 ${Math.round(k.d.hi)}° 최저 ${Math.round(k.d.lo)}° · 비 ${Math.round(k.d.rdays)}일`} class={tCls(k.d)}>
-                      {Math.round(k.d.hi)}°{k.snow && k.rain >= 2 ? <i class="rn">❄︎</i> : k.rain >= 3 && <i class="rn">☂︎</i>}
+                      {Math.round(k.d.hi)}°{k.snow && k.rain >= 2 ? <i class="rn"><svg viewBox="0 0 12 12"><path d="M6 1v10M1.7 3.5l8.6 5M1.7 8.5l8.6-5"/></svg></i> : k.rain >= 3 && <i class="rn"><svg viewBox="0 0 12 12"><path d="M1 6a5 5 0 0 1 10 0zM6 6v3.5a1 1 0 0 0 2 0"/></svg></i>}
                     </a>
                   </td>
                 ))}
@@ -103,22 +107,69 @@ const tCls = (d) => { const t = (d.hi + d.lo) / 2; return t >= 28 ? 'hot' : t < 
 <script>
   const wrap = document.getElementById('table');
   if (wrap) {
-    const btns = wrap.querySelectorAll<HTMLButtonElement>('.filt button');
+    const rg = wrap.querySelectorAll<HTMLButtonElement>('#rg button');
+    const cg = wrap.querySelectorAll<HTMLButtonElement>('#cg button');
     const trs = wrap.querySelectorAll<HTMLTableRowElement>('tbody tr');
+    const q = document.getElementById('wsearch') as HTMLInputElement | null;
+    let reg = '', cty = '';
+    const apply = () => {
+      const v = (q?.value || '').trim().toLowerCase();
+      cg.forEach((b) => { b.hidden = !!reg && b.dataset.r !== reg; b.classList.toggle('on', b.dataset.c === cty); });
+      trs.forEach((tr) => {
+        const ok = (!reg || tr.dataset.r === reg) && (!cty || tr.dataset.c === cty) && (!v || (tr.dataset.n || '').toLowerCase().includes(v));
+        tr.hidden = !ok;
+      });
+    };
+    rg.forEach((b) => b.addEventListener('click', () => { reg = b.dataset.r || ''; cty = ''; rg.forEach((x) => x.classList.toggle('on', x === b)); apply(); }));
+    cg.forEach((b) => b.addEventListener('click', () => { cty = cty === b.dataset.c ? '' : (b.dataset.c || ''); apply(); }));
+    q?.addEventListener('input', apply);
+    apply();
     // 폰: 이번 달 칸이 보이게 표를 옆으로 밀어 둠
     const tw = wrap.querySelector<HTMLElement>('.tw');
     const now = wrap.querySelector<HTMLElement>('thead th.now');
     const ch = wrap.querySelector<HTMLElement>('thead th.ch');
     if (tw && now && ch && tw.scrollWidth > tw.clientWidth) tw.scrollLeft = Math.max(0, now.offsetLeft - ch.offsetWidth - now.offsetWidth * 2);
-    btns.forEach((b) => b.addEventListener('click', () => {
-      btns.forEach((x) => x.classList.toggle('on', x === b));
-      const c = b.dataset.c;
-      trs.forEach((tr) => (tr.hidden = !!c && tr.dataset.c !== c));
-    }));
+    // 마우스를 올리면 해당 도시와 월을 함께 강조
+    const table = wrap.querySelector('table');
+    let last: Element[] = [];
+    const clear = () => { last.forEach((e) => e.classList.remove('hl')); last = []; };
+    table?.addEventListener('mouseover', (e) => {
+      const td = (e.target as HTMLElement).closest('td');
+      clear();
+      if (!td) return;
+      const m = td.dataset.m;
+      const tr = td.parentElement as HTMLElement;
+      last = [tr.querySelector('th.ch')!, table.querySelector(`thead th[data-m="${m}"]`)!, ...tr.querySelectorAll('td'), ...table.querySelectorAll(`td[data-m="${m}"]`)].filter(Boolean) as Element[];
+      last.forEach((x) => x.classList.add('hl'));
+    });
+    table?.addEventListener('mouseleave', clear);
   }
 </script>
 
 <style>
+  .wsearch { margin-bottom: 12px; }
+  .wsearch input { width: min(460px, 100%); padding: 12px 14px; font: inherit; font-size: 15px; border: 1px solid #cfdbe2; border-radius: 8px !important; }
+  .filt.sub { margin-top: -2px; }
+  .filt button { border-radius: 8px !important; border-color: #cfdbe2 !important; color: #173B56 !important; }
+  .filt button.on { background: #173B56 !important; color: #fff !important; border-color: #173B56 !important; }
+  .filt button[hidden] { display: none; }
+  .tw { max-height: 74vh; overflow: auto; border: 1px solid #E5EDF3 !important; border-radius: 8px !important; }
+  .mt { border-spacing: 4px; padding: 0 4px 4px; }
+  .mt th, .mt td { border-bottom: 0 !important; }
+  .mt thead th { position: sticky; top: 0; z-index: 3; background: #173B56 !important; color: #fff; border-radius: 6px !important; font-size: 13px; padding: 11px 4px; }
+  .mt thead th.now { background: #E8794A !important; color: #fff !important; }
+  .mt thead th.ch { z-index: 4; left: 0; }
+  .ch { background: #fff; border-right: 0 !important; }
+  .mt td { border-radius: 6px !important; }
+  .mt td a { border-radius: 6px !important; font-size: 14px; }
+  .g1, .g0 { background: #EAF1F6 !important; }
+  .mt td.now { box-shadow: inset 2px 0 0 #E8794A, inset -2px 0 0 #E8794A !important; }
+  .mt td.hl, .mt th.hl { filter: brightness(.94); }
+  .mt thead th.hl { background: #2684A8 !important; }
+  .mt td a:hover { outline: 2px solid #173B56; }
+  .rn { width: 11px; height: 11px; top: 3px; right: 4px; line-height: 0; }
+  .rn svg { width: 11px; height: 11px; fill: none; stroke: #173B56; stroke-width: 1.4; stroke-linecap: round; opacity: .7; }
+  .mt td { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
   .best { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .bc { display: flex; flex-direction: column; border: 0; overflow: hidden; text-decoration: none; color: var(--ink); background: #fff; }
   .bc:hover .bgimg { transform: scale(1.04); } .bc .bgimg { transition: transform .5s; }

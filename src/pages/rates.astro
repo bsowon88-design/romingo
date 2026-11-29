@@ -9,6 +9,15 @@ const date = rateList[0]?.line?.date || '';
 import rates from '../data/archive/rates.json';
 const data = rateList.map((r) => ({ cur: r.cur, name: r.name, ko: r.c.ko, value: r.value, unit: r.unit, hist: rates?.[r.cur]?.hist || null }));
 const mv = (cur) => { const h = rates?.[cur]?.hist; const v = rates?.[cur]?.value; return Array.isArray(h) && h.length >= 8 && h[0] ? ((v - h[0]) / h[0]) * 100 : null; };
+const spark = (cur) => {
+  const h = rates?.[cur]?.hist;
+  if (!Array.isArray(h) || h.length < 3) return null;
+  const a = h.slice(-8).concat([rates[cur].value]);
+  const mn = Math.min(...a), mx = Math.max(...a), rg = mx - mn || 1;
+  return a.map((v, i) => `${(i / (a.length - 1)) * 100},${28 - ((v - mn) / rg) * 24}`).join(' ');
+};
+const FEAT = ['JPY', 'VND', 'THB', 'TWD'].filter((c) => rateList.some((r) => r.cur === c));
+const featList = FEAT.map((c) => rateList.find((r) => r.cur === c));
 ---
 <Base blocks={true} title="오늘 환율 - 엔·달러·동·바트 등 여행 환율 계산기" desc="일본 엔, 미국 달러, 베트남 동, 태국 바트 등 여행 가는 나라의 오늘 환율(한국은행 매매기준율)과 원화 환전 계산기.">
   <PageBanner name="rates">
@@ -19,45 +28,79 @@ const mv = (cur) => { const h = rates?.[cur]?.hist; const v = rates?.[cur]?.valu
 
   {data.length ? (
     <>
-      <section class="calc blk">
-        <h2>환율 계산기</h2>
-        <div class="crow">
-          <label>원화<input id="won" type="number" inputmode="numeric" value="100000" min="0" step="1000" /></label>
-          <span class="arrow">→</span>
-          <label>나라
-            <select id="cur">
-              {data.map((r) => <option value={r.cur}>{r.ko} ({r.name})</option>)}
-            </select>
-          </label>
-        </div>
-        <p class="res" id="res">&nbsp;</p>
-        <div class="crow">
-          <label>현지 돈<input id="fx" type="number" inputmode="decimal" value="" min="0" /></label>
-          <span class="arrow">→</span>
-          <p class="res2" id="res2">원화 환산 금액 표시</p>
-        </div>
-      </section>
+      <div class="rtop">
+        <section class="calc card2">
+          <h2>환율 계산기 <small>원화를 원하는 나라 돈으로 바로 계산해 보세요</small></h2>
+          <div class="crow">
+            <label>원화 (KRW)<input id="won" type="number" inputmode="numeric" value="100000" min="0" step="1000" /></label>
+            <span class="arrow">⇄</span>
+            <label>나라 / 통화
+              <select id="cur">
+                {data.map((r) => <option value={r.cur}>{r.ko} ({r.name})</option>)}
+              </select>
+            </label>
+          </div>
+          <div class="resbox"><small>환산 금액</small><p class="res" id="res">&nbsp;</p></div>
+          <div class="qamt" role="group" aria-label="빠른 금액">
+            {[100000, 300000, 500000, 1000000].map((n) => <button type="button" data-w={n}>{n / 10000}만 원</button>)}
+          </div>
+          <div class="crow rev">
+            <label>현지 돈 → 원화<input id="fx" type="number" inputmode="decimal" value="" min="0" placeholder="현지 금액 입력" /></label>
+            <p class="res2" id="res2">원화 환산 금액 표시</p>
+          </div>
+        </section>
+
+        <section class="feat">
+          <h2>인기 여행국 환율 <small>최근 한 달 흐름</small></h2>
+          <div class="fgrid">
+            {featList.map((r) => (
+              <button type="button" class="fc" data-cur={r.cur}>
+                <span class="fh"><Flag iso={flagOf(r.c)} size={22} /> <b>{r.c.ko}</b> <small>{r.cur}</small></span>
+                <span class="fv">{r.line.line1}</span>
+                <span class="fm">
+                  {mv(r.cur) != null ? <em class={mv(r.cur) > 0 ? 'up' : 'dn'}>{mv(r.cur) > 0 ? '▲' : '▼'} {Math.abs(mv(r.cur)).toFixed(1)}%</em> : <em></em>}
+                  {spark(r.cur) && <svg viewBox="0 0 100 32" preserveAspectRatio="none" class={mv(r.cur) > 0 ? 'up' : 'dn'}><polyline points={spark(r.cur)} fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" /></svg>}
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+      </div>
 
       <section class="cheat blk" id="cheat">
         <div class="ch-h">
-          <h2>현지에서 보는 금액표 <small id="ch-name"></small></h2>
-          <button type="button" class="btn ghost" id="ch-save">이미지로 저장</button>
+          <h2>현지에서 보는 금액 <small id="ch-name"></small></h2>
         </div>
-        <p class="muted ch-n">현지에서 값을 볼 때 원화로 얼마쯤인지 바로 보세요. 위 계산기에서 국가를 변경하면 함께 업데이트됩니다. 인터넷이 없을 때를 위해 이미지로 저장해 두세요.</p>
+        <p class="muted ch-n">현지에서 값을 볼 때 원화로 얼마쯤인지 바로 보세요. 위 계산기에서 나라를 바꾸면 함께 바뀌어요.</p>
         <div class="ch-g" id="ch-g"></div>
         <p class="ch-trend" id="ch-trend"></p>
       </section>
 
-      <section class="blk"><h2>나라별 환율</h2>
-      <div class="rtab">
-        {rateList.map((r) => (
-          <a class="rr" href={`/country/${r.c.slug}/info/`}>
-            <span class="nm"><Flag iso={flagOf(r.c)} size={24} /> {r.c.ko} <small>{r.name}</small></span>
-            <b>{r.line.line1}</b>
-            <span class="muted">{r.line.line2}{mv(r.cur) != null && Math.abs(mv(r.cur)) >= 0.1 && <em class={mv(r.cur) > 0 ? 'up' : 'dn'}> · 한 달 {mv(r.cur) > 0 ? '▲' : '▼'}{Math.abs(mv(r.cur)).toFixed(1)}%</em>}</span>
-          </a>
-        ))}
-      </div>
+      <section class="blk">
+        <div class="rh">
+          <h2>나라별 환율</h2>
+          <input id="rsearch" type="search" placeholder="나라 또는 통화 검색 (예: 일본, 달러)" autocomplete="off" aria-label="환율 검색" />
+        </div>
+        <div class="rcards">
+          {rateList.map((r) => (
+            <button type="button" class="rc" data-cur={r.cur} data-s={`${r.c.ko} ${r.name} ${r.cur}`.toLowerCase()}>
+              <span class="nm"><Flag iso={flagOf(r.c)} size={24} /> {r.c.ko} <small>{r.name}</small></span>
+              <b>{r.line.line1}</b>
+              <span class="rcm"><span class="muted">{r.line.line2}</span>{mv(r.cur) != null && Math.abs(mv(r.cur)) >= 0.1 && <em class={mv(r.cur) > 0 ? 'up' : 'dn'}>{mv(r.cur) > 0 ? '▲' : '▼'}{Math.abs(mv(r.cur)).toFixed(1)}%</em>}</span>
+            </button>
+          ))}
+        </div>
+        <p class="muted">카드를 누르면 위 계산기가 그 나라로 바뀌어요.</p>
+      </section>
+
+      <section class="blk tips">
+        <h2>환전 전에 알아 두세요</h2>
+        <div class="tgrid">
+          <div class="tp t1"><b>카드 결제</b><p>현지에서 카드를 쓰면 카드사가 정한 환율과 해외 이용 수수료가 적용돼요. 카드사마다 달라서 사용 전에 확인해 보세요.</p></div>
+          <div class="tp t2"><b>현금 환전</b><p>은행·환전소마다 환전 수수료가 달라요. 출발 전에 몇 곳을 비교해 보면 좋아요.</p></div>
+          <div class="tp t3"><b>공항 환전</b><p>공항 환전소는 편리한 만큼 환율이 불리한 경우가 있어요. 필요한 만큼만 환전하는 게 좋아요.</p></div>
+          <div class="tp t4"><b>환율은 수시로 바뀌어요</b><p>이 화면은 한국은행 매매기준율이에요. 실제 환전·결제 환율과는 다를 수 있으니 출발 전에 다시 확인하세요.</p></div>
+        </div>
       </section>
     </>
   ) : (
@@ -86,6 +129,18 @@ const mv = (cur) => { const h = rates?.[cur]?.hist; const v = rates?.[cur]?.valu
     res2.textContent = f ? `${fmt(f)} ${r.name} ≈ ${fmt((f / r.unit) * r.value)}원` : `${r.name} 금액을 입력하면 원화로 환산해요`;
   }
   [won, cur, fx].forEach((el) => el?.addEventListener('input', calc));
+  document.querySelectorAll<HTMLButtonElement>('.qamt button').forEach((b) => b.addEventListener('click', () => {
+    if (won) won.value = b.dataset.w || '100000';
+    document.querySelectorAll('.qamt button').forEach((x) => x.classList.toggle('on', x === b));
+    calc();
+  }));
+  document.querySelectorAll<HTMLButtonElement>('.fc, .rc').forEach((b) => b.addEventListener('click', () => {
+    if (cur && b.dataset.cur) { cur.value = b.dataset.cur; cur.dispatchEvent(new Event('input')); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  }));
+  document.getElementById('rsearch')?.addEventListener('input', (e) => {
+    const v = (e.target as HTMLInputElement).value.trim().toLowerCase();
+    document.querySelectorAll<HTMLElement>('.rc').forEach((c) => { c.style.display = !v || (c.dataset.s || '').includes(v) ? '' : 'none'; });
+  });
   calc();
 
   // 현지 금액표 — 원화 1천 원쯤부터 시작하는 보기 좋은 금액들
@@ -144,39 +199,52 @@ const mv = (cur) => { const h = rates?.[cur]?.hist; const v = rates?.[cur]?.valu
 </script>
 
 <style>
-  .calc, .cheat { background: none !important; border-left: 0 !important; border-right: 0 !important; border-bottom: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
-  .calc h2 { margin-top: 0; }
-  .crow { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
-  .crow label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--sub); }
-  .crow input, .crow select { font: inherit; font-size: 17px; padding: 10px 12px; border: 1px solid var(--edge); border-bottom: 3px solid var(--sky); min-width: 180px; color: var(--ink); background: #fff; }
-  .arrow { font-size: 20px; padding-bottom: 10px; color: var(--sub); }
-  .res { font-size: 44px; letter-spacing: -0.04em; font-weight: 900; color: #0f2233; margin: 12px 0 4px; }
-  .res2 { font-size: 20px; font-weight: 800; color: var(--emerald-d); margin: 0 0 10px; }
+  .rtop { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; margin-top: 8px; align-items: start; }
+  .card2 { background: #F7FAFC; border: 1px solid #E5EDF3; border-radius: 8px !important; padding: 24px; }
+  .calc h2, .feat h2 { margin: 0 0 14px; font-size: 24px; color: #17364C; }
+  .calc h2 small, .feat h2 small { display: block; margin-top: 4px; font-size: 13.5px; font-weight: 500; color: var(--sub); }
+  .crow { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+  .crow label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--sub); flex: 1; }
+  .crow input, .crow select { font: inherit; font-size: 18px; padding: 12px 14px; border: 1px solid #cfdbe2; border-radius: 8px !important; background: #fff; min-width: 0; width: 100%; font-variant-numeric: tabular-nums; }
+  .arrow { font-size: 22px; padding-bottom: 12px; color: #2684A8; }
+  .resbox { margin: 16px 0 12px; padding: 18px 20px; background: #FDF1E9; border-radius: 8px !important; }
+  .resbox small { font-size: 13px; color: #8a5a44; font-weight: 600; }
+  .res { font-size: 36px; letter-spacing: -0.04em; font-weight: 800; color: #E8794A; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+  .qamt { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .qamt button { font: inherit; font-size: 14.5px; font-weight: 700; padding: 9px 16px; border: 1px solid #cfdbe2; background: #fff; color: #17364C; border-radius: 8px !important; cursor: pointer; }
+  .qamt button.on { background: #17364C; color: #fff; border-color: #17364C; }
+  .rev { padding-top: 14px; border-top: 1px solid #E5EDF3; }
+  .res2 { flex: 1; font-size: 19px; font-weight: 800; color: #1F8A70; margin: 0 0 12px; }
+  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fc { text-align: left; font: inherit; display: flex; flex-direction: column; gap: 6px; padding: 16px; background: #fff; border: 1px solid #E5EDF3; border-radius: 8px !important; cursor: pointer; color: #17364C; }
+  .fc:hover { border-color: #2684A8; }
+  .fh { display: flex; align-items: center; gap: 6px; font-size: 15px; } .fh small { color: var(--sub); font-weight: 600; }
+  .fv { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .fm { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .fm svg { width: 90px; height: 30px; } .fm svg.up polyline { stroke: #D9534F; } .fm svg.dn polyline { stroke: #2F78C4; }
+  em.up { color: #D9534F; font-style: normal; font-weight: 700; font-size: 13.5px; } em.dn { color: #2F78C4; font-style: normal; font-weight: 700; font-size: 13.5px; }
   .ch-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .ch-h h2 { margin: 0; }
-  .ch-h h2 small { font-size: 14px; color: var(--sub); font-weight: 600; }
-  .ch-n { font-size: 13px; margin: 6px 0 10px; }
-  .ch-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .ch-g :global(.ch-r) { display: flex; flex-direction: column; gap: 2px; background: none; border: 0; border-top: 1px solid #cfdbe2; padding: 12px 2px 4px; }
-  .ch-g :global(.ch-r span) { font-size: 13px; color: var(--sub); font-weight: 600; }
-  .ch-g :global(.ch-r b) { font-size: 24px; color: var(--sea); font-variant-numeric: tabular-nums; }
-  .ch-trend { font-size: 13.5px; font-weight: 600; margin: 10px 0 0; }
-  .rr em { font-style: normal; font-weight: 700; }
-  .rr em.up { color: #d6383a; } .rr em.dn { color: #2f78c4; }
-  @media (max-width: 760px) { .ch-g { grid-template-columns: 1fr 1fr; } }
-  .rtab { padding: 0; border-top: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
-  .rr b { white-space: nowrap; font-size: 24px; letter-spacing: -0.03em; font-weight: 900; font-variant-numeric: tabular-nums; }
-  .rr { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4px 10px; align-items: center; padding: 16px 4px; border-top: 1px solid #d5dde2; text-decoration: none; }
-  .rr:hover { background: #e9f7fb; }
-  .rr .muted { grid-column: 1 / -1; font-size: 12.5px; }
-  .nm { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
-  .nm small { color: var(--sub); font-weight: 500; }
-  @media (max-width: 860px) { .rtab { grid-template-columns: 1fr; } }
-  @media (max-width: 620px) {
-    .rr { grid-template-columns: 1fr 1fr; }
-    .rr .muted { display: none; }
-    .crow input, .crow select { min-width: 0; width: 100%; }
-    .crow label { flex: 1; }
-    .res2 { width: 100%; }
-  }
+  .ch-h h2 { margin: 0; color: #17364C; } .ch-h h2 small { font-size: 14px; color: var(--sub); font-weight: 600; }
+  .ch-n { font-size: 13px; margin: 6px 0 12px; }
+  .ch-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .ch-g :global(.ch-r) { display: flex; flex-direction: column; align-items: center; gap: 4px; background: #fff; border: 1px solid #E5EDF3; border-radius: 8px !important; padding: 16px 8px; text-align: center; }
+  .ch-g :global(.ch-r span) { font-size: 14px; color: var(--sub); font-weight: 600; }
+  .ch-g :global(.ch-r b) { font-size: 22px; color: #E8794A; font-variant-numeric: tabular-nums; }
+  .ch-trend { font-size: 13.5px; font-weight: 600; margin: 12px 0 0; }
+  .rh { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .rh h2 { margin: 0; color: #17364C; }
+  .rh input { flex: 0 1 380px; padding: 12px 14px; font: inherit; font-size: 15px; border: 1px solid #cfdbe2; border-radius: 8px !important; }
+  .rcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .rc { font: inherit; text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: #fff; border: 1px solid #E5EDF3; border-radius: 8px !important; cursor: pointer; color: #17364C; }
+  .rc:hover { border-color: #2684A8; background: #F7FAFC; }
+  .rc b { font-size: 22px; letter-spacing: -0.03em; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rcm { display: flex; justify-content: space-between; font-size: 12.5px; }
+  .nm { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; } .nm small { color: var(--sub); font-weight: 500; }
+  .tgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .tp { padding: 20px; border-radius: 8px !important; background: #F7FAFC; border: 1px solid #E5EDF3; }
+  .tp b { display: block; font-size: 16.5px; color: #17364C; margin-bottom: 6px; }
+  .tp p { margin: 0; font-size: 14px; line-height: 1.65; color: #4b6070; }
+  .tp.t1 { background: #EAF4F9; } .tp.t2 { background: #E9F5F1; } .tp.t3 { background: #FDF1E9; } .tp.t4 { background: #F7FAFC; }
+  @media (max-width: 960px) { .rtop { grid-template-columns: 1fr; } .rcards { grid-template-columns: 1fr 1fr; } .tgrid { grid-template-columns: 1fr 1fr; } .ch-g { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .rcards, .tgrid, .fgrid { grid-template-columns: 1fr; } .res { font-size: 30px; } }
 </style>

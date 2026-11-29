@@ -31,6 +31,7 @@ const top = cities.map((o) => o.list[0]).filter((v) => v && !seen.has(v.id) && s
       <YtCards list={top} />
 
       <h2>도시별 여행 영상</h2>
+      <input class="fsearch left" type="search" data-fsearch="#vcity .vc" placeholder="도시 이름으로 찾기" autocomplete="off" aria-label="도시 검색" />
       <div class="gfil" id="vfil">
         <button type="button" class="on" data-r="">전체 <small>{cities.length}</small></button>
         {regs.map(([k, l, n]) => <button type="button" data-r={k}>{l} <small>{n}</small></button>)}

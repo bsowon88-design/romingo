@@ -21,7 +21,7 @@ const dists = [...new Set(places.map((p) => p.dist).filter(Boolean))].sort((a, b
 const distN = Object.fromEntries(dists.map((x) => [x, places.filter((p) => p.dist === x).length]));
 const top = places.slice(0, 3).map((p) => p.t.replace(/\s*\[.*?\]\s*/g, ' ').trim());
 ---
-<Base title={`${r.ko} 여행 - 가볼 만한 곳·축제·날씨`} desc={`${r.full} 가볼 만한 곳 ${places.length}곳과 지금 열리는 축제, 9일 날씨 예보. ${top.join(', ')} 등 한국관광공사 자료를 바탕으로 정리했습니다.`}>
+<Base band={r.slug === 'seoul' ? 'p-deoksu' : r.slug === 'jeju' ? 'p-jeju' : 'p-hanok'} title={`${r.ko} 여행 - 가볼 만한 곳·축제·날씨`} desc={`${r.full} 가볼 만한 곳 ${places.length}곳과 지금 열리는 축제, 9일 날씨 예보. ${top.join(', ')} 등 한국관광공사 자료를 바탕으로 정리했습니다.`}>
   <p class="crumb"><a href="/">홈</a> › <a href="/domestic/">국내여행</a> › {r.ko}</p>
   <h1>{r.ko} 여행</h1>
   <p class="lead">{r.full}에서 주말에 일부러 찾아갈 만한 곳 {places.length}곳{fests.length > 0 && `과 축제 ${fests.length}개`}</p>

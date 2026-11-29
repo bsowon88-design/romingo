@@ -666,6 +666,12 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   body.home.photo .hero .isearch input, body.home.photo .hero .search input { color: #0f2233; }
   body.home.photo .hero .search .sb, body.home.photo .hero button { color: #fff; }
   @media (max-width: 760px) { body.home.photo::before { height: 700px; background-position: 70% center;} body.home.photom::before { background-image: linear-gradient(to bottom, rgba(8,20,32,.30) 0%, rgba(8,20,32,.10) 40%, rgba(8,20,32,.55) 100%), url('/bg/hero-winter-m.webp'); } }
+  body.home.photo .hero-l *:not(input):not(em):not(.sbtn) { color: #fff; }
+  body.home.photo .hero-l input { color: #0f2233; }
+  .hcr { display: none; }
+  body.home.photo .hcr { display: block; position: absolute; right: 12px; bottom: 14px; margin: 0; font-size: 11px; color: rgba(255,255,255,.8); z-index: 6; }
+  body.home.photo .hcr .hmb { display: none; }
+  @media (max-width: 760px) { body.home.photom .hcr .hpc { display: none; } body.home.photom .hcr .hmb { display: inline; } }
   /* 맨 위 한 줄 */
   @media (min-width: 1024px) {
     .mast { max-width: none; margin: 0; justify-content: center; gap: 22px; padding: 9px 24px; background: #fff; border-bottom: 1px solid #dfe6ea; }

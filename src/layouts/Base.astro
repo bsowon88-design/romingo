@@ -762,6 +762,10 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   @media (max-width: 760px) { body.home.photo::before { height: 700px; background-position: 70% center;} body.home.photom::before { background-image: linear-gradient(to bottom, rgba(8,20,32,.30) 0%, rgba(8,20,32,.10) 40%, rgba(8,20,32,.55) 100%), url('/bg/hero-winter-m.webp'); } }
   body.home.photo .hero-l *:not(input):not(em):not(.sbtn) { color: #fff; }
   body.home.photo .hero-l input { color: #0f2233; }
+  /* 홈 큰 사진 위 검색 결과 목록은 흰 바탕이라 글씨를 어둡게 */
+  body.home.photo .hero .ires, body.home.photo .hero .ires * { color: var(--ink) !important; text-shadow: none !important; }
+  body.home.photo .hero .ires .sgo { color: var(--sea) !important; }
+  body.home.photo .hero .ires .shint { color: var(--sub) !important; }
   .hcr { display: none; }
   body.home.photo .hcr { display: block; position: absolute; right: 12px; bottom: 14px; margin: 0; font-size: 11px; color: rgba(255,255,255,.8); z-index: 6; }
   body.home.photo .hcr .hmb { display: none; }

@@ -33,6 +33,8 @@ const en = entryOf(city.country);
 const ph = cityPhoto(city.slug) || countryPhoto(co.slug);
 const spots = (g.spots || []).map((sp, i) => ({ ...sp, ph: photoOf(`spot:${g.city}:${i}`) }));
 const spotItems = spots.map((sp) => ({ ph: sp.ph, title: sp.name, sub: sp.desc }));
+const secPh = [...spots.map((x) => x.ph).filter(Boolean), ...(ph ? [ph] : [])];
+const sph = (i) => (secPh.length ? secPh[(i + 1) % secPh.length] : null);
 const best = HAS_CLIMATE(city.slug) ? bestMonths(city.slug) : [];
 const nowM = +new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date());
 const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천 일정·주의할 점`;
@@ -87,41 +89,62 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
   <CitySafety city={city} />
   <a class="addtrip" href={`/my/?add=${city.slug}`}>{city.ko} 여행을 나의 여행에 추가</a>
 
-  <h2 id="areas">숙소 잡기 좋은 곳</h2>
+  <section class="gsec"><div class="gl"><h2 id="areas">숙소 잡기 좋은 곳</h2>{sph(0) && <figure class="gfig"><img src={sph(0).src(720, 540)} srcset={sph(0).srcset(720, 540)} alt={sph(0).alt || city.ko} loading="lazy" style={`background:${sph(0).color}`} /><PhotoCredit p={sph(0)} /></figure>}</div><div class="gr">
   <div class="areas">
     {g.areas.map((a) => <div class="card"><b>{a.name}</b><p>{a.why}</p></div>)}
   </div>
   <PrepLinks cat="stay" country={city.country} title={`${city.ko} 숙소 찾기`}
     urls={{ ...(agodaCity(city.slug) ? { agoda: agodaCity(city.slug) } : {}), ...(hcCity(city.slug) ? { hotelscombined: hcCity(city.slug) } : {}) }}
     extra={rakutenCity(city.slug) ? [{ id: 'rakuten', name: '라쿠텐 트래블', best: '일본 호텔부터 온천 료칸까지 한곳에서', url: rakutenCity(city.slug), extra: true }] : []} />
+  </div></section>
 
-  <h2 id="airport">공항에서 시내 가기</h2>
+  <section class="gsec"><div class="gl"><h2 id="airport">공항에서 시내 가기</h2>{sph(1) && <figure class="gfig"><img src={sph(1).src(720, 540)} srcset={sph(1).srcset(720, 540)} alt={sph(1).alt || city.ko} loading="lazy" style={`background:${sph(1).color}`} /><PhotoCredit p={sph(1)} /></figure>}</div><div class="gr">
   <ul class="card list">{g.airport.map((x) => <li>{x}</li>)}</ul>
   <a class="agoda" href={ttangSearch(city.ko)} target="_blank" rel="sponsored nofollow noopener">
     <b>땡처리닷컴에서 {city.ko} 특가 항공·패키지 보기</b><small>출발이 가까운 마감 특가</small><em>광고</em><i>↗</i>
   </a>
+  </div></section>
 
-  <h2 id="move">시내 교통</h2>
+  <section class="gsec"><div class="gl"><h2 id="move">시내 교통</h2>{sph(2) && <figure class="gfig"><img src={sph(2).src(720, 540)} srcset={sph(2).srcset(720, 540)} alt={sph(2).alt || city.ko} loading="lazy" style={`background:${sph(2).color}`} /><PhotoCredit p={sph(2)} /></figure>}</div><div class="gr">
   <ul class="card list">{g.transport.map((x) => <li>{x}</li>)}</ul>
   {city.country === 'japan' && <PrepLinks cat="car" country="japan" title="일본 렌터카" />}
+  </div></section>
 
-  <h2 id="plan">추천 일정</h2>
+  <section class="gsec"><div class="gl"><h2 id="plan">추천 일정</h2>{sph(3) && <figure class="gfig"><img src={sph(3).src(720, 540)} srcset={sph(3).srcset(720, 540)} alt={sph(3).alt || city.ko} loading="lazy" style={`background:${sph(3).color}`} /><PhotoCredit p={sph(3)} /></figure>}</div><div class="gr">
   <ol class="plan">
     {g.itinerary.map((d) => <li class="card"><b>{d.day}</b><span>{d.plan}</span></li>)}
   </ol>
+  </div></section>
 
-  <h2 id="money">돈·결제·인터넷</h2>
+  <section class="gsec"><div class="gl"><h2 id="money">돈·결제·인터넷</h2>{sph(4) && <figure class="gfig"><img src={sph(4).src(720, 540)} srcset={sph(4).srcset(720, 540)} alt={sph(4).alt || city.ko} loading="lazy" style={`background:${sph(4).color}`} /><PhotoCredit p={sph(4)} /></figure>}</div><div class="gr">
   <ul class="card list">{[...g.money, ...g.sim].map((x) => <li>{x}</li>)}</ul>
   <PrepLinks cat="data" country={city.country} title={`${city.ko} 데이터 준비 (eSIM·유심)`} />
   <CoupangChips keys={cpFor(city.slug, city.country)} title={`${city.ko} 여행 전 챙겨 보세요`} />
+  </div></section>
 
-  <h2 id="caution">주의할 점</h2>
+  <section class="gsec"><div class="gl"><h2 id="caution">주의할 점</h2>{sph(5) && <figure class="gfig"><img src={sph(5).src(720, 540)} srcset={sph(5).srcset(720, 540)} alt={sph(5).alt || city.ko} loading="lazy" style={`background:${sph(5).color}`} /><PhotoCredit p={sph(5)} /></figure>}</div><div class="gr">
   <ul class="card list warn">{g.caution.map((x) => <li>{x}</li>)}</ul>
+  </div></section>
 
   <p class="muted" style="margin-top:22px">마지막 확인 {g.updated} · 교통·요금·운영 시간은 수시로 변경될 수 있습니다. 출발 전에 공식 안내를 한 번 더 확인하세요.</p>
 </Base>
 
 <style>
+  .gsec { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; margin: 72px 0 0; padding-top: 28px; border-top: 2px solid #0f2233; align-items: start; }
+  .gsec .gl { position: sticky; top: 90px; }
+  .gsec h2 { margin: 0 0 18px; font-size: 34px; line-height: 1.15; }
+  .gfig { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; }
+  .gfig img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gr .card { border: 0 !important; background: transparent !important; padding: 0 !important; }
+  .gr .areas { display: block; }
+  .gr .areas .card { padding: 16px 0 !important; border-bottom: 1px solid #cfd8df !important; }
+  .gr .areas b { font-size: 19px; }
+  .gr .list { list-style: none; padding: 0; }
+  .gr .list li { margin: 0; padding: 16px 0; border-bottom: 1px solid #cfd8df; font-size: 16.5px; line-height: 1.7; }
+  .gr .plan { gap: 0; }
+  .gr .plan li { padding: 16px 0; border-bottom: 1px solid #cfd8df; }
+  .gr .warn { background: transparent; }
+  @media (max-width: 860px) { .gsec { grid-template-columns: 1fr; gap: 18px; margin-top: 48px; } .gsec .gl { position: static; } .gsec h2 { font-size: 26px; } }
   .ghero { margin-top: 10px; padding: 26px 22px; border-radius: 20px; color: #fff; background: radial-gradient(circle at 95% 0%, rgba(255,255,255,.25) 0 90px, transparent 91px), linear-gradient(135deg, var(--c1), var(--c2)); }
   .ghero.photo { min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 30px; }
   .ghero .eyebrow { margin: 0; font-weight: 700; opacity: .9; }

@@ -11,15 +11,15 @@ export function sym(code: string): [string, string] {
   const c = code || '';
   if (/thunder/.test(c)) return ['⛈️', '뇌우'];
   if (/sleet/.test(c)) return ['🌨️', '진눈깨비'];
-  if (/snow/.test(c)) return ['❄️', '눈'];
+  if (/snow/.test(c)) return ['❄︎', '눈'];
   if (/heavyrain/.test(c)) return ['🌧️', '많은 비'];
-  if (/lightrain/.test(c)) return ['🌦️', '약한 비'];
+  if (/lightrain/.test(c)) return ['☂︎', '약한 비'];
   if (/rain/.test(c)) return ['🌧️', '비'];
   if (/fog/.test(c)) return ['🌫️', '안개'];
   if (/cloudy/.test(c) && !/partly/.test(c)) return ['☁️', '흐림'];
   if (/partlycloudy/.test(c)) return ['⛅', '구름 조금'];
-  if (/fair/.test(c)) return ['🌤️', '대체로 맑음'];
-  return ['☀️', '맑음'];
+  if (/fair/.test(c)) return ['☁︎', '대체로 맑음'];
+  return ['☀︎', '맑음'];
 }
 
 export const WD = ['일', '월', '화', '수', '목', '금', '토'];

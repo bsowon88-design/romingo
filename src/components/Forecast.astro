@@ -7,7 +7,7 @@ const nowM = +new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 
 const avg = cl ? cl.m[nowM - 1] : null;
 ---
 <section class="fcast" data-fc={city.slug} id="forecast">
-  <h2>🌤️ {city.ko} 날씨 예보 <small>앞으로 9일쯤</small></h2>
+  <h2>{city.ko} 날씨 예보 <small>앞으로 9일쯤</small></h2>
   <div class="fdays"><p class="fwait">예보 불러오는 중…</p></div>
   <p class="fnote">
     그 뒤 날짜는 <a href={`/weather/${city.slug}/`}>월별 평균</a>을 보세요{avg && <> (이번 달 평균 {t1(avg.hi)} / {t1(avg.lo)})</>}.
@@ -38,7 +38,7 @@ const avg = cl ? cl.m[nowM - 1] : null;
       })
       .catch(() => {
         wrap.innerHTML = '';
-        wrap.append(el('p', 'fwait', '⏳ 예보 불러오는 중 · 잠시 후 다시 확인해 주세요.'));
+        wrap.append(el('p', 'fwait', '예보 불러오는 중 · 잠시 후 다시 확인해 주세요.'));
       });
   });
 </script>

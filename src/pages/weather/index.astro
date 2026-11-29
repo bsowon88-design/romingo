@@ -86,7 +86,7 @@ const tCls = (d) => { const t = (d.hi + d.lo) / 2; return t >= 28 ? 'hot' : t < 
                 {r.cells.map((k) => (
                   <td class:list={[lvCls(k.s), { now: k.m === nowM }]}>
                     <a href={`/weather/${r.x.slug}/${k.m}/`} title={`${r.x.ko} ${k.m}월 · 최고 ${Math.round(k.d.hi)}° 최저 ${Math.round(k.d.lo)}° · 비 ${Math.round(k.d.rdays)}일`} class={tCls(k.d)}>
-                      {Math.round(k.d.hi)}°{k.snow && k.rain >= 2 ? <i class="rn">❄️</i> : k.rain >= 3 && <i class="rn">💧</i>}
+                      {Math.round(k.d.hi)}°{k.snow && k.rain >= 2 ? <i class="rn">❄︎</i> : k.rain >= 3 && <i class="rn">☂︎</i>}
                     </a>
                   </td>
                 ))}

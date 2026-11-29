@@ -3,7 +3,7 @@
 const { region, title = '' } = Astro.props;
 ---
 <section class="kfc" data-kfc={`kr-${region.slug}`}>
-  <h2>🌤️ {title || `${region.ko} 날씨`} <small>{region.wx.ko} 기준 · 앞으로 9일쯤</small></h2>
+  <h2>{title || `${region.ko} 날씨`} <small>{region.wx.ko} 기준 · 앞으로 9일쯤</small></h2>
   <div class="kdays"><p class="kwait">예보 불러오는 중…</p></div>
   <p class="ksrc">예보: 노르웨이 기상청(MET Norway)</p>
 </section>
@@ -31,7 +31,7 @@ const { region, title = '' } = Astro.props;
       })
       .catch(() => {
         wrap.innerHTML = '';
-        wrap.append(el('p', 'kwait', '⏳ 예보 준비 중 · 몇 시간 안에 표시됩니다.'));
+        wrap.append(el('p', 'kwait', '예보 준비 중 · 몇 시간 안에 표시됩니다.'));
       });
   });
 </script>

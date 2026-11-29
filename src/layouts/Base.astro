@@ -672,7 +672,15 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   body.home.photo .hcr { display: block; position: absolute; right: 12px; bottom: 14px; margin: 0; font-size: 11px; color: rgba(255,255,255,.8); z-index: 6; }
   body.home.photo .hcr .hmb { display: none; }
   @media (max-width: 760px) { body.home.photom .hcr .hpc { display: none; } body.home.photom .hcr .hmb { display: inline; } }
-  /* 상세 페이지 머리글: 본문 바로 아래의 crumb · h1 · lead 를 가운데 정렬 */
+  /* 박스형 카드 → 가는 선 */
+  .gcard, .bc { border: 0 !important; border-bottom: 2px solid #0f2233 !important; background: transparent !important; }
+  .q { border: 0 !important; border-top: 1px solid #0f2233 !important; background: transparent !important; }
+  .agoda { border: 0 !important; border-top: 1px solid #cfd8df !important; border-bottom: 1px solid #cfd8df !important; background: transparent !important; }
+  .gfil button, .gfil a, .chips a, .chips button { border-radius: 0 !important; }
+  .prep { border: 0 !important; border-top: 1px solid #cfd8df !important; border-bottom: 1px solid #cfd8df !important; background: transparent !important; border-radius: 0 !important; }
+  .kk, .cp, .cpk, .ads, .adbox { border: 0 !important; border-top: 1px solid #cfd8df !important; border-bottom: 1px solid #cfd8df !important; background: transparent !important; border-radius: 0 !important; }
+  .kk a, .cp a { background: transparent !important; }
+  /* 상세 페이지 머리글 */
   main.wrap > .crumb { text-align: center; margin: 44px 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .16em; }
   main.wrap > h1 { text-align: center; margin: 0 0 14px; font-size: 52px; line-height: 1.12; letter-spacing: -0.045em; font-weight: 800; color: #0f2233; }
   main.wrap > h1 { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }

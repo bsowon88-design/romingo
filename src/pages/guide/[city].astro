@@ -37,6 +37,8 @@ const secPh = [...spots.map((x) => x.ph).filter(Boolean), ...(ph ? [ph] : [])];
 const sph = (i) => (secPh.length ? secPh[(i + 1) % secPh.length] : null);
 const best = HAS_CLIMATE(city.slug) ? bestMonths(city.slug) : [];
 const nowM = +new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date());
+import { AIRPORT_EXTRA } from '../../data/airportExtra.js';
+const AX = AIRPORT_EXTRA[city.slug] || {};
 const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천 일정·주의할 점`;
 ---
 <Base title={title} desc={`${city.ko} 자유여행 준비: ${g.intro}`}>
@@ -100,7 +102,8 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
   </div></section>
 
   <section class="gsec"><div class="gl"><h2 id="airport">공항에서 시내 가기</h2>{sph(1) && <figure class="gfig"><img src={sph(1).src(720, 540)} srcset={sph(1).srcset(720, 540)} alt={sph(1).alt || city.ko} loading="lazy" style={`background:${sph(1).color}`} /><PhotoCredit p={sph(1)} /></figure>}</div><div class="gr">
-  <ul class="card list">{g.airport.map((x) => <li>{x}</li>)}</ul>
+  <ul class="card list">{[...g.airport, ...(AX.add || [])].map((x) => <li>{x}</li>)}</ul>
+  {AX.night && <div class="card night"><b>밤늦게 도착한다면</b><ul class="list">{AX.night.map((x) => <li>{x}</li>)}</ul></div>}
   <a class="agoda" href={ttangSearch(city.ko)} target="_blank" rel="sponsored nofollow noopener">
     <b>땡처리닷컴에서 {city.ko} 특가 항공·패키지 보기</b><small>출발이 가까운 마감 특가</small><em>광고</em><i>↗</i>
   </a>
@@ -136,6 +139,8 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
   .gsec h2 { margin: 0 0 18px; font-size: 34px; line-height: 1.15; }
   .gfig { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; }
   .gfig img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gr .night { margin-top: 14px; padding: 14px 16px !important; background: #F2F6F9 !important; border-radius: 8px !important; }
+  .gr .night > b { display: block; margin-bottom: 6px; color: #173B56; }
   .gr .card { border: 0 !important; background: transparent !important; padding: 0 !important; }
   .gr .areas { display: block; }
   .gr .areas .card { padding: 16px 0 !important; border-bottom: 1px solid #cfd8df !important; }

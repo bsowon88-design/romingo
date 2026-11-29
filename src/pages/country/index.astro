@@ -11,7 +11,7 @@ const counts = [0, 1, 2, 3, 4].map((n) => countryCards.filter((c) => lvOf(c) ===
 const FILTERS = [['all', '전체', countryCards.length, ''], ...[0, 1, 2, 3, 4].filter((n) => counts[n]).map((n) => [String(n), n ? `${n}단계 ${ALARM_KO[n].label}` : '경보 없음', counts[n], n ? ALARM_KO[n].cls : 'm0'])];
 const guides = GUIDES.map((g) => cityBySlug[g.city]).filter(Boolean);
 ---
-<Base blocks={true} title="나라별 여행 정보 - 안전·시차·전압·긴급번호" desc="일본, 대만, 베트남, 태국, 필리핀 등 인기 여행지의 안전 상태와 시차, 통화, 전압, 긴급번호를 나라별로 확인하세요.">
+<Base band="winter-a" blocks={true} title="나라별 여행 정보 - 안전·시차·전압·긴급번호" desc="일본, 대만, 베트남, 태국, 필리핀 등 인기 여행지의 안전 상태와 시차, 통화, 전압, 긴급번호를 나라별로 확인하세요.">
   <PageBanner name="country">
     <p class="crumb"><a href="/">홈</a> › 나라별</p>
     <h1>나라별 여행 정보</h1>

@@ -11,7 +11,7 @@ const y0 = KR_HOLIDAYS[0]?.d.slice(0, 4) || '';
 const y1 = KR_HOLIDAYS[KR_HOLIDAYS.length - 1]?.d.slice(0, 4) || '';
 const years = y0 === y1 ? y0 : `${y0}~${y1}`;
 ---
-<Base title={`${years} 연차 꿀팁 - 공휴일에 연차 붙여 해외여행 가기 좋은 날`} desc={`${years} 한국 공휴일에 연차를 며칠 붙이면 며칠 쉴 수 있는지 자동으로 계산했습니다. 그 기간 날씨 좋은 해외 여행지와 현지 연휴 여부도 함께 확인할 수 있습니다.`}>
+<Base band="winter-a" title={`${years} 연차 꿀팁 - 공휴일에 연차 붙여 해외여행 가기 좋은 날`} desc={`${years} 한국 공휴일에 연차를 며칠 붙이면 며칠 쉴 수 있는지 자동으로 계산했습니다. 그 기간 날씨 좋은 해외 여행지와 현지 연휴 여부도 함께 확인할 수 있습니다.`}>
   <PageBanner name="holidays">
     <p class="crumb"><a href="/">홈</a> › 연차 꿀팁</p>
     <h1>연차 꿀팁 해외여행 달력</h1>

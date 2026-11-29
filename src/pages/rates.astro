@@ -19,7 +19,7 @@ const spark = (cur) => {
 const FEAT = ['JPY', 'VND', 'THB', 'TWD'].filter((c) => rateList.some((r) => r.cur === c));
 const featList = FEAT.map((c) => rateList.find((r) => r.cur === c));
 ---
-<Base blocks={true} title="오늘 환율 - 엔·달러·동·바트 등 여행 환율 계산기" desc="일본 엔, 미국 달러, 베트남 동, 태국 바트 등 여행 가는 나라의 오늘 환율(한국은행 매매기준율)과 원화 환전 계산기.">
+<Base band="jeju-pc" blocks={true} title="오늘 환율 - 엔·달러·동·바트 등 여행 환율 계산기" desc="일본 엔, 미국 달러, 베트남 동, 태국 바트 등 여행 가는 나라의 오늘 환율(한국은행 매매기준율)과 원화 환전 계산기.">
   <PageBanner name="rates">
     <p class="crumb"><a href="/">홈</a> › 환율</p>
     <h1>오늘 여행 환율</h1>

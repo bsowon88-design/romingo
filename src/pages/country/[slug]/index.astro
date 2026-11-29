@@ -13,6 +13,7 @@ import { HAS_CLIMATE, climateOf, travelScore, scoreLabel, t1 } from '../../../da
 import { GUIDES } from '../../../data/guides.js';
 import { kstDate } from '../../../data/place.js';
 import { entryOf, KIND_KO } from '../../../data/entry.js';
+import { rateMove, fmtPct, COUNTRY_PAIRS } from '../../../data/ctrycompare.js';
 
 export function getStaticPaths() {
   return COUNTRIES.map((c) => ({ params: { slug: c.slug }, props: { c } }));
@@ -34,6 +35,9 @@ const guides = GUIDES.map((g) => CITIES.find((x) => x.slug === g.city)).filter((
 const adjusts = countryAdjusts(c, 3);
 const bigQ = st.quakes.filter((q) => q.mag >= 5 && BUILT_AT - q.time <= 90 * 864e5).slice(0, 3);
 const others = COUNTRIES.filter((x) => x.region === c.region && x.slug !== c.slug);
+const mv = rateMove(c);
+const pairs = COUNTRY_PAIRS.filter((p) => p.includes(c.slug)).map((p) => COUNTRIES.find((x) => x.slug === p.find((y) => y !== c.slug))).filter(Boolean).slice(0, 3);
+const wa = (w) => { const k = w.charCodeAt(w.length - 1) - 0xac00; return k >= 0 && k % 28 ? '과' : '와'; };
 const partial = alarm && alarm.levels.length && alarm.levels.every((l) => /일부/.test(l.region));
 
 const title = `${c.ko} 여행 정보 모아보기 - 안전·날씨·환율·가이드`;
@@ -45,10 +49,14 @@ const desc = `${c.ko} 여행 전 한눈에: 안전 상태, 외교부 여행경�
     <div class="tiles">
       {en && <a class="tile" href={`/country/${c.slug}/info/`}><span class="tl">입국</span><b>{en.stay}</b><small class={en.kind === 'free' && !en.musts.length ? 'ok' : 'need'}>{en.musts.length ? `출발 전 ${en.musts.length}가지 준비 →` : en.kind === 'free' ? '미리 신청할 것 없음' : '입국 안내 보기 →'}</small></a>}
       <a class="tile" href={`/country/${c.slug}/info/`}><span class="tl">시차{c.tzLabel && ` (${c.tzLabel})`}</span><b>{tzDiffText(diff)}</b></a>
-      <a class={`tile ${rate ? 'rate' : ''}`} href={`/country/${c.slug}/info/`}><span class="tl">환율</span><b class={rate ? 'rv' : ''}>{rate ? rate.line1 : c.currency}</b>{rate && <small>{rate.line2}</small>}</a>
+      <a class={`tile ${rate ? 'rate' : ''}`} href={`/country/${c.slug}/info/`}><span class="tl">환율</span><b class={rate ? 'rv' : ''}>{rate ? rate.line1 : c.currency}</b>{rate && <small>{rate.line2}</small>}{mv && <small class="mv">최근 변동 {fmtPct(mv.pct)}</small>}</a>
       <a class="tile" href={`/country/${c.slug}/info/`}><span class="tl">전압·플러그</span><b>{c.volt} · {c.plug}</b><small class={c.adapter ? 'need' : 'ok'}>{c.adapter ? '변환 어댑터 필요' : '한국 플러그 대부분 사용 가능'}</small></a>
       {c.flight && <a class="tile" href={`/country/${c.slug}/info/`}><span class="tl">인천에서 직항</span><b>{c.flight}</b></a>}
     </div>
+    <p class="cmpgo">
+      <a class="cmpb" href={`/compare/country/?a=${c.slug}`}>다른 나라와 비교하기</a>
+      {pairs.map((x) => <a class="cmpc" href={`/compare/country/?a=${c.slug}&b=${x.slug}`}>{x.ko}{wa(x.ko)} 비교</a>)}
+    </p>
 
 
     {guides.length > 0 && (
@@ -184,6 +192,11 @@ const desc = `${c.ko} 여행 전 한눈에: 안전 상태, 외교부 여행경�
   .wbox.card, .sbox.card { border: 1px solid #dfe7ec !important; background: #fff !important; border-radius: 12px !important; box-shadow: 0 1px 2px rgba(15,34,51,.05); }
   .sbox.card:hover, .wbox.card:hover { border-color: var(--sky) !important; }
   .s-alert.card { border-color: #f1b3b4 !important; background: #fff5f5 !important; }
+  .cmpgo { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+  .cmpgo a { font-size: 13.5px; font-weight: 700; text-decoration: none; padding: 8px 14px; border-radius: 999px !important; border: 1px solid #dfe7ec; color: #0f2233; background: #fff; }
+  .cmpgo .cmpb { background: #173B56; color: #fff; border-color: #173B56; }
+  .cmpgo a:hover { border-color: var(--sky); }
+  .cty .tile small.mv { color: var(--sub); }
   .sc, .calls a { border-radius: 999px !important; }
   .calls a { border-radius: 12px !important; }
   .calls { display: flex; flex-wrap: wrap; gap: 8px; }

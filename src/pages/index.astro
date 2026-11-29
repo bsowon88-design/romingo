@@ -154,6 +154,16 @@ const QUICK = [
     </section>
   )}
 
+  <section class="sea4" aria-label="계절별 여행">
+    <div class="wint-h"><h2>계절 따라 떠나는 여행</h2><a href="/weather/">월별 날씨 보기 →</a></div>
+    <div class="sea4-g">
+      <a href="/weather/"><img src="/bg/h-spring.webp" alt="벚꽃과 붉은 탑" loading="lazy" /><span><b>봄</b><small>벚꽃 시즌 가기 좋은 곳</small></span></a>
+      <a href="/weather/"><img src="/bg/h-summer.webp" alt="해 질 녘 바닷가" loading="lazy" /><span><b>여름</b><small>바다와 휴양지</small></span></a>
+      <a href="/weather/"><img src="/bg/h-autumn.webp" alt="가을 단풍과 성" loading="lazy" /><span><b>가을</b><small>단풍과 선선한 도시</small></span></a>
+      <a href="/weather/"><img src="/bg/h-winter.webp" alt="눈 덮인 마을" loading="lazy" /><span><b>겨울</b><small>눈과 온천 여행</small></span></a>
+    </div>
+  </section>
+
   <section class="core" aria-label="트립베리 핵심 기능">
     <a class="ct c1" href="/find/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span class="ctx"><b>나에게 맞는 여행지 찾기</b><small>여행 시기·비행시간·여행 스타일로 찾는 여행지</small></span></a>
     <a class="ct c2" href="/compare/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15m-4-4l4 4-4 4M20 16H5m4 4l-4-4 4-4"/></svg><span class="ctx"><b>여행지 비교</b><small>다낭 vs 나트랑, 어디가 더 좋을까?</small></span></a>
@@ -260,6 +270,16 @@ const QUICK = [
   .warnline a { color: var(--sea); }
   .hero-r { min-width: 0; }
 
+  .sea4 { margin: 56px 0 0; }
+  .sea4-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .sea4-g a { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; color: #fff; text-decoration: none; background: #1d2b38; }
+  .sea4-g img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .sea4-g a:hover img { transform: scale(1.04); }
+  .sea4-g a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.62)); }
+  .sea4-g span { position: absolute; left: 16px; bottom: 16px; z-index: 2; display: flex; flex-direction: column; gap: 3px; }
+  .sea4-g b { font-size: 26px; letter-spacing: -0.04em; font-weight: 800; }
+  .sea4-g small { font-size: 13px; opacity: .92; }
+  @media (max-width: 760px) { .sea4 { margin-top: 36px; } .sea4-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sea4-g b { font-size: 21px; } }
   .wint { margin: 56px 0 0; }
   .wint-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 1px solid #0f2233; padding-top: 22px; margin-bottom: 18px; }
   .wint-h h2 { margin: 0; font-size: 30px; letter-spacing: -0.045em; }

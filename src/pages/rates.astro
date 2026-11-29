@@ -13,8 +13,21 @@ const spark = (cur) => {
   const h = rates?.[cur]?.hist;
   if (!Array.isArray(h) || h.length < 3) return null;
   const a = h.slice(-8).concat([rates[cur].value]);
-  const mn = Math.min(...a), mx = Math.max(...a), rg = mx - mn || 1;
-  return a.map((v, i) => `${(i / (a.length - 1)) * 100},${28 - ((v - mn) / rg) * 24}`).join(' ');
+  const mn = Math.min(...a), mx = Math.max(...a);
+  const avg = a.reduce((x, y) => x + y, 0) / a.length;
+  const rg = Math.max(mx - mn, avg * 0.02); // 값이 2%도 안 움직이면 눈금을 넓혀 평평하게 보이도록
+  const mid = (mx + mn) / 2;
+  const P = a.map((v, i) => [(i / (a.length - 1)) * 92 + 2, 16 - ((v - mid) / rg) * 22]);
+  let d = `M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || P[i + 1];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    const cl = (y) => Math.max(3, Math.min(29, y));
+    d += ` C${c1[0].toFixed(1)},${cl(c1[1]).toFixed(1)} ${c2[0].toFixed(1)},${cl(c2[1]).toFixed(1)} ${p2[0].toFixed(1)},${cl(p2[1]).toFixed(1)}`;
+  }
+  const last = P[P.length - 1];
+  return { d, area: `${d} L${last[0].toFixed(1)},32 L${P[0][0].toFixed(1)},32 Z`, x: last[0].toFixed(1), y: Math.max(3, Math.min(29, last[1])).toFixed(1) };
 };
 const FEAT = ['JPY', 'VND', 'THB', 'TWD'].filter((c) => rateList.some((r) => r.cur === c));
 const featList = FEAT.map((c) => rateList.find((r) => r.cur === c));
@@ -59,7 +72,9 @@ const featList = FEAT.map((c) => rateList.find((r) => r.cur === c));
                 <span class="fv">{r.line.line1}</span>
                 <span class="fm">
                   {mv(r.cur) != null ? <em class={mv(r.cur) > 0 ? 'up' : 'dn'}>{mv(r.cur) > 0 ? '▲' : '▼'} {Math.abs(mv(r.cur)).toFixed(1)}%</em> : <em></em>}
-                  {spark(r.cur) && <svg viewBox="0 0 100 32" preserveAspectRatio="none" class={mv(r.cur) > 0 ? 'up' : 'dn'}><polyline points={spark(r.cur)} fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" /></svg>}
+                  {spark(r.cur) && (
+                    <span class="fs"><svg viewBox="0 0 100 32" class={mv(r.cur) > 0 ? 'up' : 'dn'} aria-hidden="true"><path class="ar" d={spark(r.cur).area} /><path class="ln" d={spark(r.cur).d} fill="none" /><circle cx={spark(r.cur).x} cy={spark(r.cur).y} r="2.6" /></svg><small>최근 흐름</small></span>
+                  )}
                 </span>
               </button>
             ))}
@@ -221,7 +236,10 @@ const featList = FEAT.map((c) => rateList.find((r) => r.cur === c));
   .fh { display: flex; align-items: center; gap: 6px; font-size: 15px; } .fh small { color: var(--sub); font-weight: 600; }
   .fv { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
   .fm { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .fm svg { width: 90px; height: 30px; } .fm svg.up polyline { stroke: #D9534F; } .fm svg.dn polyline { stroke: #2F78C4; }
+  .fs { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; } .fs small { font-size: 10.5px; color: var(--sub); }
+  .fm svg { width: 96px; height: 31px; overflow: visible; } .fm svg .ln { stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .fm svg.up .ln { stroke: #D9534F; } .fm svg.dn .ln { stroke: #2F78C4; } .fm svg.up .ar { fill: rgba(217,83,79,.10); } .fm svg.dn .ar { fill: rgba(47,120,196,.10); }
+  .fm svg.up circle { fill: #D9534F; } .fm svg.dn circle { fill: #2F78C4; }
   em.up { color: #D9534F; font-style: normal; font-weight: 700; font-size: 13.5px; } em.dn { color: #2F78C4; font-style: normal; font-weight: 700; font-size: 13.5px; }
   .ch-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .ch-h h2 { margin: 0; color: #17364C; } .ch-h h2 small { font-size: 14px; color: var(--sub); font-weight: 600; }

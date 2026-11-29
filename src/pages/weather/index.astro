@@ -30,6 +30,18 @@ for (const r of [...rows].sort((a, b) => b.cells[nowM - 1].s - a.cells[nowM - 1]
   top.push(r);
   if (top.length === 4) break;
 }
+// 계절별 가기 좋은 곳 — 그 계절 3개월 평균 점수, 한 나라에서 한 곳씩 3곳
+const SEASONS = [
+  { k: 'spring', n: '봄', ms: [3, 4, 5] },
+  { k: 'summer', n: '여름', ms: [6, 7, 8] },
+  { k: 'autumn', n: '가을', ms: [9, 10, 11] },
+  { k: 'winter', n: '겨울', ms: [12, 1, 2] },
+].map((se) => {
+  const sc = rows.map((r) => ({ r, v: se.ms.reduce((a, m) => a + r.cells[m - 1].s, 0) / 3 })).sort((a, b) => b.v - a.v);
+  const pick = []; const u = new Set();
+  for (const { r } of sc) { if (u.has(r.c.slug)) continue; u.add(r.c.slug); pick.push(r); if (pick.length === 3) break; }
+  return { ...se, mid: se.ms[1], pick, cur: se.ms.includes(nowM) };
+});
 const lvCls = (s) => (s >= 75 ? 'g3' : s >= 60 ? 'g2' : s >= 45 ? 'g1' : 'g0');
 const tCls = (d) => { const t = (d.hi + d.lo) / 2; return t >= 28 ? 'hot' : t < 8 ? 'cold' : ''; };
 ---
@@ -40,6 +52,20 @@ const tCls = (d) => { const t = (d.hi + d.lo) / 2; return t >= 28 ? 'hot' : t < 
     <p class="lead">이번 달 여행하기 좋은 곳과 도시별 12개월 날씨 비교</p>
   </PageBanner>
   {!ready && <p class="note blk" style="margin-top:12px">날씨 자료 수집 중 · 곧 자동으로 표시됩니다.</p>}
+
+  {rows.length > 0 && (
+    <section class="blk">
+      <h2>계절별 가기 좋은 곳</h2>
+      <div class="seasons">
+        {SEASONS.map((se) => (
+          <div class={`sea s-${se.k}`}>
+            <p class="sn"><b>{se.n}</b> <span>{se.ms[0]}~{se.ms[2]}월{se.cur ? ' · 지금' : ''}</span></p>
+            <p class="sc">{se.pick.map((r) => <a href={`/weather/${r.x.slug}/${se.mid}/`}>{r.x.ko}</a>)}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
 
   {top.length > 0 && (
     <section class="blk">
@@ -147,6 +173,17 @@ const tCls = (d) => { const t = (d.hi + d.lo) / 2; return t >= 28 ? 'hot' : t < 
 </script>
 
 <style>
+  .seasons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .sea { position: relative; min-height: 170px; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px; color: #fff; background-size: cover; background-position: center; overflow: hidden; }
+  .sea::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.12) 20%, rgba(0,0,0,.74)); }
+  .sea > * { position: relative; margin: 0; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+  .s-spring { background-image: url(/bg/s-spring.webp); } .s-summer { background-image: url(/bg/s-summer.webp); }
+  .s-autumn { background-image: url(/bg/s-autumn.webp); } .s-winter { background-image: url(/bg/s-winter.webp); }
+  .sn b { font-size: 22px; } .sn span { font-size: 13px; opacity: .92; }
+  .sc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px !important; }
+  .sc a { color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 3px 10px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.55); border-radius: 14px !important; }
+  .sc a:hover { background: rgba(255,255,255,.38); }
+  @media (max-width: 900px) { .seasons { grid-template-columns: repeat(2, 1fr); } }
   .wsearch { margin-bottom: 12px; }
   .wsearch input { width: min(460px, 100%); padding: 12px 14px; font: inherit; font-size: 15px; border: 1px solid #cfdbe2; border-radius: 8px !important; }
   .filt.sub { margin-top: -2px; }

@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Flag from '../components/Flag.astro';
-import { popularCities, POP_READY, POP_CHECKED } from '../data/popular.js';
+import { popularCities, airportCities, DEP_AIRPORTS, POP_READY, POP_CHECKED } from '../data/popular.js';
+import { flightMin } from '../data/tripdata.js';
+import { climateOf } from '../data/weather.js';
+import { COUNTRIES } from '../data/countries.js';
 import { cityBySlug } from '../data/cities.js';
 import { bySlug } from '../data/countries.js';
 import { cityPhoto } from '../data/photos.js';
@@ -10,7 +13,19 @@ import { HAS_CLIMATE } from '../data/weather.js';
 import PrepLinks from '../components/PrepLinks.astro';
 import PageBanner from '../components/PageBanner.astro';
 
-const { list, range } = popularCities(30);
+const { list, range, total } = popularCities(30);
+const all = popularCities(300);
+const apLists = DEP_AIRPORTS.map((a) => ({ ...a, ...airportCities(a.code) })).filter((a) => a.list.length);
+// 급상승 — 전주 대비 늘어난 도시 (이번 주 30편 이상, 지난주도 20편 이상이었던 곳만)
+const risers = all.list.filter((r) => r.change != null && r.change >= 5 && r.flights >= 30 && r.flights / (1 + r.change / 100) >= 20).sort((a, b) => b.change - a.change).slice(0, 3);
+// 국가별 합계 (수집된 전체 도시 기준)
+const isoName = {};
+for (const c of COUNTRIES) for (const i of c.iso2) if (!isoName[i.toLowerCase()]) isoName[i.toLowerCase()] = c.ko;
+const byCountry = {};
+for (const r of all.list) if (r.iso) byCountry[r.iso] = (byCountry[r.iso] || 0) + r.flights;
+const ctry = Object.entries(byCountry).map(([iso, n]) => ({ iso, n, ko: isoName[iso] || iso.toUpperCase() })).sort((a, b) => b.n - a.n).slice(0, 8);
+const ctryMax = ctry[0]?.n || 1;
+const hrs = (m) => { const h = Math.floor(m / 60), mm = m % 60; return mm >= 30 ? `${h + 1}시간` : h ? `${h}시간` : '1시간'; };
 const max = list[0]?.flights || 1;
 const nowM = +new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date());
 const fmt = (d) => d.slice(5).replace('-', '.');
@@ -29,6 +44,13 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
 
   {POP_READY && list.length ? (
     <>
+      <section class="blk stats">
+        <div class="stc"><small>이번 주 출발 항공편 1위</small><b>{list[0].ko}</b><em>{list[0].flights}편</em></div>
+        <div class="stc"><small>주간 급상승</small>{risers[0] ? <><b>{risers[0].ko}</b><em class="g">▲ {risers[0].change}%</em></> : <><b>–</b><em>변화가 큰 도시 없음</em></>}</div>
+        <div class="stc"><small>전체 출발 항공편</small><b>{total.toLocaleString()}편</b><em>취항 도시 {all.list.length}곳</em></div>
+        <div class="stc"><small>집계 공항</small><b>{DEP_AIRPORTS.length}곳</b><em>인천·김포·김해·제주</em></div>
+      </section>
+
       <section class="blk topbar">
         <p class="aplink">내 동네 공항에서 바로 가는 곳은? <a href="/airport/icn/">인천</a> · <a href="/airport/gmp/">김포</a> · <a href="/airport/pus/">김해(부산)</a> · <a href="/airport/cju/">제주</a> <a href="/airport/">공항별 직항 →</a></p>
       <p class="muted when">{range && `${fmt(range.from)} ~ ${fmt(range.to)} 출발편 기준`} · 매일 업데이트 · 같은 비행기의 공동운항 편명은 한 번만 셌어요</p>
@@ -37,7 +59,7 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
       </div>
   </section>
 
-      <section class="blk" id="podw"><h2>이번 주 가장 많이 떠나는 도시</h2>
+      <section class="blk" id="podw"><h2>이번 주 출발 항공편이 많은 도시 TOP 3</h2>
       <div class="pod" id="pod">
         {list.slice(0, 3).map((r, i) => {
           const c = r.city ? cityBySlug[r.city] : null;
@@ -58,6 +80,7 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
                   {r.change != null && Math.abs(r.change) >= 5 && <span class={`chg ${r.change > 0 ? 'up' : 'down'}`}>{r.change > 0 ? '▲' : '▼'} {Math.abs(r.change)}%</span>}
                 </div>
                 <div class="bar"><span style={`width:${Math.max(4, (r.flights / max) * 100)}%`}></span><em>출발 {r.flights}편</em></div>
+                {c && (() => { const d = HAS_CLIMATE(c.slug) ? climateOf(c.slug).m[nowM - 1] : null; return <p class="pfact">비행 약 {hrs(flightMin(c))}{d ? ` · ${nowM}월 평균 ${Math.round(d.hi)}°/${Math.round(d.lo)}°` : ''}</p>; })()}
                 {c && (
                   <div class="pl">
                     {HAS_CLIMATE(c.slug) && <a href={`/weather/${c.slug}/${nowM}/`}>{nowM}월 날씨</a>}
@@ -70,11 +93,46 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
           );
         })}
       </div>
+      <p class="aff"><a href="#flight">항공권 알아보기 ↓</a> <small>제휴 링크 포함(광고)</small></p>
       </section>
 
+      {risers.length > 0 && (
+        <section class="blk" id="risers"><h2>항공편이 늘어난 도시 <small>지난주 같은 기간 대비</small></h2>
+        <div class="rsr">
+          {risers.map((r) => {
+            const c = r.city ? cityBySlug[r.city] : null;
+            const ph = c ? cityPhoto(c.slug) : null;
+            const href = hrefOf(c);
+            return (
+              <a class="rs" href={href || '#'}>
+                <span class="rsimg" style={ph ? `background:${ph.color}` : ''}>{ph ? <img src={ph.src(240, 170)} alt={r.ko} loading="lazy" /> : null}</span>
+                <span class="rsb"><b>{r.ko}</b><em>▲ {r.change}%</em><small>이번 주 {r.flights}편</small></span>
+              </a>
+            );
+          })}
+        </div>
+        <p class="muted" style="margin-top:10px">항공편 증가는 여행객 증가와 다를 수 있어요. 지난주 항공편이 너무 적었던 도시는 뺐어요. <a href="#flight">항공권 알아보기 ↓</a></p>
+        </section>
+      )}
+
+      {ctry.length > 0 && (
+        <section class="blk" id="ctry"><h2>나라별 출발 항공편</h2>
+        <div class="cb">
+          {ctry.map((x) => (
+            <div class="cr"><Flag iso={x.iso} size={18} /><b>{x.ko}</b><span class="cbar"><span style={`width:${Math.max(3, (x.n / ctryMax) * 100)}%`}></span></span><em>{x.n}편</em></div>
+          ))}
+        </div>
+        <p class="muted" style="margin-top:10px">집계된 전체 도시를 나라별로 합친 숫자예요(이번 주 출발 항공편 기준).</p>
+        </section>
+      )}
+
       <section class="blk"><h2>출발 전광판</h2>
-      <input class="fsearch left" type="search" data-fsearch="#tl .tr" placeholder="도시 이름으로 찾기" autocomplete="off" aria-label="도시 검색" />
-      <div class="board">
+      <div class="apt" role="group" aria-label="출발 공항 고르기">
+        <button type="button" data-ap="" class="on">전체</button>
+        {apLists.map((a) => <button type="button" data-ap={a.code}>{a.ko.replace('공항', '')}</button>)}
+      </div>
+      <input class="fsearch left" type="search" data-fsearch=".board .tr" placeholder="도시 이름으로 찾기" autocomplete="off" aria-label="도시 검색" />
+      <div class="board" data-ap="">
       <ol class="tl" id="tl">
         {list.map((r, i) => {
           const c = r.city ? cityBySlug[r.city] : null;
@@ -92,24 +150,54 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
         })}
       </ol>
       </div>
+      {apLists.map((a) => (
+        <div class="board" data-ap={a.code} hidden>
+          <ol class="tl all">
+            {a.list.slice(0, 30).map((r, i) => {
+              const c = r.city ? cityBySlug[r.city] : null;
+              const href = hrefOf(c);
+              const mx = a.list[0]?.flights || 1;
+              return (
+                <li class="tr" data-rg={rgOf(r.iso)}>
+                  <span class="trk">{i + 1}</span>
+                  {r.iso ? <Flag iso={r.iso} size={18} /> : <span class="nf"></span>}
+                  {href ? <a class="tn" href={href}>{r.ko}</a> : <span class="tn">{r.ko}</span>}
+                  <span class="tbar"><span style={`width:${Math.max(4, (r.flights / mx) * 100)}%`}></span></span>
+                  <span class="tf">{r.flights}편</span>
+                  <span class="tc"></span>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      ))}
       <p class="muted" style="margin-top:16px">▲▼는 지난주 같은 기간 대비 출발편 증감을 나타냅니다. 자료: 인천국제공항공사·한국공항공사 운항 정보 (공공데이터포털). 청주·대구 등 다른 지방공항 출발은 포함되지 않았어요.</p>
       </section>
     </>
   ) : (
     <p class="card empty">출발편 자료 수집 중 · 하루 안에 순위가 표시됩니다.</p>
   )}
-  <PrepLinks cat="flight" title="항공권 찾기" />
+  <div id="flight"><PrepLinks cat="flight" title="항공권 찾기" /></div>
 </Base>
 
 <script>
   const btns = document.querySelectorAll<HTMLButtonElement>('.rgf button');
   const pod = document.getElementById('pod');
-  const rows = document.querySelectorAll<HTMLElement>('#tl .tr');
+  const rows = document.querySelectorAll<HTMLElement>('.board .tr');
+  const apb = document.querySelectorAll<HTMLButtonElement>('.apt button');
+  const boards = document.querySelectorAll<HTMLElement>('.board');
+  apb.forEach((b) => b.addEventListener('click', () => {
+    apb.forEach((x) => x.classList.toggle('on', x === b));
+    const k = b.dataset.ap || '';
+    boards.forEach((bd) => (bd.hidden = (bd.dataset.ap || '') !== k));
+    const pw = document.getElementById('podw'); if (pw) pw.hidden = !!k;
+    ['risers', 'ctry'].forEach((id) => { const e = document.getElementById(id); if (e) e.hidden = !!k; });
+  }));
   btns.forEach((b) => b.addEventListener('click', () => {
     btns.forEach((x) => x.classList.toggle('on', x === b));
     const k = b.dataset.rg || '';
     const pw = document.getElementById('podw'); if (pw) pw.hidden = !!k; // 지역을 고르면 큰 카드는 숨기고 표에 1~3위도 같이
-    document.getElementById('tl')?.classList.toggle('all', !!k);
+    document.querySelectorAll('.board .tl').forEach((t) => t.classList.toggle('all', !!k || t.parentElement?.dataset.ap !== ''));
     rows.forEach((r) => (r.hidden = !!k && r.dataset.rg !== k));
   }));
 </script>
@@ -187,6 +275,28 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
     .ph b { font-size: 15.5px; }
     .pl { display: none; }
   }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
+  .stc { background: #F7FAFC; border: 1px solid #E5EDF3; border-radius: 10px !important; padding: 14px 16px; display: flex; flex-direction: column; gap: 3px; }
+  .stc small { font-size: 12.5px; font-weight: 700; color: #4a5c6a; }
+  .stc b { font-size: 24px; letter-spacing: -0.04em; color: #173B56; }
+  .stc em { font-style: normal; font-size: 13px; font-weight: 800; color: #E8794A; } .stc em.g { color: #D9534F; }
+  .pfact { margin: 0; font-size: 13px; color: #4a5c6a; }
+  .aff { margin: 12px 0 0; font-size: 14px; } .aff a { font-weight: 800; color: #2684A8; text-decoration: none; } .aff small { color: #6b7a86; margin-left: 6px; }
+  .rsr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .rs { display: flex; gap: 12px; align-items: center; background: #fff; border: 1px solid #E5EDF3; border-radius: 10px !important; padding: 10px; text-decoration: none; color: #173B56; }
+  .rs:hover { border-color: #2684A8; }
+  .rsimg { flex: 0 0 96px; height: 68px; background: #eaf4f9; overflow: hidden; border-radius: 8px !important; display: block; }
+  .rsimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rsb { display: flex; flex-direction: column; gap: 2px; } .rsb b { font-size: 18px; } .rsb em { font-style: normal; font-weight: 900; color: #D9534F; font-size: 18px; } .rsb small { color: #6b7a86; font-size: 12.5px; }
+  .cb { display: flex; flex-direction: column; gap: 8px; }
+  .cr { display: grid; grid-template-columns: 22px 64px minmax(0, 1fr) 62px; align-items: center; gap: 10px; font-size: 14px; }
+  .cr b { color: #173B56; } .cr em { font-style: normal; font-weight: 800; text-align: right; color: #173B56; }
+  .cbar { height: 12px; background: #EAF4F9; border-radius: 6px !important; overflow: hidden; } .cbar span { display: block; height: 100%; background: #2684A8; }
+  .apt { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .apt button { font: inherit; font-size: 14px; font-weight: 700; border: 1px solid var(--edge); background: #fff; color: var(--ink); padding: 7px 14px; cursor: pointer; }
+  .apt button.on { background: #173B56; border-color: #173B56; color: #fff; }
+  .board[hidden] { display: none; }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rsr { grid-template-columns: minmax(0, 1fr); } .cr { grid-template-columns: 20px 56px minmax(0, 1fr) 54px; } }
   .aplink { font-size: 14px; font-weight: 600; margin: -6px 0 14px; }
   .aplink a { color: var(--sea); text-decoration: none; font-weight: 700; }
 </style>

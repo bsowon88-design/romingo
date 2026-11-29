@@ -156,10 +156,10 @@ export async function updatePopular(key, old) {
     }
   }
   if (!got) return { out: base, changed: false };
-  // 60일 넘은 기록은 지움
-  const cut = kst(new Date(Date.now() - 60 * 864e5));
+  // 400일 넘은 기록은 지움 (순위 변화를 길게 보려고 오래 보관)
+  const cut = kst(new Date(Date.now() - 400 * 864e5));
   for (const d of Object.keys(days)) if (d < cut) delete days[d];
-  const cut2 = kst(new Date(Date.now() - 14 * 864e5)); // 공항별은 2주치만
+  const cut2 = kst(new Date(Date.now() - 120 * 864e5)); // 공항별은 120일치
   for (const d of Object.keys(apdays)) if (d < cut2) delete apdays[d];
   return { out: { v: 4, checked: today, days, apdays, meta }, changed: true };
 }

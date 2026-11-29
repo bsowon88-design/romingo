@@ -2,14 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import PageBanner from '../../components/PageBanner.astro';
 import Icon from '../../components/Icon.astro';
-const ICO = { data: 'wifi', flight: 'plane', tour: 'ticket', stay: 'bed-double', car: 'car' };
+const ICO = { data: 'wifi', flight: 'plane', tour: 'ticket', stay: 'bed-double', car: 'car', rail: 'train-front' };
 import { PARTNERS, CATS, AD_NOTE, PREP_GUIDES } from '../../data/partners.js';
 import CoupangChips from '../../components/CoupangChips.astro';
 import { CP_COMMON } from '../../data/coupang.js';
 // 종류 순서대로 한 판에 (PC 4개씩 · 폰 2개씩)
 const catOf = Object.fromEntries(CATS.map((c) => [c.id, c]));
 const list = CATS.flatMap((c) => PARTNERS.filter((p) => p.cat === c.id));
-const ORDER = ['flight', 'stay', 'data', 'tour', 'car'];
+const ORDER = ['flight', 'stay', 'data', 'tour', 'rail', 'car'];
 const cats = ORDER.map((id) => catOf[id]).filter(Boolean);
 const bigIds = ['flight', 'stay', 'data'];
 const short = (c) => c.name.replace(/ \(.*\)$/, '');
@@ -105,7 +105,7 @@ const short = (c) => c.name.replace(/ \(.*\)$/, '');
   .psh { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; border-bottom: 2px solid #173B56; }
   .psh h2 { margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: 28px; }
   .psi { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 8px !important; background: #EAF4F9; color: #2684A8; }
-  .psi.i-flight { background: #FDF1E9; color: #E8794A; } .psi.i-stay { background: #E9F5F1; color: #1F8A70; } .psi.i-tour { background: #F4F0FA; color: #6A3E91; } .psi.i-car { background: #FCF6E3; color: #A8841E; }
+  .psi.i-flight { background: #FDF1E9; color: #E8794A; } .psi.i-stay { background: #E9F5F1; color: #1F8A70; } .psi.i-tour { background: #F4F0FA; color: #6A3E91; } .psi.i-rail { background: #EAF0FA; color: #3B63A8; } .psi.i-car { background: #FCF6E3; color: #A8841E; }
   .pslead { margin: 12px 0 18px; font-size: 15px; color: #4b6070; max-width: 52em; }
   .pcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .pc { display: flex; flex-direction: column; padding: 22px; border: 1px solid #E5EDF3; border-radius: 8px !important; background: #fff; }

@@ -7,6 +7,7 @@ export const CATS = [
   { id: 'flight', ico: '✈️', name: '항공권', lead: '출발이 가까울수록 남은 좌석을 싸게 파는 "땡처리" 항공권이 나와요. 날짜를 정하지 않았다면 먼저 둘러보세요.' },
   { id: 'tour', ico: '🎟️', name: '투어·입장권', lead: '테마파크·전망대 입장권이나 하루 투어는 미리 사 두면 현장 줄을 줄일 수 있어요.' },
   { id: 'stay', ico: '🏨', name: '숙소', lead: '가이드의 "숙소 잡기 좋은 곳"을 먼저 보고, 그 동네로 찾으면 빨라요.' },
+  { id: 'rail', ico: '🚆', name: '유럽 기차', lead: '유럽 도시 사이를 기차로 옮겨 다닐 계획이라면 구간과 날짜를 미리 확인해 두세요. 일부 고속열차는 좌석 예약이 필요해요.' },
   { id: 'car', ico: '🚗', name: '렌터카', lead: '일본에서 운전하려면 국제운전면허증과 여권, 한국 면허증이 필요해요. 일본은 좌측통행입니다.' },
 ];
 
@@ -49,12 +50,12 @@ export const PARTNERS = [
     pros: ['아고다·호텔스닷컴·트립닷컴·부킹닷컴 등 가격을 한 화면에', '찜한 호텔 값이 내려가면 알림', '항공편·렌터카도 같이 비교'],
   },
   {
-    id: 'rakuten', cat: 'stay', name: '라쿠텐 트래블', url: 'https://click.linkprice.com/click.php?m=rakutentr&a=A100710605&l=0000',
+    id: 'rakuten', cat: 'stay', name: '라쿠텐 트래블', url: 'https://click.linkprice.com/click.php?m=rakutentr&a=A100710605&l=0000', only: ['japan'],
     best: '일본 호텔·료칸을 한국어로 둘러보는 라쿠텐 그룹 여행 사이트',
     pros: ['일본 전역의 호텔·료칸 예약', '한국어 사이트로 간편하게', '일본 여행을 준비한다면 한 번 더 비교'],
   },
   {
-    id: 'nol', cat: 'stay', name: 'NOL (야놀자)', url: 'https://click.linkprice.com/click.php?m=yanolja&a=A100710605&l=0000',
+    id: 'nol', cat: 'stay', name: 'NOL (야놀자)', url: 'https://click.linkprice.com/click.php?m=yanolja&a=A100710605&l=0000', only: ['korea'],
     best: '국내 숙소부터 해외 여행까지 한 앱에서',
     pros: ['국내 숙소·레저·티켓 예약', '해외 숙소·항공도 함께', '앱 하나로 여행 준비'],
   },
@@ -62,6 +63,11 @@ export const PARTNERS = [
     id: 'ttang', cat: 'flight', name: '땡처리닷컴', url: 'https://click.linkprice.com/click.php?m=072com&a=A100710605&l=0000',
     best: '출발이 임박한 특가 항공권을 가장 먼저 만나는 곳',
     pros: ['땡처리 전문 여행사 (마감 임박 특가)', '항공권·호텔·패키지·입장권·여행자 보험까지', '회원가입 없이도 예약 가능'],
+  },
+  {
+    id: 'raileurope', cat: 'rail', name: '레일유럽', url: 'https://click.linkprice.com/click.php?m=re4akor&a=A100710605&l=0000', only: ['france', 'italy', 'spain', 'germany', 'switzerland', 'czechia', 'uk'],
+    best: '유럽 기차 여행을 한국어로 한 번에 준비',
+    pros: ['유럽 여러 나라의 기차표·패스 예약', '한국어 사이트', '나라를 넘나드는 구간도 한곳에서'],
   },
   {
     id: 'toyota', cat: 'car', name: '도요타렌터카', url: 'https://click.linkprice.com/click.php?m=toyotarent&a=A100710605&l=0000', only: ['japan'],

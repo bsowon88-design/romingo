@@ -77,6 +77,7 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
   )}
 
   <PrepLinks cat="tour" country={city.country} title={`${city.ko} 입장권·투어`} urls={{ klook: klookSearch(city.ko), myrealtrip: mrtSearch(city.ko) }} />
+  <PrepLinks cat="rail" country={city.country} title="유럽 기차표" />
   <CityVideo city={city} />
   {ytOf(city.slug).length > 0 && (
     <section class="ytsec" id="vlog">

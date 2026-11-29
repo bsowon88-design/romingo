@@ -3,7 +3,8 @@
 import { partnersOf, CATS, PREP_GUIDES, partnerUrl } from '../data/partners.js';
 const { cat, country = '', title = '', urls = {}, extra = [] } = Astro.props;
 // urls: 업체별 도시 주소로 바꾸기 { agoda: '…' }, extra: 이 칸에 같이 보일 업체 [{ id, name, best, url }]
-const list = [...partnersOf(cat, country).map((p) => (urls[p.id] ? { ...p, url: urls[p.id], city: true } : p)), ...extra];
+const exIds = new Set(extra.map((e) => e.id));
+const list = [...partnersOf(cat, country).filter((p) => !exIds.has(p.id)).map((p) => (urls[p.id] ? { ...p, url: urls[p.id], city: true } : p)), ...extra];
 const c = CATS.find((x) => x.id === cat);
 const guide = PREP_GUIDES.find((g) => g.cat === cat && (!g.country || g.country === country));
 ---

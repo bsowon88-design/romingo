@@ -14,10 +14,12 @@ const list = GUIDES.map((g) => ({ g, x: cityBySlug[g.city] })).filter((o) => o.x
   .sort((a, b) => rOrder.indexOf(a.co.region) - rOrder.indexOf(b.co.region) || cOrder.indexOf(a.co.slug) - cOrder.indexOf(b.co.slug) || a.i - b.i);
 const regs = REGIONS.map(([k, l]) => [k, l, list.filter((o) => o.co.region === k).length]).filter((r) => r[2] > 0);
 ---
-<Base title="해외 도시 여행가이드 - 숙소 위치·공항 이동·추천 일정" desc="오사카, 다낭, 방콕, 파리, 하와이 등 87개 해외 도시의 숙소 잡기 좋은 곳, 공항에서 시내 가는 법, 추천 일정, 주의할 점을 정리했습니다.">
-  <p class="crumb"><a href="/">홈</a> › 여행가이드</p>
-  <h1>도시 여행가이드</h1>
-  <p class="lead">{list.length}개 도시의 숙소 위치 · 공항 이동 · 추천 일정 · 주의할 점</p>
+<Base band="clouds-pc" title="해외 도시 여행가이드 - 숙소 위치·공항 이동·추천 일정" desc="오사카, 다낭, 방콕, 파리, 하와이 등 87개 해외 도시의 숙소 잡기 좋은 곳, 공항에서 시내 가는 법, 추천 일정, 주의할 점을 정리했습니다.">
+  <section class="vhero">
+    <p class="crumb"><a href="/">홈</a> › 여행가이드</p>
+    <h1>도시 여행가이드</h1>
+    <p class="lead">{list.length}개 도시의 숙소 위치 · 공항 이동 · 추천 일정 · 주의할 점</p>
+  </section>
   <div class="gfil" id="gfil">
     <button type="button" class="on" data-r="">전체 <small>{list.length}</small></button>
     {regs.map(([k, l, n]) => <button type="button" data-r={k}>{l} <small>{n}</small></button>)}
@@ -72,4 +74,13 @@ const regs = REGIONS.map(([k, l]) => [k, l, list.filter((o) => o.co.region === k
   .gco { font-size: 12.5px; color: var(--sub); font-weight: 700; }
   .gi { font-size: 14.5px; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .go { color: var(--sea); font-weight: 700; margin-top: 4px; }
+</style>
+
+<style is:global>
+  .vhero { text-align: center; padding: 64px 0 28px; margin: 0 0 44px; }
+  .vhero .crumb { margin: 0 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .16em; color: #243c4e; }
+  .vhero .crumb a { color: #243c4e; text-decoration: none; }
+  .vhero h1 { margin: 0 0 14px; font-size: 56px; line-height: 1.12; letter-spacing: -0.045em; font-weight: 800; color: #0f2233; }
+  .vhero .lead { margin: 0 auto; max-width: 40em; font-size: 17px; font-weight: 500; color: #243c4e; }
+  @media (max-width: 760px) { .vhero { padding: 36px 0 18px; margin-bottom: 28px; } .vhero h1 { font-size: 33px; } .vhero .lead { font-size: 14.5px; } }
 </style>

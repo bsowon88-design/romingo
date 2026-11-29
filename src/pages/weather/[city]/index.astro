@@ -50,8 +50,8 @@ const others = CITIES.filter((x) => x.country === city.country && x.slug !== cit
   </div>
 
   <div class="links">
-    {guideByCity[city.slug] && <a class="btn coral" href={`/guide/${city.slug}/`}>📖 {city.ko} 여행가이드</a>}
-    <a class="btn ghost" href={`/my/?add=${city.slug}`}>🧳 나의 여행에 추가</a>
+    {guideByCity[city.slug] && <a class="btn coral" href={`/guide/${city.slug}/`}>{city.ko} 여행가이드</a>}
+    <a class="btn ghost" href={`/my/?add=${city.slug}`}>나의 여행에 추가</a>
     <a class="btn ghost" href={`/compare/?a=${city.slug}`}>↔️ 다른 도시와 비교</a>
     <a class="btn" href={`/country/${co.slug}/`}><Flag iso={flagOf(co)} /> {co.ko} 안전·여행 정보</a>
   </div>

@@ -33,7 +33,7 @@ const STYLE = {
   kobe: 'city food', hiroshima: 'culture', kumamoto: 'nature culture', oita: 'nature', macau: 'city food culture', xian: 'culture food', chengdu: 'food culture', xiamen: 'city culture', guilin: 'nature', sanya: 'beach', kunming: 'nature culture', chongqing: 'food city', tianjin: 'city culture', yanji: 'nature', phnompenh: 'culture city', miyakojima: 'beach', ishigaki: 'beach nature', seattle: 'city nature', vancouver: 'city nature', frankfurt: 'city culture', tashkent: 'culture food',
   vientiane: 'culture', luangprabang: 'culture nature', siemreap: 'culture', florence: 'culture', venice: 'culture', kathmandu: 'culture nature', pokhara: 'nature',
 };
-const STYLES = [['beach', '🏖️ 휴양·해변'], ['city', '🏙️ 도시·쇼핑'], ['food', '🍜 맛집'], ['nature', '⛰️ 자연·풍경'], ['culture', '🏯 문화·역사'], ['snow', '❄️ 겨울·눈']];
+const STYLES = [['beach', '휴양·해변'], ['city', '도시·쇼핑'], ['food', '맛집'], ['nature', '자연·풍경'], ['culture', '문화·역사'], ['snow', '겨울·눈']];
 
 // 이번 주 공항별 직항 도시
 const AP = {};
@@ -85,7 +85,7 @@ const AL = Object.fromEntries(Object.entries(ALARM_KO).map(([k, v]) => [k, [v.la
     <div class="fr">
       <span class="fl">여행 목적 <small>여러 개 골라도 돼요</small></span>
       <div class="chips multi big" data-k="st">
-        {STYLES.map(([v, l]) => { const [e, ...t] = l.split(' '); return <button type="button" data-v={v}><i>{e}</i><span>{t.join(' ')}</span></button>; })}
+        {STYLES.map(([v, l]) => { return <button type="button" data-v={v}><span>{l}</span></button>; })}
       </div>
     </div>
   </form>

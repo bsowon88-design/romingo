@@ -140,6 +140,17 @@ const QUICK = [
     </section>
   )}
 
+  {[11, 12, 1, 2].includes(+new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date())) && (
+    <section class="wint" aria-label="겨울 여행">
+      <div class="wint-h"><h2>이번 겨울, 눈과 불빛을 찾아서</h2><a href="/find/?st=snow">겨울·눈 여행지 찾기 →</a></div>
+      <div class="wint-g">
+        <a class="wa" href="/find/?st=snow"><img src="/bg/winter-a.webp" alt="눈 덮인 알프스 마을" loading="lazy" /><span><b>눈 덮인 마을</b><small>겨울에 가기 좋은 곳 보기</small></span><i class="cr">Photo · Patrick Robert Doyle / Unsplash</i></a>
+        <a class="wb" href="/weather/"><img src="/bg/winter-b.webp" alt="겨울 밤의 알프스 마을" loading="lazy" /><span><b>겨울 밤 풍경</b><small>월별 날씨 비교</small></span><i class="cr">Photo · Miguel Joya / Unsplash</i></a>
+        <a class="wc" href="/guide/"><img src="/bg/winter-c.webp" alt="유럽 크리스마스 마켓" loading="lazy" /><span><b>크리스마스 마켓</b><small>도시별 여행가이드</small></span><i class="cr">Photo · Krisztian Tabori / Unsplash</i></a>
+      </div>
+    </section>
+  )}
+
   <section class="core" aria-label="트립베리 핵심 기능">
     <a href="/find/"><span class="ctx"><b>나에게 맞는 여행지 찾기</b><small>여행 시기·비행시간·여행 스타일로 찾는 여행지</small></span><i>→</i></a>
     <a href="/compare/"><span class="ctx"><b>여행지 비교</b><small>다낭 vs 나트랑, 어디가 더 좋을까?</small></span><i>→</i></a>
@@ -243,6 +254,21 @@ const QUICK = [
   .warnline a { color: var(--sea); }
   .hero-r { min-width: 0; }
 
+  .wint { margin: 56px 0 0; }
+  .wint-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 1px solid #0f2233; padding-top: 22px; margin-bottom: 18px; }
+  .wint-h h2 { margin: 0; font-size: 30px; letter-spacing: -0.045em; }
+  .wint-h a { font-size: 14px; font-weight: 700; color: #0f2233; text-decoration: none; border-bottom: 2px solid #ef6a2a; padding-bottom: 2px; white-space: nowrap; }
+  .wint-g { display: grid; grid-template-columns: 1.7fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; height: 520px; }
+  .wint-g a { position: relative; display: block; overflow: hidden; color: #fff; text-decoration: none; background: #1d2b38; }
+  .wint-g .wa { grid-row: span 2; }
+  .wint-g img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .wint-g a:hover img { transform: scale(1.04); }
+  .wint-g a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0) 45%, rgba(0,0,0,.6)); }
+  .wint-g span { position: absolute; left: 20px; bottom: 18px; z-index: 2; display: flex; flex-direction: column; gap: 3px; }
+  .wint-g b { font-size: 24px; letter-spacing: -0.04em; font-weight: 800; }
+  .wint-g small { font-size: 13px; opacity: .9; }
+  .wint-g .cr { position: absolute; right: 10px; top: 8px; z-index: 2; font-style: normal; font-size: 10.5px; color: rgba(255,255,255,.75); }
+  @media (max-width: 760px) { .wint { margin-top: 36px; } .wint-h h2 { font-size: 22px; } .wint-h a { font-size: 12.5px; } .wint-g { grid-template-columns: 1fr; grid-template-rows: none; height: auto; } .wint-g a, .wint-g .wa { grid-row: auto; height: 220px; } }
   .toc { display: grid; grid-template-columns: repeat(7, 1fr); background: #fff; border-top: 1px solid #0f2233; border-bottom: 1px solid #d5dde2; margin-top: 8px; }
   .toc a { display: flex; flex-direction: column; gap: 2px; text-decoration: none; padding: 16px 16px 18px; border-left: 1px solid #e4eaee; }
   .toc a:first-child { border-left: 0; }

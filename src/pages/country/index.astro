@@ -4,7 +4,9 @@ import CountryCard from '../../components/CountryCard.astro';
 import { countryCards, ALARM_KO } from '../../data/load.js';
 import { GROUPS, GROUP_OF } from '../../data/countries.js';
 import { GUIDES } from '../../data/guides.js';
-import { cityBySlug } from '../../data/cities.js';
+import { cityBySlug, CITIES } from '../../data/cities.js';
+import { flightMin } from '../../data/tripdata.js';
+import { climateOf, travelScore } from '../../data/weather.js';
 import PageBanner from '../../components/PageBanner.astro';
 const lvOf = (c) => (c.alarm && c.alarm.max) || 0;
 const counts = [0, 1, 2, 3, 4].map((n) => countryCards.filter((c) => lvOf(c) === n).length);
@@ -12,6 +14,22 @@ const FILTERS = [['all', '전체', countryCards.length, ''], ...[0, 1, 2, 3, 4].
 const guides = GUIDES.map((g) => cityBySlug[g.city]).filter(Boolean);
 const grpCount = Object.fromEntries(GROUPS.map(([k]) => [k, countryCards.filter((c) => GROUP_OF[c.slug] === k).length]));
 const noAlarm = counts[0];
+const nowM = +new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date());
+// 이번 달 날씨 좋은 나라 — 나라 안 도시들의 월별 기후 점수 평균 (외교부 3·4단계 경보가 있는 나라는 뺌)
+const repOf = (slug) => (CITIES.find((x) => x.country === slug) || {}).slug || '';
+const wx = countryCards.map((c) => {
+  const ds = CITIES.filter((x) => x.country === c.slug).map((x) => climateOf(x.slug)?.m?.[nowM - 1]).filter(Boolean);
+  if (!ds.length) return null;
+  const sc = ds.reduce((a, d) => a + travelScore(d), 0) / ds.length;
+  const hi = Math.round(ds.reduce((a, d) => a + d.hi, 0) / ds.length), lo = Math.round(ds.reduce((a, d) => a + d.lo, 0) / ds.length);
+  const al = c.alarm && c.alarm.max ? c.alarm : null;
+  const wholeBad = al && al.max >= 3;
+  return wholeBad ? null : { c, sc, hi, lo };
+}).filter(Boolean).sort((a, b) => b.sc - a.sc).slice(0, 6);
+// 비행 3시간 이내 도시 (직선거리 기준 어림값)
+const ftxt = (m) => { const r = Math.round(m / 10) * 10; const h = Math.floor(r / 60), mm = r % 60; return `약 ${h ? `${h}시간` : ''}${h && mm ? ' ' : ''}${mm ? `${mm}분` : ''}`; };
+const near3 = CITIES.map((x) => ({ x, fm: flightMin(x), co: countryCards.find((c) => c.slug === x.country) })).filter((o) => o.co && o.fm <= 180).sort((a, b) => a.fm - b.fm);
+const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: c.flag, rep: repOf(c.slug) }]));
 ---
 <Base band="p-fujisakura" blocks={true} title="나라별 여행 정보 - 안전·시차·전압·긴급번호" desc="일본, 대만, 베트남, 태국, 필리핀 등 인기 여행지의 안전 상태와 시차, 통화, 전압, 긴급번호를 나라별로 확인하세요.">
   <PageBanner name="country">
@@ -25,6 +43,10 @@ const noAlarm = counts[0];
     <div><b>{guides.length}</b><span>여행가이드 도시</span></div>
     <div><b>{noAlarm}</b><span>외교부 여행경보 없는 곳</span></div>
   </section>
+  <section class="blk myrow" id="myrow" hidden>
+    <div id="fav-box" hidden><h2 class="rh">관심 국가 <small>♥ 찜한 나라</small></h2><div class="tbchips" id="fav-list"></div><a class="cmpgo" id="fav-cmp" href="/compare/" hidden>찜한 두 나라 비교하기 →</a></div>
+    <div id="rec-box" hidden><h2 class="rh">최근 본 국가</h2><div class="tbchips" id="rec-list"></div></div>
+  </section>
   <section class="blk fbar">
     <div class="rchips" role="group" aria-label="지역으로 거르기">
       <button type="button" data-rg="all" class="on">전체 <small>{countryCards.length}</small></button>
@@ -37,10 +59,26 @@ const noAlarm = counts[0];
     <p class="muted lvn">국가 내 최고 경보 단계 기준이에요. 일부 지역에만 내려진 경보는 카드에 “일부 지역”으로 표시하니, 국가 페이지에서 해당 지역을 확인하세요. 경보가 없다고 해서 안전을 보장하는 것은 아니에요.</p>
     {guides.length > 0 && <a class="gall" href="/guide/">도시별 여행가이드 {guides.length}곳 보기 <span>→</span></a>}
   </section>
+  <div id="hl">
+    {wx.length > 0 && (
+      <section class="blk">
+        <h2 class="rh">{nowM}월에 떠나기 좋은 나라 <small>날씨 기준</small></h2>
+        <div class="hrow">{wx.map(({ c, hi, lo }) => <div class="cx"><CountryCard c={c} /><button type="button" class="favc" data-s={c.slug} aria-label={`${c.ko} 찜하기`}>♡</button><p class="wxl">{nowM}월 평균 낮 {hi}° · 밤 {lo}°</p></div>)}</div>
+        <p class="muted lvn">나라 안 도시들의 {nowM}월 평균 기온과 강수로 계산한 날씨 기준이에요. 여행경보와 현지 사정은 카드의 경보 표시와 국가 페이지에서 확인하세요.</p>
+      </section>
+    )}
+    <section class="blk">
+      <h2 class="rh">비행 3시간 이내 도시 <small>{near3.length}곳</small></h2>
+      <div class="n3" id="n3">{near3.map((o, i) => <a class:list={[{ more: i >= 18 }]} href={cityBySlug[o.x.slug] && GUIDES.some((g) => g.city === o.x.slug) ? `/guide/${o.x.slug}/` : `/country/${o.co.slug}/`}><em>{o.co.flag}</em><b>{o.x.ko}</b><span>{ftxt(o.fm)}</span></a>)}</div>
+      {near3.length > 18 && <button type="button" class="n3more" id="n3more">더 보기 ({near3.length - 18}곳)</button>}
+      <p class="muted lvn">서울 기준 직선거리로 어림한 시간이에요. 실제 직항 시간과 다를 수 있으니 항공사 안내를 확인하세요.</p>
+    </section>
+  </div>
+  <script type="application/json" id="cmap" set:html={JSON.stringify(cmap)} />
   {GROUPS.map(([key, label]) => (
     <section class="blk rsec" data-rg={key}>
       <h2 class="rh">{label} <small>{grpCount[key]}곳</small></h2>
-      <div class="grid cgrid">{countryCards.filter((c) => GROUP_OF[c.slug] === key).map((c) => <div class="cw" data-lv={String(lvOf(c))}><CountryCard c={c} /></div>)}</div>
+      <div class="grid cgrid">{countryCards.filter((c) => GROUP_OF[c.slug] === key).map((c) => <div class="cw" data-lv={String(lvOf(c))}><CountryCard c={c} /><button type="button" class="favc" data-s={c.slug} aria-label={`${c.ko} 찜하기`}>♡</button></div>)}</div>
     </section>
   ))}
 </Base>
@@ -58,6 +96,7 @@ const noAlarm = counts[0];
       w.hidden = !(okRg && okLv && okQ);
     });
     document.querySelectorAll<HTMLElement>('.rsec').forEach((s) => (s.hidden = !s.querySelector('.cw:not([hidden])')));
+    const hl = document.getElementById('hl'); if (hl) hl.hidden = !!v || st.rg !== 'all' || st.lv !== 'all';
   }
   document.querySelectorAll<HTMLButtonElement>('.lvf button').forEach((b, _i, all) =>
     b.addEventListener('click', () => { st.lv = b.dataset.lv || 'all'; all.forEach((x) => x.classList.toggle('on', x === b)); apply(); }),
@@ -66,6 +105,39 @@ const noAlarm = counts[0];
     b.addEventListener('click', () => { st.rg = b.dataset.rg || 'all'; all.forEach((x) => x.classList.toggle('on', x === b)); apply(); }),
   );
   qEl?.addEventListener('input', apply);
+</script>
+
+<script>
+  type M = Record<string, { ko: string; f: string; rep: string }>;
+  const CM: M = JSON.parse(document.getElementById('cmap')?.textContent || '{}');
+  const rd = (k: string): string[] => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string' && CM[x]) : []; } catch { return []; } };
+  const wr = (k: string, v: string[]) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  function chips(id: string, list: string[]) {
+    const box = document.getElementById(id); if (!box) return;
+    box.innerHTML = '';
+    list.forEach((s) => { const a = document.createElement('a'); a.href = `/country/${s}/`; a.textContent = `${CM[s].f} ${CM[s].ko}`; box.appendChild(a); });
+  }
+  function paint() {
+    const fav = rd('tb-fav-c'), rec = rd('tb-recent-c');
+    document.querySelectorAll<HTMLButtonElement>('.favc').forEach((b) => { const on = fav.includes(b.dataset.s || ''); b.classList.toggle('on', on); b.textContent = on ? '♥' : '♡'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    chips('fav-list', fav); chips('rec-list', rec);
+    (document.getElementById('fav-box') as HTMLElement).hidden = !fav.length;
+    (document.getElementById('rec-box') as HTMLElement).hidden = !rec.length;
+    (document.getElementById('myrow') as HTMLElement).hidden = !fav.length && !rec.length;
+    const cmp = document.getElementById('fav-cmp') as HTMLAnchorElement;
+    const two = fav.filter((s) => CM[s].rep).slice(0, 2);
+    cmp.hidden = two.length < 2;
+    if (two.length === 2) { cmp.href = `/compare/?a=${CM[two[0]].rep}&b=${CM[two[1]].rep}`; cmp.textContent = `${CM[two[0]].ko} · ${CM[two[1]].ko} 비교하기 →`; }
+  }
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.favc'); if (!b) return;
+    e.preventDefault();
+    const s = b.dataset.s || ''; let f = rd('tb-fav-c');
+    f = f.includes(s) ? f.filter((x) => x !== s) : [s, ...f];
+    wr('tb-fav-c', f.slice(0, 30)); paint();
+  });
+  paint();
+  document.getElementById('n3more')?.addEventListener('click', (e) => { document.getElementById('n3')?.classList.add('open'); (e.currentTarget as HTMLElement).hidden = true; });
 </script>
 
 <style>
@@ -82,6 +154,27 @@ const noAlarm = counts[0];
   .gall { display: inline-flex; gap: 8px; margin-top: 14px; padding: 9px 16px; background: #0f2233; color: #fff; text-decoration: none; font-weight: 800; font-size: 14px; }
   .gall:hover { background: var(--emerald-d); }
   .cw[hidden], .rsec[hidden] { display: none; }
+  .cw, .cx { position: relative; }
+  .favc { position: absolute; top: 10px; right: 10px; z-index: 3; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; font-size: 18px; line-height: 1; color: #0f2233; background: rgba(255,255,255,.92); border: 0; border-radius: 50% !important; cursor: pointer; box-shadow: 0 1px 4px rgba(15,34,51,.25); }
+  .favc.on { color: #e5484d; }
+  .favc:hover { background: #fff; }
+  .hrow { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
+  .cx { flex: 0 0 250px; scroll-snap-align: start; }
+  .wxl { margin: 6px 2px 0; font-size: 12.5px; font-weight: 700; color: #243c4e; }
+  .n3 { display: flex; flex-wrap: wrap; gap: 8px; }
+  .n3 a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; background: #fff; border: 1px solid #dfe7ec; border-radius: 999px !important; text-decoration: none; color: #0f2233; font-size: 14px; }
+  .n3 a:hover { border-color: var(--sky); }
+  .n3 a.more { display: none; }
+  .n3.open a.more { display: inline-flex; }
+  .n3more { margin-top: 10px; font: inherit; font-size: 14px; font-weight: 700; padding: 8px 16px; background: #fff; border: 1px solid var(--edge); border-radius: 999px !important; cursor: pointer; }
+  .n3 em { font-style: normal; }
+  .n3 span { color: var(--sub); font-size: 12.5px; }
+  .myrow :global(.tbchips) { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .myrow :global(.tbchips a) { padding: 8px 14px; background: #fff; border: 1px solid #dfe7ec; border-radius: 999px !important; text-decoration: none; color: #0f2233; font-weight: 700; font-size: 14px; }
+  .cmpgo { display: inline-block; margin: 2px 0 14px; padding: 9px 16px; background: #0f2233; color: #fff; text-decoration: none; font-weight: 800; font-size: 14px; border-radius: 999px !important; }
+  #hl[hidden], .myrow[hidden], #fav-box[hidden], #rec-box[hidden] { display: none; }
+  @media (max-width: 520px) { .cx { flex-basis: 62vw; } .favc { top: 7px; right: 7px; width: 30px; height: 30px; font-size: 16px; } }
+
   .cw > :global(a) { height: 100%; }
   .cgrid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
   .rh { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid #0f2233; font-size: 22px; letter-spacing: -0.02em; }

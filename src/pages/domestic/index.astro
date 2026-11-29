@@ -35,7 +35,10 @@ const rows = SEASON.map((th) => [th, SEASON_TITLE[th], spread(th)]);
     <p class="crumb"><a href="/">홈</a> › 국내여행</p>
     <h1>국내여행</h1>
     <p class="lead">이번 주말 전국 축제 · 지역별 가볼 만한 곳 · 주말 날씨</p>
-    <input class="fsearch" type="search" data-fsearch=".kregions .kreg" placeholder="지역 이름으로 찾기 (예: 부산, 제주)" autocomplete="off" aria-label="지역 검색" />
+    <div class="ksw">
+      <input class="fsearch" id="kq" type="search" placeholder="지역 이름으로 찾기 (예: 부산, 제주)" autocomplete="off" aria-label="지역 검색" />
+      <div id="ksug" class="ksug" hidden></div>
+    </div>
     <div class="kchips kq">
       <a href="#regions">지역별 여행</a>
       <a href="#weekend">이번 주말 축제</a>
@@ -48,6 +51,7 @@ const rows = SEASON.map((th) => [th, SEASON_TITLE[th], spread(th)]);
     <p class="kempty">국내 여행 자료 수집 중 · 하루 안에 표시됩니다.</p>
   ) : (
     <>
+      <p id="kres" class="kres" hidden></p>
       <h2 id="regions">지역별 여행</h2>
       <div class="kregions">
         {regions.map(({ r, img, n }) => (
@@ -102,6 +106,44 @@ const rows = SEASON.map((th) => [th, SEASON_TITLE[th], spread(th)]);
       </p>
     </>
   )}
+<script is:inline>
+  (function () {
+    var q = document.getElementById('kq'), sug = document.getElementById('ksug'), res = document.getElementById('kres'), rg = document.querySelector('.kregions');
+    if (!q || !rg) return;
+    var regs = [].slice.call(rg.querySelectorAll('.kreg')).map(function (a) { return { a: a, name: (a.querySelector('b') || {}).textContent || '', n: (a.querySelector('small') || {}).textContent || '', href: a.getAttribute('href') }; });
+    var conts = [].slice.call(document.querySelectorAll('.kgrid, .fmini, .wkgrid'));
+    function norm(v) { return (v || '').toLowerCase().replace(/\s+/g, ''); }
+    function run() {
+      var v = norm(q.value), cnt = { p: 0, f: 0 }, shownReg = 0;
+      rg.classList.toggle('srch', !!v);
+      regs.forEach(function (r) { var ok = !v || norm(r.a.textContent).indexOf(v) !== -1; r.a.classList.toggle('fs-hide', !ok); if (ok) shownReg++; });
+      conts.forEach(function (c) {
+        var kids = [].slice.call(c.children), any = 0;
+        kids.forEach(function (k) { var ok = !v || norm(k.textContent).indexOf(v) !== -1; k.classList.toggle('fs-hide', !ok); if (ok) any++; });
+        var head = c.classList.contains('wkgrid') ? c.closest('section') : c.previousElementSibling;
+        var hide = !!v && any === 0;
+        if (c.classList.contains('wkgrid')) { if (head) head.classList.toggle('fs-hide', hide); }
+        else { c.classList.toggle('fs-hide', hide); if (head && (head.tagName === 'H2' || head.classList.contains('khead'))) head.classList.toggle('fs-hide', hide); }
+        if (v && c.classList.contains('kgrid')) cnt.p += any;
+        if (v && c.classList.contains('fmini')) cnt.f += any;
+      });
+      document.querySelectorAll('.kempty, .ksrcnote').forEach(function (e) { if (!e.classList.contains('wknote')) e.classList.toggle('fs-hide', !!v); });
+      if (v) {
+        res.hidden = false;
+        res.textContent = shownReg + cnt.p + cnt.f === 0 ? '“' + q.value.trim() + '” 검색 결과가 없어요. 다른 지역 이름으로 찾아보세요.' : '“' + q.value.trim() + '” 검색 결과 · 지역 ' + shownReg + '곳 · 관광지 ' + cnt.p + '곳 · 축제 ' + cnt.f + '건';
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = '지우기'; b.onclick = function () { q.value = ''; run(); sug.hidden = true; q.focus(); }; res.appendChild(b);
+      } else res.hidden = true;
+      // 검색란 밑 추천
+      var m = regs.filter(function (r) { return v && norm(r.name).indexOf(v) !== -1; }).slice(0, 6);
+      sug.innerHTML = '';
+      m.forEach(function (r) { var a = document.createElement('a'); a.href = r.href; var s1 = document.createElement('span'); s1.textContent = r.name; var s2 = document.createElement('small'); s2.textContent = r.n; a.appendChild(s1); a.appendChild(s2); sug.appendChild(a); });
+      sug.hidden = !m.length;
+    }
+    q.addEventListener('input', run);
+    q.addEventListener('keydown', function (e) { if (e.key === 'Escape') sug.hidden = true; if (e.key === 'Enter') { e.preventDefault(); sug.hidden = true; var t = document.getElementById('regions'); if (t) t.scrollIntoView({ behavior: 'smooth' }); } });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.ksw')) sug.hidden = true; });
+  })();
+</script>
 </Base>
 
 <script>
@@ -173,12 +215,25 @@ const rows = SEASON.map((th) => [th, SEASON_TITLE[th], spread(th)]);
   .khero .kchips a { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 6px 0; font-size: 16px; color: #0f2233; }
   .khero .kchips a:hover { border-bottom-color: #ef6a2a; color: #0f2233; }
   .kreg, .kgrid .kcard, .kgrid > a { border-radius: 0 !important; }
-  .kregions { gap: 6px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .kreg { aspect-ratio: 3 / 2; }
+  .kregions { gap: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kreg { aspect-ratio: 4 / 3; }
+  .kreg b { font-size: 20px; left: 14px; bottom: 12px; }
+  .kreg small { font-size: 13px; right: 12px; bottom: 13px; }
   .kreg:nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
-  .kreg:nth-child(1) b { font-size: 24px; left: 16px; bottom: 14px; }
-  .kreg:last-child { grid-column: span 2; aspect-ratio: auto; }
-  @media (max-width: 1023px) { .kregions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .kreg:nth-child(1) b { font-size: 30px; left: 20px; bottom: 18px; }
+  .kregions.srch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kregions.srch .kreg { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 16 / 9 !important; }
+  .kregions.srch .kreg b { font-size: 30px !important; left: 20px !important; bottom: 18px !important; }
+  .ksw { position: relative; max-width: 520px; margin: 0 auto 10px; text-align: left; }
+  .ksug { position: absolute; z-index: 20; left: 0; right: 0; top: 100%; background: #fff; border: 1px solid var(--line); border-top: 0; box-shadow: 0 10px 24px rgba(15,34,51,.16); }
+  .ksug[hidden] { display: none; }
+  .ksug a { display: flex; justify-content: space-between; padding: 12px 16px; font-size: 16px; font-weight: 700; color: #173B56; text-decoration: none; border-top: 1px solid #EEF3F6; }
+  .ksug a:first-child { border-top: 0; }
+  .ksug a:hover, .ksug a.on { background: #EAF4F9; }
+  .ksug small { font-size: 13px; font-weight: 600; color: var(--sub); }
+  .kres { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: #173B56; }
+  .kres button { margin-left: 10px; font: inherit; font-size: 13px; font-weight: 700; color: var(--sea); background: none; border: 1px solid var(--line); border-radius: 14px !important; padding: 3px 10px; cursor: pointer; }
+  @media (max-width: 1023px) { .kregions { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kreg:nth-child(1) { grid-column: span 2; grid-row: span 2; } }
   @media (max-width: 760px) {
     .khero { padding: 36px 0 18px; margin-bottom: 28px; }
     .khero h1 { font-size: 33px; }
@@ -186,6 +241,7 @@ const rows = SEASON.map((th) => [th, SEASON_TITLE[th], spread(th)]);
     .khero .kchips { gap: 14px; flex-wrap: wrap; }
     .khero .kchips a { font-size: 14px; }
     .kregions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .kreg:nth-child(1), .kreg:last-child { grid-column: auto; grid-row: auto; aspect-ratio: 3 / 2; }
+  .kreg:nth-child(1) { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 9; }
+    .kregions.srch { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

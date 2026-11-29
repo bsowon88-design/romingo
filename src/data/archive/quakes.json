@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000uecw",
+  "mag": 5.2,
+  "place": "173 km NW of Sola, Vanuatu",
+  "time": 1795984147811,
+  "lat": -12.8,
+  "lon": 166.3,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uecw"
+ },
+ {
   "id": "us6000uea9",
   "mag": 5.3,
   "place": "central Mid-Atlantic Ridge",

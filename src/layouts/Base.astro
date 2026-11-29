@@ -77,7 +77,7 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   <slot name="head" />
 </head>
 <body class:list={{ home: bare }}>
-  <div class="mast" aria-hidden="true"><span>TRIPBERRY — TRAVEL MAGAZINE</span><span id="mastdate">TRAVEL SAFETY · WEATHER · GUIDE</span></div>
+  
   <header class="top">
     <div class="wrap top-in">
       <a href="/" class="logo"><img class="logo-img" src="/favicon-48.png" srcset="/favicon-48.png 1x, /logo-96.png 2x" width="32" height="32" alt="트립베리 홈" /><span class="logo-txt">트립베리</span><small>여행 정보</small></a>
@@ -512,7 +512,7 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   /* ── PC 디자인 (1024px 이상) — 넓게, 얇은 머리글, 흰 바탕 ── */
   @media (min-width: 1024px) {
     :root { --bg: #fff; }
-    .wrap { max-width: 1200px; padding: 0 24px; }
+    .wrap { max-width: 1440px; padding: 0 40px; }
     .top { background: rgba(255,255,255,.96); }
     .top-in { height: 60px; gap: 28px; }
     .logo { font-size: 19px; }

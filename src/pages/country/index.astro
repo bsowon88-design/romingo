@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CountryCard from '../../components/CountryCard.astro';
-import { countryCards, ALARM_KO } from '../../data/load.js';
+import { countryCards, ALARM_KO, countryAdjusts } from '../../data/load.js';
+import { ENTRY } from '../../data/entry.js';
 import { GROUPS, GROUP_OF } from '../../data/countries.js';
 import { GUIDES } from '../../data/guides.js';
 import { cityBySlug, CITIES } from '../../data/cities.js';
@@ -14,6 +15,9 @@ const FILTERS = [['all', '전체', countryCards.length, ''], ...[0, 1, 2, 3, 4].
 const guides = GUIDES.map((g) => cityBySlug[g.city]).filter(Boolean);
 const grpCount = Object.fromEntries(GROUPS.map(([k]) => [k, countryCards.filter((c) => GROUP_OF[c.slug] === k).length]));
 const noAlarm = counts[0];
+const enOf = (c) => (ENTRY[c.slug] || {}).kind || 'none';
+const EN_F = [['all', '전체', countryCards.length], ['free', '무비자', countryCards.filter((c) => enOf(c) === 'free').length], ['auth', '사전 허가 필요', countryCards.filter((c) => enOf(c) === 'auth').length], ['visa', '비자 필요', countryCards.filter((c) => enOf(c) === 'visa').length]];
+const recentAdj = countryCards.flatMap((c) => countryAdjusts(c, 2).map((a) => ({ c, a }))).sort((x, y) => String(y.a.date).localeCompare(String(x.a.date))).slice(0, 5);
 const nowM = +new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date());
 // 이번 달 날씨 좋은 나라 — 나라 안 도시들의 월별 기후 점수 평균 (외교부 3·4단계 경보가 있는 나라는 뺌)
 const repOf = (slug) => (CITIES.find((x) => x.country === slug) || {}).slug || '';
@@ -53,6 +57,10 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
       {GROUPS.map(([k, l]) => <button type="button" data-rg={k}>{l} <small>{grpCount[k]}</small></button>)}
     </div>
     <div class="vtog" role="group" aria-label="보기 방식"><button type="button" id="v-card" class="on">카드로 보기</button><button type="button" id="v-list">리스트로 보기</button></div>
+    <div class="lvf enf" role="group" aria-label="입국 방식으로 거르기">
+      <span class="gl">입국 (한국 여권)</span>
+      {EN_F.map(([k, l, n], i) => <button type="button" data-en={k} class:list={[{ on: i === 0 }]}>{l} <small>{n}</small></button>)}
+    </div>
     <div class="lvf" role="group" aria-label="외교부 여행경보 단계로 거르기">
       <span class="gl">외교부 여행경보</span>
       {FILTERS.map(([k, l, n, cls], i) => <button type="button" data-lv={k} class:list={[{ on: i === 0 }]}><i class={`dot ${cls}`}></i>{l} <small>{n}</small></button>)}
@@ -68,6 +76,12 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
         <p class="muted lvn">나라 안 도시들의 {nowM}월 평균 기온과 강수로 계산한 날씨 기준이에요. 여행경보와 현지 사정은 카드의 경보 표시와 국가 페이지에서 확인하세요.</p>
       </section>
     )}
+    {recentAdj.length > 0 && (
+      <section class="blk">
+        <h2 class="rh">최근 여행경보 변경 <small>외교부 발표 기준</small></h2>
+        <ul class="adj">{recentAdj.map(({ c, a }) => <li><a href={`/country/${c.slug}/safety/`}><em>{c.flag}</em><b>{c.ko}</b><span>{a.title}</span><i>{a.date}</i></a></li>)}</ul>
+      </section>
+    )}
     <section class="blk">
       <h2 class="rh">비행 3시간 이내 도시 <small>{near3.length}곳</small></h2>
       <div class="n3" id="n3">{near3.map((o, i) => <a class:list={[{ more: i >= 18 }]} href={cityBySlug[o.x.slug] && GUIDES.some((g) => g.city === o.x.slug) ? `/guide/${o.x.slug}/` : `/country/${o.co.slug}/`}><em>{o.co.flag}</em><b>{o.x.ko}</b><span>{ftxt(o.fm)}</span></a>)}</div>
@@ -79,13 +93,13 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
   {GROUPS.map(([key, label]) => (
     <section class="blk rsec" data-rg={key}>
       <h2 class="rh">{label} <small>{grpCount[key]}곳</small></h2>
-      <div class="grid cgrid">{countryCards.filter((c) => GROUP_OF[c.slug] === key).map((c) => <div class="cw" data-lv={String(lvOf(c))}><CountryCard c={c} /><button type="button" class="favc" data-s={c.slug} aria-label={`${c.ko} 찜하기`}>♡</button></div>)}</div>
+      <div class="grid cgrid">{countryCards.filter((c) => GROUP_OF[c.slug] === key).map((c) => <div class="cw" data-lv={String(lvOf(c))} data-en={enOf(c)}><CountryCard c={c} /><button type="button" class="favc" data-s={c.slug} aria-label={`${c.ko} 찜하기`}>♡</button></div>)}</div>
     </section>
   ))}
 </Base>
 
 <script>
-  const st = { rg: 'all', lv: 'all' };
+  const st = { rg: 'all', lv: 'all', en: 'all' };
   const qEl = document.getElementById('csearch') as HTMLInputElement | null;
   function apply() {
     const v = (qEl?.value || '').trim().toLowerCase();
@@ -93,13 +107,17 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
       const sec = w.closest<HTMLElement>('.rsec');
       const okRg = st.rg === 'all' || sec?.dataset.rg === st.rg;
       const okLv = st.lv === 'all' || w.dataset.lv === st.lv;
+      const okEn = st.en === 'all' || w.dataset.en === st.en;
       const okQ = !v || (w.textContent || '').toLowerCase().includes(v) || (w.querySelector('.ccard') as HTMLElement | null)?.dataset.name?.toLowerCase().includes(v);
-      w.hidden = !(okRg && okLv && okQ);
+      w.hidden = !(okRg && okLv && okEn && okQ);
     });
     document.querySelectorAll<HTMLElement>('.rsec').forEach((s) => (s.hidden = !s.querySelector('.cw:not([hidden])')));
-    const hl = document.getElementById('hl'); if (hl) hl.hidden = !!v || st.rg !== 'all' || st.lv !== 'all';
+    const hl = document.getElementById('hl'); if (hl) hl.hidden = !!v || st.rg !== 'all' || st.lv !== 'all' || st.en !== 'all';
   }
-  document.querySelectorAll<HTMLButtonElement>('.lvf button').forEach((b, _i, all) =>
+  document.querySelectorAll<HTMLButtonElement>('.enf button').forEach((b, _i, all) =>
+    b.addEventListener('click', () => { st.en = b.dataset.en || 'all'; all.forEach((x) => x.classList.toggle('on', x === b)); apply(); }),
+  );
+  document.querySelectorAll<HTMLButtonElement>('.lvf:not(.enf) button').forEach((b, _i, all) =>
     b.addEventListener('click', () => { st.lv = b.dataset.lv || 'all'; all.forEach((x) => x.classList.toggle('on', x === b)); apply(); }),
   );
   document.querySelectorAll<HTMLButtonElement>('.rchips button').forEach((b, _i, all) =>
@@ -178,6 +196,15 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
   .n3 { display: flex; flex-wrap: wrap; gap: 8px; }
   .n3 a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; background: #fff; border: 1px solid #dfe7ec; border-radius: 999px !important; text-decoration: none; color: #0f2233; font-size: 14px; }
   .n3 a:hover { border-color: var(--sky); }
+  .adj { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .adj a { display: flex; align-items: baseline; gap: 10px; padding: 11px 14px; background: #fff; border: 1px solid #dfe7ec; border-radius: 12px !important; text-decoration: none; color: #0f2233; font-size: 14.5px; }
+  .adj a:hover { border-color: var(--sky); }
+  .adj b { flex: none; }
+  .adj span { flex: 1; min-width: 0; color: #243c4e; }
+  .adj i { flex: none; font-style: normal; font-size: 12.5px; color: var(--sub); }
+  .enf { margin-bottom: 8px; }
+  .enf button { border-radius: 999px !important; }
+  @media (max-width: 520px) { .adj a { flex-wrap: wrap; } .adj span { flex-basis: 100%; order: 3; } }
   .n3 a.more { display: none; }
   .n3.open a.more { display: inline-flex; }
   .n3more { margin-top: 10px; font: inherit; font-size: 14px; font-weight: 700; padding: 8px 16px; background: #fff; border: 1px solid var(--edge); border-radius: 999px !important; cursor: pointer; }

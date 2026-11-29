@@ -13,6 +13,26 @@ export const REGIONS = [
   ['europe', '유럽·기타'],
 ];
 
+// 나라별 페이지 지역 분류 (region 은 쿠팡 칩 등 다른 곳에서 쓰므로 그대로 두고, 화면용 분류는 따로)
+export const GROUPS = [
+  ['eastasia', '동아시아'],
+  ['sea', '동남아시아'],
+  ['pacific', '태평양 휴양지'],
+  ['namerica', '북미·중미'],
+  ['oceania', '오세아니아'],
+  ['europe', '유럽'],
+  ['swasia', '남아시아·중앙아시아·중동'],
+];
+export const GROUP_OF = {
+  japan: 'eastasia', china: 'eastasia', taiwan: 'eastasia', hongkong: 'eastasia', macau: 'eastasia', mongolia: 'eastasia',
+  vietnam: 'sea', thailand: 'sea', philippines: 'sea', indonesia: 'sea', malaysia: 'sea', singapore: 'sea', laos: 'sea', cambodia: 'sea',
+  'guam-saipan': 'pacific', hawaii: 'pacific',
+  usa: 'namerica', canada: 'namerica', mexico: 'namerica',
+  australia: 'oceania', 'new-zealand': 'oceania',
+  turkiye: 'europe', greece: 'europe', italy: 'europe', france: 'europe', uk: 'europe', spain: 'europe', germany: 'europe', czechia: 'europe', switzerland: 'europe',
+  nepal: 'swasia', uzbekistan: 'swasia', uae: 'swasia',
+};
+
 export const COUNTRIES = [
   { slug: 'japan', landmark: '후지산', photoQ: 'Mount Fuji Japan', cur: 'JPY', curName: '엔', iso2: ['JP'], ko: '일본', flag: '🇯🇵', region: 'near', iso3: ['JPN'],
     keys: ['japan', 'honshu', 'hokkaido', 'kyushu', 'shikoku', 'ryukyu', 'izu islands', 'bonin islands', 'volcano islands'],

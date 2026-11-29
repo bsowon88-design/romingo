@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CountryCard from '../../components/CountryCard.astro';
 import { countryCards, ALARM_KO } from '../../data/load.js';
-import { REGIONS, flagOf, bySlug } from '../../data/countries.js';
+import { GROUPS, GROUP_OF } from '../../data/countries.js';
 import { GUIDES } from '../../data/guides.js';
 import { cityBySlug } from '../../data/cities.js';
 import PageBanner from '../../components/PageBanner.astro';
@@ -10,40 +10,62 @@ const lvOf = (c) => (c.alarm && c.alarm.max) || 0;
 const counts = [0, 1, 2, 3, 4].map((n) => countryCards.filter((c) => lvOf(c) === n).length);
 const FILTERS = [['all', '전체', countryCards.length, ''], ...[0, 1, 2, 3, 4].filter((n) => counts[n]).map((n) => [String(n), n ? `${n}단계 ${ALARM_KO[n].label}` : '경보 없음', counts[n], n ? ALARM_KO[n].cls : 'm0'])];
 const guides = GUIDES.map((g) => cityBySlug[g.city]).filter(Boolean);
+const grpCount = Object.fromEntries(GROUPS.map(([k]) => [k, countryCards.filter((c) => GROUP_OF[c.slug] === k).length]));
+const noAlarm = counts[0];
 ---
 <Base band="p-fujisakura" blocks={true} title="나라별 여행 정보 - 안전·시차·전압·긴급번호" desc="일본, 대만, 베트남, 태국, 필리핀 등 인기 여행지의 안전 상태와 시차, 통화, 전압, 긴급번호를 나라별로 확인하세요.">
   <PageBanner name="country">
     <p class="crumb"><a href="/">홈</a> › 나라별</p>
     <h1>나라별 여행 정보</h1>
-    <p class="lead">나라별 안전 상태 · 날씨 · 환율 · 여행가이드</p>
+    <p class="lead">비행시간 · 시차 · 날씨 · 환율 · 여행가이드를 나라별로 한눈에</p>
     <input id="csearch" class="csearch" type="search" placeholder="나라 이름으로 찾기 (예: 일본, 베트남)" autocomplete="off" aria-label="나라 검색" />
   </PageBanner>
+  <section class="blk cstat">
+    <div><b>{countryCards.length}</b><span>국가·지역</span></div>
+    <div><b>{guides.length}</b><span>여행가이드 도시</span></div>
+    <div><b>{noAlarm}</b><span>외교부 여행경보 없는 곳</span></div>
+  </section>
   <section class="blk fbar">
+    <div class="rchips" role="group" aria-label="지역으로 거르기">
+      <button type="button" data-rg="all" class="on">전체 <small>{countryCards.length}</small></button>
+      {GROUPS.map(([k, l]) => <button type="button" data-rg={k}>{l} <small>{grpCount[k]}</small></button>)}
+    </div>
     <div class="lvf" role="group" aria-label="외교부 여행경보 단계로 거르기">
       <span class="gl">외교부 여행경보</span>
       {FILTERS.map(([k, l, n, cls], i) => <button type="button" data-lv={k} class:list={[{ on: i === 0 }]}><i class={`dot ${cls}`}></i>{l} <small>{n}</small></button>)}
     </div>
-    <p class="muted lvn">국가 내 최고 경보 단계를 기준으로 표시합니다. 일부 지역에만 내려진 경보도 있으니 국가 페이지에서 지역을 확인하세요.</p>
+    <p class="muted lvn">국가 내 최고 경보 단계 기준이에요. 일부 지역에만 내려진 경보는 카드에 “일부 지역”으로 표시하니, 국가 페이지에서 해당 지역을 확인하세요. 경보가 없다고 해서 안전을 보장하는 것은 아니에요.</p>
     {guides.length > 0 && <a class="gall" href="/guide/">도시별 여행가이드 {guides.length}곳 보기 <span>→</span></a>}
   </section>
-  {REGIONS.map(([key, label], i) => (
-    <section class="blk rsec">
-      <h2>{label}</h2>
-      <div class="grid cgrid">{countryCards.filter((c) => c.region === key).map((c) => <div class="cw" data-lv={String(lvOf(c))}><CountryCard c={c} /></div>)}</div>
+  {GROUPS.map(([key, label]) => (
+    <section class="blk rsec" data-rg={key}>
+      <h2 class="rh">{label} <small>{grpCount[key]}곳</small></h2>
+      <div class="grid cgrid">{countryCards.filter((c) => GROUP_OF[c.slug] === key).map((c) => <div class="cw" data-lv={String(lvOf(c))}><CountryCard c={c} /></div>)}</div>
     </section>
   ))}
 </Base>
 
 <script>
-  const btns = document.querySelectorAll<HTMLButtonElement>('.lvf button');
-  btns.forEach((b) =>
-    b.addEventListener('click', () => {
-      const v = b.dataset.lv;
-      btns.forEach((x) => x.classList.toggle('on', x === b));
-      document.querySelectorAll<HTMLElement>('.cw').forEach((w) => (w.hidden = v !== 'all' && w.dataset.lv !== v));
-      document.querySelectorAll<HTMLElement>('.rsec').forEach((s) => (s.hidden = !s.querySelector('.cw:not([hidden])')));
-    }),
+  const st = { rg: 'all', lv: 'all' };
+  const qEl = document.getElementById('csearch') as HTMLInputElement | null;
+  function apply() {
+    const v = (qEl?.value || '').trim().toLowerCase();
+    document.querySelectorAll<HTMLElement>('.cw').forEach((w) => {
+      const sec = w.closest<HTMLElement>('.rsec');
+      const okRg = st.rg === 'all' || sec?.dataset.rg === st.rg;
+      const okLv = st.lv === 'all' || w.dataset.lv === st.lv;
+      const okQ = !v || (w.textContent || '').toLowerCase().includes(v) || (w.querySelector('.ccard') as HTMLElement | null)?.dataset.name?.toLowerCase().includes(v);
+      w.hidden = !(okRg && okLv && okQ);
+    });
+    document.querySelectorAll<HTMLElement>('.rsec').forEach((s) => (s.hidden = !s.querySelector('.cw:not([hidden])')));
+  }
+  document.querySelectorAll<HTMLButtonElement>('.lvf button').forEach((b, _i, all) =>
+    b.addEventListener('click', () => { st.lv = b.dataset.lv || 'all'; all.forEach((x) => x.classList.toggle('on', x === b)); apply(); }),
   );
+  document.querySelectorAll<HTMLButtonElement>('.rchips button').forEach((b, _i, all) =>
+    b.addEventListener('click', () => { st.rg = b.dataset.rg || 'all'; all.forEach((x) => x.classList.toggle('on', x === b)); apply(); }),
+  );
+  qEl?.addEventListener('input', apply);
 </script>
 
 <style>
@@ -61,8 +83,30 @@ const guides = GUIDES.map((g) => cityBySlug[g.city]).filter(Boolean);
   .gall:hover { background: var(--emerald-d); }
   .cw[hidden], .rsec[hidden] { display: none; }
   .cw > :global(a) { height: 100%; }
-  .cgrid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
-  @media (max-width: 520px) { .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+  .cgrid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+  .rh { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid #0f2233; font-size: 22px; letter-spacing: -0.02em; }
+  .rh small { font-size: 13px; font-weight: 700; color: var(--sub); }
+  .cstat { display: flex; justify-content: center; gap: 0; margin-bottom: 18px; }
+  .cstat div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 34px; border-left: 1px solid #dfe7ec; }
+  .cstat div:first-child { border-left: 0; }
+  .cstat b { font-size: 30px; letter-spacing: -0.03em; color: #0f2233; }
+  .cstat span { font-size: 12.5px; color: var(--sub); font-weight: 600; }
+  .rchips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .rchips button { font: inherit; font-size: 14.5px; font-weight: 700; background: #fff; border: 1px solid var(--edge); border-radius: 999px !important; padding: 8px 15px; cursor: pointer; color: var(--ink); }
+  .rchips button small { color: var(--sub); font-weight: 700; margin-left: 2px; }
+  .rchips button:hover { border-color: var(--sky); }
+  .rchips button.on { background: #0f2233; border-color: #0f2233; color: #fff; }
+  .rchips button.on small { color: #bcd0dc; }
+  .lvf button { border-radius: 999px !important; }
+  @media (max-width: 520px) {
+    .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .cstat div { padding: 4px 14px; }
+    .cstat b { font-size: 24px; }
+    .cstat span { font-size: 11px; text-align: center; }
+    .rh { font-size: 19px; }
+    .rchips { flex-wrap: nowrap; overflow-x: auto; margin-right: -4px; padding-bottom: 4px; }
+    .rchips button { flex: none; font-size: 13.5px; padding: 7px 12px; }
+  }
 </style>
 
 <style is:global>
@@ -70,15 +114,3 @@ const guides = GUIDES.map((g) => cityBySlug[g.city]).filter(Boolean);
   .csearch { display: block; width: min(560px, 90%); margin: 22px auto 0; padding: 15px 18px; font: inherit; font-size: 17px; font-weight: 600; border: 0; border-bottom: 3px solid #0f2233; background: rgba(255,255,255,.85); color: #0f2233; outline: none; }
   .csearch::placeholder { color: #5b6f7e; font-weight: 500; }
 </style>
-<script>
-  const q = document.getElementById('csearch') as HTMLInputElement | null;
-  q?.addEventListener('input', () => {
-    const v = q.value.trim().toLowerCase();
-    document.querySelectorAll<HTMLElement>('.cw').forEach((el) => {
-      el.classList.toggle('sh', !!v && !(el.textContent || '').toLowerCase().includes(v));
-    });
-    document.querySelectorAll<HTMLElement>('.rsec').forEach((sec) => {
-      sec.classList.toggle('sh', !!v && ![...sec.querySelectorAll<HTMLElement>('.cw')].some((e) => !e.classList.contains('sh')));
-    });
-  });
-</script>

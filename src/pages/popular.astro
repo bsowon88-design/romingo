@@ -20,7 +20,7 @@ const SEA = ['vn', 'th', 'ph', 'id', 'my', 'sg', 'kh', 'la', 'mm', 'bn'];
 const rgOf = (iso) => (iso === 'jp' ? 'jp' : ['cn', 'hk', 'mo'].includes(iso) ? 'cn' : iso === 'tw' ? 'tw' : SEA.includes(iso) ? 'sea' : 'etc');
 const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '대만'], ['sea', '동남아'], ['etc', '그 외']];
 ---
-<Base band="city-pc" blocks={true} title="인기 도시 - 이번 주 한국에서 출발 많은 해외 도시 순위" desc="이번 주 인천·김포·김해·제주에서 출발하는 국제선이 가장 많은 해외 도시 순위. 요즘 사람들이 많이 가는 여행지를 실제 항공편 수로 확인하세요.">
+<Base band="p-sydney" blocks={true} title="인기 도시 - 이번 주 한국에서 출발 많은 해외 도시 순위" desc="이번 주 인천·김포·김해·제주에서 출발하는 국제선이 가장 많은 해외 도시 순위. 요즘 사람들이 많이 가는 여행지를 실제 항공편 수로 확인하세요.">
   <PageBanner name="popular">
     <p class="crumb"><a href="/">홈</a> › 인기 도시</p>
     <h1>인기 도시</h1>

@@ -9,6 +9,13 @@ const list = allPhotos().map((p) => {
   const name = kind === 'country' ? bySlug[slug]?.ko : cityBySlug[slug]?.ko;
   return { ...p, place: name || slug };
 });
+const BANNERS = [
+  ['인기 도시', 'Clement Falize', '9uNFBOXBEBc'], ['나라별', 'Fabio Montello', 'Y0A9rXbn4x0'], ['날씨', 'Sean Oulashin', 'KMn4VEeEPR8'],
+  ['안전 정보', 'Ran Liwen', '6AWzAUrODuE'], ['환율', 'Ruoyu Li', 'z51z8DFDdDw'], ['여행 영상', 'Masahiro Miyagi', 'mGs7oMPLB-c'],
+  ['여행 준비', 'Leonardo Yip', 'rn-NLirHQPY'], ['여행가이드', 'Su San Lee', 'E_eWwM29wfU'], ['여행지 찾기', 'ittemaldiviano', 'jmkMl20jNS0'],
+  ['여행지 비교', 'Venti Views', '3fYHcSWws7k'], ['공항별 직항', 'Hugh Whyte', 'VHjY9XrkIEo'], ['연차 꿀팁', 'David Emrich', 'VCM99u6HltA'],
+  ['나의 여행', 'Sorasak', '_UIN-pFfJ7c'],
+];
 ---
 <Base title="사진 출처" desc="트립베리에 쓰인 사진의 작가와 출처" noindex>
   <h1>사진 출처</h1>
@@ -16,6 +23,12 @@ const list = allPhotos().map((p) => {
   <ul class="card cr">
     {list.map((p) => (
       <li><b>{p.place}</b> — <a href={p.page} target="_blank" rel="noopener">사진</a> by <a href={p.userUrl} target="_blank" rel="noopener">{p.name}</a> on Unsplash</li>
+    ))}
+  </ul>
+  <h2>메뉴 상단 사진</h2>
+  <ul class="card cr">
+    {BANNERS.map(([m, n, id]) => (
+      <li><b>{m}</b> — <a href={`https://unsplash.com/photos/${id}?utm_source=romingo&utm_medium=referral`} target="_blank" rel="noopener">사진</a> by {n} on Unsplash</li>
     ))}
   </ul>
 </Base>

@@ -16,7 +16,7 @@ const regs = REGIONS.map(([k, l]) => [k, l, cities.filter((o) => o.co.region ===
 const seen = new Set();
 const top = cities.map((o) => o.list[0]).filter((v) => v && !seen.has(v.id) && seen.add(v.id)).sort((a, b) => b.views - a.views).slice(0, 8);
 ---
-<Base band="city-pc" title="여행 영상 - 한국 여행 유튜버가 다녀온 해외 도시 영상 모음" desc="도쿄, 오사카, 다낭, 방콕, 파리 등 해외 도시별로 한국 여행 유튜버의 최신 여행 영상을 모았습니다. 가기 전에 영상으로 미리 둘러보세요.">
+<Base band="p-alley" title="여행 영상 - 한국 여행 유튜버가 다녀온 해외 도시 영상 모음" desc="도쿄, 오사카, 다낭, 방콕, 파리 등 해외 도시별로 한국 여행 유튜버의 최신 여행 영상을 모았습니다. 가기 전에 영상으로 미리 둘러보세요.">
   <section class="vhero">
     <p class="crumb"><a href="/">홈</a> › 여행 영상</p>
     <h1>여행 영상</h1>
@@ -65,7 +65,7 @@ const top = cities.map((o) => o.list[0]).filter((v) => v && !seen.has(v.id) && s
 </script>
 
 <style>
-  .vhero { border-radius: 22px; padding: 34px 32px; min-height: 210px; display: flex; flex-direction: column; justify-content: center; margin: 6px 0 10px; background: #0f2233; color: #fff; }
+  .vhero { border-radius: 22px; padding: 34px 32px; min-height: 210px; display: flex; flex-direction: column; justify-content: center; margin: 6px 0 10px; background: none; color: #fff; }
   .vhero .crumb, .vhero .crumb a { color: rgba(255,255,255,.8); }
   .vhero h1 { margin: 4px 0 8px; font-size: 32px; color: #fff; }
   .vhero .lead { margin: 0; color: rgba(255,255,255,.9); max-width: 560px; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
@@ -86,17 +86,17 @@ const top = cities.map((o) => o.list[0]).filter((v) => v && !seen.has(v.id) && s
   .vc-t small { color: var(--sub); font-size: 12.5px; }
   .note { margin-top: 26px; font-size: 13px; }
   @media (max-width: 640px) {
-    .vhero { padding: 22px 18px; min-height: 190px; justify-content: flex-end; background: #0f2233; } .vhero h1 { font-size: 25px; }
+    .vhero { padding: 22px 18px; min-height: 190px; justify-content: flex-end; background: none; } .vhero h1 { font-size: 25px; }
     .gfil { flex-wrap: nowrap; overflow-x: auto; margin: 4px -18px 14px; padding: 0 18px; scrollbar-width: none; } .gfil button { flex: none; }
     .vcity { grid-template-columns: 1fr 1fr; gap: 10px; }
   }
 </style>
 
 <style is:global>
-  .vhero { text-align: center; padding: 64px 0 28px; margin: 0 0 44px; }
-  .vhero .crumb { margin: 0 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .16em; color: #243c4e; }
-  .vhero .crumb a { color: #243c4e; text-decoration: none; }
-  .vhero h1 { margin: 0 0 14px; font-size: 56px; line-height: 1.12; letter-spacing: -0.045em; font-weight: 800; color: #0f2233; }
-  .vhero .lead { margin: 0 auto; max-width: 40em; font-size: 17px; font-weight: 500; color: #243c4e; }
-  @media (max-width: 760px) { .vhero { padding: 36px 0 18px; margin-bottom: 28px; } .vhero h1 { font-size: 33px; } .vhero .lead { font-size: 14.5px; } }
+  .vhero { text-align: center; padding: 64px 0 28px; margin: 0 0 44px; min-height: 0 !important; justify-content: flex-start !important; }
+  .vhero .crumb { margin: 0 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .16em; color: rgba(255,255,255,.92); text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+  .vhero .crumb a { color: rgba(255,255,255,.92); text-decoration: none; }
+  .vhero h1 { margin: 0 0 14px; font-size: 56px; line-height: 1.12; letter-spacing: -0.045em; font-weight: 800; color: #fff; font-size: 56px !important; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
+  .vhero .lead { margin: 0 auto !important; max-width: 40em !important; font-size: 17px; font-weight: 500; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  @media (max-width: 760px) { .vhero { padding: 36px 0 18px; margin-bottom: 28px; } .vhero h1 { font-size: 33px !important; } .vhero .lead { font-size: 14.5px; } }
 </style>

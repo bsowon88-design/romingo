@@ -80,7 +80,7 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <slot name="head" />
 </head>
-<body class:list={{ home: bare, photo: heroPhoto, photom: heroPhotoM }} style={band ? `--bandimg:url('/bg/${band}.webp')` : undefined}>
+<body class:list={{ home: bare, photo: heroPhoto, photom: heroPhotoM, bdark: band.startsWith('p-') }} style={band ? `--bandimg:url('/bg/${band}.webp')` : undefined}>
   
   <header class="top">
     <div class="wrap top-in">
@@ -661,6 +661,13 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   body { background: #fff; position: relative; }
   body::before { position: absolute; left: 0; right: 0; top: 0; bottom: auto; height: 360px; background: linear-gradient(to bottom, rgba(255,255,255,0) 78%, #fff 100%), #cdeefb var(--bandimg, url('/bg/sky-pc.webp')) center top / cover no-repeat; }
   body.home::before { height: 760px; }
+  /* 사진 띠(p- 사진): 위에 어두운 막을 깔고 글자는 흰색 */
+  body.bdark::before { background: linear-gradient(to bottom, rgba(8,20,32,.42) 0%, rgba(8,20,32,.34) 55%, rgba(255,255,255,0) 80%, #fff 100%), #1b2f3f var(--bandimg) center / cover no-repeat; }
+  @media (max-width: 760px) { body.bdark::before { background: linear-gradient(to bottom, rgba(8,20,32,.42) 0%, rgba(8,20,32,.34) 50%, rgba(255,255,255,0) 72%, #fff 100%), #1b2f3f var(--bandimg) center / cover no-repeat; } }
+  body.bdark .pbn .pbn-in .crumb, body.bdark .pbn .pbn-in .crumb a { color: rgba(255,255,255,.92) !important; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+  body.bdark .pbn .pbn-in h1 { color: #fff !important; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
+  body.bdark .pbn .pbn-in .lead, body.bdark .pbn .pbn-in .lead b, body.bdark .pbn .pbn-in p { color: #fff !important; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  body.bdark .pbn .pbn-in .lead a { color: #fff !important; }
   @media (max-width: 760px) {
     body::before { height: 300px; background: linear-gradient(to bottom, rgba(255,255,255,0) 55%, #fff 100%), #cdeefb var(--bandimg, url('/bg/sky-m.webp')) center top / cover no-repeat; }
     body.home::before { height: 640px; }

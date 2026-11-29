@@ -33,7 +33,7 @@ for (const r of [...rows].sort((a, b) => b.cells[nowM - 1].s - a.cells[nowM - 1]
 const lvCls = (s) => (s >= 75 ? 'g3' : s >= 60 ? 'g2' : s >= 45 ? 'g1' : 'g0');
 const tCls = (d) => { const t = (d.hi + d.lo) / 2; return t >= 28 ? 'hot' : t < 8 ? 'cold' : ''; };
 ---
-<Base band="clouds-pc" blocks={true} title="해외 여행지 월별 날씨 - 12달 한눈에 · 이번 달 가기 좋은 곳" desc="다낭, 오사카, 방콕, 세부 등 인기 해외 여행지의 월별 평균 기온과 비, 여행하기 좋은 달을 12달 표로 한눈에 비교하세요.">
+<Base band="p-sunset" blocks={true} title="해외 여행지 월별 날씨 - 12달 한눈에 · 이번 달 가기 좋은 곳" desc="다낭, 오사카, 방콕, 세부 등 인기 해외 여행지의 월별 평균 기온과 비, 여행하기 좋은 달을 12달 표로 한눈에 비교하세요.">
   <PageBanner name="weather">
     <p class="crumb"><a href="/">홈</a> › 월별 날씨</p>
     <h1>해외 여행지 월별 날씨</h1>

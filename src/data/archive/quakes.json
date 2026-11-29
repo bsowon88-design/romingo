@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000uea9",
+  "mag": 5.3,
+  "place": "central Mid-Atlantic Ridge",
+  "time": 1795937699746,
+  "lat": 8.2,
+  "lon": -39.5,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uea9"
+ },
+ {
   "id": "us6000ue97",
   "mag": 5,
   "place": "36 km WNW of Naha, Japan",
@@ -445,11 +457,11 @@
  },
  {
   "id": "us6000ucrp",
-  "mag": 5.1,
-  "place": "45 km SE of Ürümqi, China",
-  "time": 1795338508009,
-  "lat": 43.5,
-  "lon": 87.9,
+  "mag": 5,
+  "place": "52 km SE of Ürümqi, China",
+  "time": 1795338507855,
+  "lat": 43.4,
+  "lon": 88,
   "depth": 10,
   "tsunami": 0,
   "alert": null,

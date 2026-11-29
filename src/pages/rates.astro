@@ -48,7 +48,7 @@ const mv = (cur) => { const h = rates?.[cur]?.hist; const v = rates?.[cur]?.valu
         <p class="ch-trend" id="ch-trend"></p>
       </section>
 
-      <section class="blk"><h2><small>RATES</small>나라별 환율</h2>
+      <section class="blk"><h2>나라별 환율</h2>
       <div class="rtab">
         {rateList.map((r) => (
           <a class="rr" href={`/country/${r.c.slug}/info/`}>

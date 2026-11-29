@@ -161,3 +161,30 @@ const rows = SEASON.map((th) => [th, SEASON_TITLE[th], spread(th)]);
     .wd[data-i='0']::before, .wd[data-i='1']::before { font-size: 10.5px; }
   }
 </style>
+
+<style is:global>
+  .khero { text-align: center; padding: 64px 0 28px; margin: 0 0 44px; }
+  .khero .crumb { margin: 0 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .16em; color: #243c4e; }
+  .khero .crumb a { color: #243c4e; text-decoration: none; }
+  .khero h1 { margin: 0 0 14px; font-size: 56px; line-height: 1.12; letter-spacing: -0.045em; font-weight: 800; color: #0f2233; }
+  .khero .lead { margin: 0 auto 22px; max-width: 40em; font-size: 17px; font-weight: 500; color: #243c4e; }
+  .khero .kchips { justify-content: center; gap: 26px; margin: 0; }
+  .khero .kchips a { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 6px 0; font-size: 16px; color: #0f2233; }
+  .khero .kchips a:hover { border-bottom-color: #ef6a2a; color: #0f2233; }
+  .kreg, .kgrid .kcard, .kgrid > a { border-radius: 0 !important; }
+  .kregions { gap: 6px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .kreg { aspect-ratio: 3 / 2; }
+  .kreg:nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  .kreg:nth-child(1) b { font-size: 24px; left: 16px; bottom: 14px; }
+  .kreg:last-child { grid-column: span 2; aspect-ratio: auto; }
+  @media (max-width: 1023px) { .kregions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .khero { padding: 36px 0 18px; margin-bottom: 28px; }
+    .khero h1 { font-size: 33px; }
+    .khero .lead { font-size: 14.5px; }
+    .khero .kchips { gap: 14px; flex-wrap: wrap; }
+    .khero .kchips a { font-size: 14px; }
+    .kregions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kreg:nth-child(1), .kreg:last-child { grid-column: auto; grid-row: auto; aspect-ratio: 3 / 2; }
+  }
+</style>

@@ -27,7 +27,7 @@ const guides = GUIDES.map((g) => cityBySlug[g.city]).filter(Boolean);
   </section>
   {REGIONS.map(([key, label], i) => (
     <section class="blk rsec">
-      <h2><small>{String(i + 1).padStart(2, '0')}</small>{label}</h2>
+      <h2>{label}</h2>
       <div class="grid cgrid">{countryCards.filter((c) => c.region === key).map((c) => <div class="cw" data-lv={String(lvOf(c))}><CountryCard c={c} /></div>)}</div>
     </section>
   ))}

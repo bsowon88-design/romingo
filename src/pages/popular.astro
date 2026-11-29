@@ -37,7 +37,7 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
       </div>
   </section>
 
-      <section class="blk" id="podw"><h2><small>TOP 3</small>이번 주 가장 많이 떠나는 도시</h2>
+      <section class="blk" id="podw"><h2>이번 주 가장 많이 떠나는 도시</h2>
       <div class="pod" id="pod">
         {list.slice(0, 3).map((r, i) => {
           const c = r.city ? cityBySlug[r.city] : null;
@@ -72,7 +72,7 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
       </div>
       </section>
 
-      <section class="blk"><h2><small>DEPARTURES</small>출발 전광판</h2>
+      <section class="blk"><h2>출발 전광판</h2>
       <div class="board">
       <ol class="tl" id="tl">
         {list.map((r, i) => {

@@ -1,5 +1,29 @@
 [
  {
+  "id": "us6000ue8s",
+  "mag": 5.1,
+  "place": "182 km N of Hicks Bay, New Zealand",
+  "time": 1795919279301,
+  "lat": -36,
+  "lon": 178.4,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue8s"
+ },
+ {
+  "id": "us6000ue8i",
+  "mag": 5.4,
+  "place": "170 km NW of Tobelo, Indonesia",
+  "time": 1795915850463,
+  "lat": 2.7,
+  "lon": 126.9,
+  "depth": 35,
+  "tsunami": 0,
+  "alert": "green",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue8i"
+ },
+ {
   "id": "us6000ue77",
   "mag": 5.1,
   "place": "191 km NW of Tobelo, Indonesia",
@@ -733,10 +757,10 @@
  },
  {
   "id": "us7000tyxc",
-  "mag": 5.2,
-  "place": "54 km NNE of Ruteng, Indonesia",
-  "time": 1794975695658,
-  "lat": -8.2,
+  "mag": 5.1,
+  "place": "59 km NNE of Ruteng, Indonesia",
+  "time": 1794975695761,
+  "lat": -8.1,
   "lon": 120.6,
   "depth": 10,
   "tsunami": 0,
@@ -746,11 +770,11 @@
  {
   "id": "us7000tyx2",
   "mag": 5.8,
-  "place": "99 km ESE of Madang, Papua New Guinea",
-  "time": 1794973354269,
+  "place": "98 km ESE of Madang, Papua New Guinea",
+  "time": 1794973354807,
   "lat": -5.7,
   "lon": 146.5,
-  "depth": 52,
+  "depth": 60,
   "tsunami": 0,
   "alert": "green",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tyx2"

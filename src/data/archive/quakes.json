@@ -1,5 +1,29 @@
 [
  {
+  "id": "us6000ue97",
+  "mag": 5,
+  "place": "36 km WNW of Naha, Japan",
+  "time": 1795925831625,
+  "lat": 26.3,
+  "lon": 127.3,
+  "depth": 38,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue97"
+ },
+ {
+  "id": "us6000ue96",
+  "mag": 5.1,
+  "place": "78 km SSW of Lakatoro, Vanuatu",
+  "time": 1795925650013,
+  "lat": -16.8,
+  "lon": 167.2,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue96"
+ },
+ {
   "id": "us6000ue8s",
   "mag": 5.1,
   "place": "182 km N of Hicks Bay, New Zealand",
@@ -746,9 +770,9 @@
  {
   "id": "us7000tyxi",
   "mag": 5.8,
-  "place": "40 km N of Ruteng, Indonesia",
-  "time": 1794976892015,
-  "lat": -8.3,
+  "place": "42 km NNE of Ruteng, Indonesia",
+  "time": 1794976891922,
+  "lat": -8.2,
   "lon": 120.5,
   "depth": 10,
   "tsunami": 0,

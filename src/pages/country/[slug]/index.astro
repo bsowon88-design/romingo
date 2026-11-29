@@ -5,7 +5,7 @@ import Base from '../../../layouts/Base.astro';
 import CountryShell from '../../../components/CountryShell.astro';
 import Flag from '../../../components/Flag.astro';
 import { COUNTRIES, flagOf, tzDiff, tzDiffText, CONSULAR_CALL } from '../../../data/countries.js';
-import { cityPhoto } from '../../../data/photos.js';
+import { cityPhoto, countryPhoto } from '../../../data/photos.js';
 import { countryStatus, STATUS_KO, countryAlarm, ALARM_KO, HAS_ALARMS, countryRate, countryAdjusts, BUILT_AT } from '../../../data/load.js';
 import { translatePlace, kstShort } from '../../../data/place.js';
 import { CITIES } from '../../../data/cities.js';
@@ -41,9 +41,19 @@ const desc = `${c.ko} 여행 전 한눈에: 안전 상태, 외교부 여행경�
 ---
 <Base title={title} desc={desc}>
   <CountryShell c={c}>
+    <h2 class="first">한눈에</h2>
+    <div class="tiles">
+      {en && <a class="tile" href={`/country/${c.slug}/info/`}><span class="tl">입국</span><b>{en.stay}</b><small class={en.kind === 'free' && !en.musts.length ? 'ok' : 'need'}>{en.musts.length ? `출발 전 ${en.musts.length}가지 준비 →` : en.kind === 'free' ? '미리 신청할 것 없음' : '입국 안내 보기 →'}</small></a>}
+      <a class="tile" href={`/country/${c.slug}/info/`}><span class="tl">시차{c.tzLabel && ` (${c.tzLabel})`}</span><b>{tzDiffText(diff)}</b></a>
+      <a class={`tile ${rate ? 'rate' : ''}`} href={`/country/${c.slug}/info/`}><span class="tl">환율</span><b class={rate ? 'rv' : ''}>{rate ? rate.line1 : c.currency}</b>{rate && <small>{rate.line2}</small>}</a>
+      <a class="tile" href={`/country/${c.slug}/info/`}><span class="tl">전압·플러그</span><b>{c.volt} · {c.plug}</b><small class={c.adapter ? 'need' : 'ok'}>{c.adapter ? '변환 어댑터 필요' : '한국 플러그 대부분 사용 가능'}</small></a>
+      {c.flight && <a class="tile" href={`/country/${c.slug}/info/`}><span class="tl">인천에서 직항</span><b>{c.flight}</b></a>}
+    </div>
+
+
     {guides.length > 0 && (
       <>
-        <h2 class="gtop">{c.ko} 여행가이드</h2>
+        <h2>{c.ko} 여행가이드 <small>도시를 누르면 가이드로 이동해요</small></h2>
         <div class="gcards">
           {guides.map((x) => {
             const p = cityPhoto(x.slug);
@@ -58,6 +68,25 @@ const desc = `${c.ko} 여행 전 한눈에: 안전 상태, 외교부 여행경�
       </>
     )}
 
+
+    {wc.length > 0 && (
+      <>
+        <h2>지금({nowM}월) 날씨</h2>
+        <div class="wrow">
+          {wc.map(({ x, d, s }) => (
+            <a class="card wbox" href={`/weather/${x.slug}/${nowM}/`}>
+              <b>{x.ko}</b>
+              <span class="tmp"><span class="lo">{t1(d.lo)}</span> ~ <span class="hi">{t1(d.hi)}</span></span>
+              <span class={`sc ${s.cls}`}>{s.label}</span>
+            </a>
+          ))}
+        </div>
+        <a class="more" href={`/country/${c.slug}/weather/`}>도시별 월별 날씨 전체 →</a>
+      </>
+    )}
+
+
+    <h2>안전 정보</h2>
     <section class="sumgrid">
       <a class={`card sbox s-${st.level}`} href={`/country/${c.slug}/safety/`}>
         <span class="tl">자연재난</span>
@@ -76,36 +105,10 @@ const desc = `${c.ko} 여행 전 한눈에: 안전 상태, 외교부 여행경�
     </section>
     <Updated />
 
-    <h2>한눈에</h2>
-    <div class="tiles">
-      {en && <a class="tile" href={`/country/${c.slug}/info/`}><span class="tl">입국</span><b>{en.stay}</b><small class={en.kind === 'free' && !en.musts.length ? 'ok' : 'need'}>{en.musts.length ? `출발 전 ${en.musts.length}가지 준비 →` : en.kind === 'free' ? '미리 신청할 것 없음' : '입국 안내 보기 →'}</small></a>}
-      <a class="tile" href={`/country/${c.slug}/info/`}><span class="tl">시차{c.tzLabel && ` (${c.tzLabel})`}</span><b>{tzDiffText(diff)}</b></a>
-      <a class={`tile ${rate ? 'rate' : ''}`} href={`/country/${c.slug}/info/`}><span class="tl">환율</span><b class={rate ? 'rv' : ''}>{rate ? rate.line1 : c.currency}</b>{rate && <small>{rate.line2}</small>}</a>
-      <a class="tile" href={`/country/${c.slug}/info/`}><span class="tl">전압·플러그</span><b>{c.volt} · {c.plug}</b><small class={c.adapter ? 'need' : 'ok'}>{c.adapter ? '변환 어댑터 필요' : '한국 플러그 대부분 사용 가능'}</small></a>
-      {c.flight && <a class="tile" href={`/country/${c.slug}/info/`}><span class="tl">인천에서 직항</span><b>{c.flight}</b></a>}
-    </div>
-
-    {wc.length > 0 && (
-      <>
-        <h2>지금({nowM}월) 날씨</h2>
-        <div class="wrow">
-          {wc.map(({ x, d, s }) => (
-            <a class="card wbox" href={`/weather/${x.slug}/${nowM}/`}>
-              <b>{x.ko}</b>
-              <span class="tmp"><span class="lo">{t1(d.lo)}</span> ~ <span class="hi">{t1(d.hi)}</span></span>
-              <span class={`sc ${s.cls}`}>{s.label}</span>
-            </a>
-          ))}
-        </div>
-        <a class="more" href={`/country/${c.slug}/weather/`}>도시별 월별 날씨 전체 →</a>
-      </>
-    )}
-
-    <HolidayBox c={c} />
 
     {(adjusts.length > 0 || bigQ.length > 0) && (
       <>
-        <h2>최근 안전 소식</h2>
+        <h3 class="sub">최근 안전 소식</h3>
         <ul class="qlist">
           {adjusts.map((a) => <li><a class="qrow" href={`/country/${c.slug}/safety/`}><span><span class="t">{a.title}</span><br /><span class="s">{a.date} · 외교부</span></span></a></li>)}
           {bigQ.map((q) => <li><a class="qrow" href={`/quake/${q.id}/`}><span class="mag yellow">{q.mag.toFixed(1)}</span><span><span class="t">{translatePlace(q.place)} 지진</span><br /><span class="s">{kstShort(q.time)} (한국 시간)</span></span></a></li>)}
@@ -113,6 +116,9 @@ const desc = `${c.ko} 여행 전 한눈에: 안전 상태, 외교부 여행경�
         <a class="more" href={`/country/${c.slug}/safety/`}>안전 정보 전체 →</a>
       </>
     )}
+
+
+    <HolidayBox c={c} />
 
     <h2>긴급 연락처</h2>
     <div class="calls">
@@ -133,7 +139,11 @@ const desc = `${c.ko} 여행 전 한눈에: 안전 상태, 외교부 여행경�
     {others.length > 0 && (
       <>
         <h2>비슷한 여행지</h2>
-        <div class="chips">{others.map((o) => <a href={`/country/${o.slug}/`}><Flag iso={flagOf(o)} size={18} /> {o.ko}</a>)}</div>
+        <div class="orow">{others.map((o) => { const op = countryPhoto(o.slug); return (
+          <a class="ocard" href={`/country/${o.slug}/`}>
+            <span class:list={['oimg', 'hasbg', { photo: op }]} style={`--c1:${o.color[0]};--c2:${o.color[1]}`}>{op && <img class="bgimg" src={op.src(360, 220)} alt={op.alt || o.ko} loading="lazy" />}</span>
+            <b><Flag iso={flagOf(o)} size={18} /> {o.ko}</b>
+          </a>); })}</div>
       </>
     )}
     <p class="muted" style="margin-top:20px">{kstDate(Date.now())} 기준 · 기본 정보는 변경될 수 있습니다. 출발 전에 외교부 안내로 한 번 더 확인하세요.</p>
@@ -141,7 +151,8 @@ const desc = `${c.ko} 여행 전 한눈에: 안전 상태, 외교부 여행경�
 </Base>
 
 <style>
-  .gtop { margin-top: 18px; }
+  h2.first { margin-top: 24px; }
+  .sub { font-size: 16px; margin: 18px 0 8px; }
   .sumgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
   .sbox { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; text-decoration: none; }
   .sbox:hover { border-color: var(--sea); }
@@ -159,11 +170,22 @@ const desc = `${c.ko} 여행 전 한눈에: 안전 상태, 외교부 여행경�
   .sc.ok { background: #eef1f4; color: #55636e; }
   .sc.bad { background: #fde8e3; color: #b3452a; }
   .list a { color: var(--sea); }
-  .gcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
-  .gcard { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-decoration: none; }
-  .gcard:hover { border-color: var(--sea); }
-  .gimg { display: block; height: 110px; background: linear-gradient(135deg, var(--c1), var(--c2)); }
-  .gcard b { padding: 10px 12px; }
+  .gcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+  .gcard { display: flex; flex-direction: column; background: #fff !important; border: 1px solid #dfe7ec !important; border-radius: 14px !important; overflow: hidden; text-decoration: none; box-shadow: 0 1px 2px rgba(15,34,51,.05); transition: transform .18s, box-shadow .18s; }
+  .gcard:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,34,51,.13); }
+  .gimg { display: block; aspect-ratio: 16 / 10; background: linear-gradient(135deg, var(--c1), var(--c2)); }
+  .gcard b { padding: 12px 14px 13px; font-size: 16px; letter-spacing: -0.02em; }
+  .gimg .bgimg, .oimg .bgimg { color: transparent; font-size: 0; }
+  .orow { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+  .ocard { display: flex; flex-direction: column; background: #fff; border: 1px solid #dfe7ec; border-radius: 12px !important; overflow: hidden; text-decoration: none; transition: transform .18s, box-shadow .18s; }
+  .ocard:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,34,51,.12); }
+  .oimg { display: block; aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--c1), var(--c2)); }
+  .ocard b { display: flex; align-items: center; gap: 7px; padding: 10px 12px; font-size: 15px; }
+  .wbox.card, .sbox.card { border: 1px solid #dfe7ec !important; background: #fff !important; border-radius: 12px !important; box-shadow: 0 1px 2px rgba(15,34,51,.05); }
+  .sbox.card:hover, .wbox.card:hover { border-color: var(--sky) !important; }
+  .s-alert.card { border-color: #f1b3b4 !important; background: #fff5f5 !important; }
+  .sc, .calls a { border-radius: 999px !important; }
+  .calls a { border-radius: 12px !important; }
   .calls { display: flex; flex-wrap: wrap; gap: 8px; }
   .calls a { display: inline-flex; align-items: baseline; gap: 8px; text-decoration: none; background: #f2f6f9; border: 1px solid #d9e1e6; border-radius: 12px; padding: 9px 14px; }
   .calls span { font-size: 13px; color: var(--sub); font-weight: 600; }
@@ -174,7 +196,8 @@ const desc = `${c.ko} 여행 전 한눈에: 안전 상태, 외교부 여행경�
     .sbox small { display: none; }
     .sbox .badge, .sbox .mchip { font-size: 12px; padding: 3px 8px; white-space: normal; }
     .wrow { grid-template-columns: 1fr 1fr; }
-    .gcards { grid-template-columns: 1fr 1fr; }
-    .gimg { height: 80px; }
+    .gcards { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .gcard b { font-size: 14.5px; padding: 9px 10px 10px; }
+    .orow { grid-template-columns: 1fr 1fr; gap: 10px; }
   }
 </style>

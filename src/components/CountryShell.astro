@@ -4,6 +4,7 @@ import Flag from './Flag.astro';
 import { flagOf, tzDiff, tzDiffText } from '../data/countries.js';
 import PhotoCredit from './PhotoCredit.astro';
 import { countryPhoto } from '../data/photos.js';
+import { entryOf } from '../data/entry.js';
 const { c, tab = '' } = Astro.props;
 const diff = tzDiff(c.tz);
 const ph = countryPhoto(c.slug);
@@ -14,23 +15,31 @@ const tabs = [
   ['weather', '날씨'],
   ['info', '입국·환율'],
 ];
+const en = entryOf(c.slug);
+const fl = String(c.flight || '').replace(/\s*\(.*?\)\s*/g, '').trim();
 const label = tabs.find((t) => t[0] === tab)?.[1];
 ---
 <div class="cty">
   <p class="crumb"><a href="/">홈</a> › <a href="/country/">나라별</a> › {tab ? <a href={`/country/${c.slug}/`}>{c.ko}</a> : c.ko}{tab && ` › ${label}`}</p>
 
   <section class:list={['chero', 'hasbg', { photo: ph }]} style={`--c1:${c.color[0]};--c2:${c.color[1]}`}>
-    {ph && <img class="bgimg" src={ph.src(1200, 420)} srcset={ph.srcset(1200, 420)} alt={ph.alt || c.ko} style={`background:${ph.color}`} />}
+    {ph && <img class="bgimg" src={ph.src(1400, 560)} srcset={ph.srcset(1400, 560)} alt={ph.alt || c.ko} style={`background:${ph.color}`} />}
     {ph && <PhotoCredit p={ph} />}
-    <span class="hflag"><Flag iso={flagOf(c)} size={64} alt={`${c.ko} 국기`} /></span>
-    <div>
-      <h1>{c.ko}{tab ? ` ${label}` : ' 여행 정보 모아보기'}</h1>
-      <p class="hcities">{c.cities.join(' · ')}</p>
+    <div class="hmain">
+      <span class="hflag"><Flag iso={flagOf(c)} size={56} alt={`${c.ko} 국기`} /></span>
+      <div>
+        <h1>{c.ko}{tab ? <small> {label}</small> : <small> 여행 정보</small>}</h1>
+        <p class="hcities">{c.cities.slice(0, 6).join(' · ')}</p>
+        <p class="hpills">
+          {fl && <span>비행 {fl}</span>}
+          {en && <span>{en.kind === 'auth' ? '사전 허가 · ' : ''}{en.stay}</span>}
+          <span>{tzDiffText(diff).replace('한국보다 ', '시차 ')}</span>
+        </p>
+      </div>
     </div>
     <div class="hclock">
       <span class="hl">현지 시각 {c.tzLabel ? `(${c.tzLabel})` : ''}</span>
       <b data-tz={c.tz} data-full="1">&nbsp;</b>
-      <span class="hl">{tzDiffText(diff)}</span>
     </div>
   </section>
 
@@ -43,17 +52,25 @@ const label = tabs.find((t) => t[0] === tab)?.[1];
 
 <style is:global>
   .cty .chero {
-    display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center;
-    margin-top: 10px; padding: 24px 22px; border-radius: 22px; color: #fff;
-    background: radial-gradient(circle at 95% 0%, rgba(255,255,255,.28) 0 90px, transparent 91px), linear-gradient(135deg, var(--c1), var(--c2));
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+    margin-top: 10px; padding: 28px 26px; border-radius: 18px !important; color: #fff; min-height: 260px;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
   }
-  .cty .chero.photo { min-height: 220px; align-items: end; padding-bottom: 26px; }
-  .cty .hflag .flag { border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.2), 0 0 0 2px rgba(255,255,255,.85); }
-  .cty .chero h1 { margin: 0; font-size: 28px; text-shadow: 0 1px 2px rgba(0,0,0,.15); }
-  .cty .hcities { margin: 2px 0 0; opacity: .92; font-weight: 500; }
-  .cty .hclock { display: flex; flex-direction: column; align-items: flex-end; background: rgba(255,255,255,.18); border-radius: 14px; padding: 10px 14px; }
-  .cty .hclock b { font-size: 20px; }
+  .cty .chero.photo { min-height: 320px; }
+  .cty .chero.hasbg.photo::after { background: linear-gradient(180deg, rgba(8,20,32,.05) 0%, rgba(8,20,32,.2) 45%, rgba(8,20,32,.78) 100%); }
+  .cty .chero .bgimg { color: transparent; font-size: 0; }
+  .cty .hmain { display: flex; align-items: center; gap: 18px; min-width: 0; }
+  .cty .hflag { line-height: 0; flex: none; }
+  .cty .hflag .flag { border-radius: 6px !important; box-shadow: 0 3px 12px rgba(0,0,0,.3), 0 0 0 2px rgba(255,255,255,.9); }
+  .cty .chero h1 { margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  .cty .chero h1 small { font-size: 20px; font-weight: 600; opacity: .92; letter-spacing: -0.01em; }
+  .cty .hcities { margin: 6px 0 0; opacity: .95; font-weight: 500; font-size: 15px; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+  .cty .hpills { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+  .cty .hpills span { padding: 5px 12px; font-size: 13.5px; font-weight: 700; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(6px); border-radius: 999px !important; }
+  .cty .hclock { flex: none; display: flex; flex-direction: column; align-items: flex-end; background: rgba(8,20,32,.45); backdrop-filter: blur(6px); border-radius: 12px !important; padding: 10px 14px; }
+  .cty .hclock b { font-size: 18px; }
   .cty .hl { font-size: 12px; opacity: .9; }
+  .cty .chero .pcredit { right: 14px; top: 12px; bottom: auto; }
   .cty .ctabs { position: sticky; top: 64px; z-index: 5; display: flex; gap: 4px; overflow-x: auto; margin: 12px -18px 0; padding: 8px 18px; background: rgba(255,255,255,.95); backdrop-filter: blur(6px); scrollbar-width: none; }
   .cty .ctabs::-webkit-scrollbar { display: none; }
   @media (min-width: 1024px) {
@@ -62,25 +79,25 @@ const label = tabs.find((t) => t[0] === tab)?.[1];
     .cty nav.ctabs a:hover { color: var(--ink); }
     .cty nav.ctabs a.on { background: none; color: var(--ink); font-weight: 800; border-bottom-color: var(--ink); }
   }
-  .cty .ctabs a { flex: none; text-decoration: none; font-weight: 700; font-size: 14.5px; padding: 9px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--sub); }
+  .cty .ctabs a { flex: none; text-decoration: none; font-weight: 700; font-size: 14.5px; padding: 9px 14px; border-radius: 999px !important; background: #fff; border: 1px solid var(--line); color: var(--sub); }
   .cty .ctabs a.on { background: var(--ink); border-color: var(--ink); color: #fff; }
 
-  .cty .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
-  .cty .tile { display: flex; flex-direction: column; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; text-decoration: none; }
+  .cty .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .cty .tiles .tile { display: flex; flex-direction: column; gap: 3px; background: #fff !important; border: 1px solid #dfe7ec !important; border-radius: 14px !important; padding: 16px 16px 15px; text-decoration: none; box-shadow: 0 1px 2px rgba(15,34,51,.05); }
   .cty .ti { font-size: 20px; }
   .cty .tl { font-size: 12.5px; color: var(--sub); font-weight: 600; }
-  .cty .tile b { font-size: 16px; line-height: 1.4; }
+  .cty .tile b { font-size: 18px; line-height: 1.35; letter-spacing: -0.02em; color: #0f2233; }
   .cty .tile small { font-size: 12.5px; color: var(--sub); }
   .cty .tile small.need { color: var(--coral); font-weight: 700; }
   .cty .tile small.ok { color: var(--green); font-weight: 700; }
-  .cty a.tile:hover { border-color: var(--sea); }
-  .cty .rate { border-color: #d6ead9; background: #f5fbf6; }
+  .cty .tiles a.tile:hover { border-color: var(--sky) !important; }
+  .cty .tiles .rate { border-color: #d6ead9 !important; background: #f5fbf6 !important; }
   .cty .rv { color: var(--green); }
   .cty .rate small:first-of-type { font-size: 15px; font-weight: 700; color: #3f7d56; }
-  .cty .call { border-color: #d9e1e6; background: #f2f6f9; }
+  .cty .tiles .call { border-color: #d9e1e6 !important; background: #f2f6f9 !important; }
   .cty .num { color: var(--sea); font-size: 20px !important; letter-spacing: .02em; }
   .cty .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .cty .chips a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; font-weight: 600; font-size: 14px; }
+  .cty .chips a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 999px !important; padding: 7px 13px; font-weight: 600; font-size: 14px; }
   .cty .chips a:hover { border-color: var(--sea); color: var(--sea); }
   .cty .list { margin: 0; padding-left: 34px; }
   .cty .list li { margin: 5px 0; }
@@ -91,16 +108,20 @@ const label = tabs.find((t) => t[0] === tab)?.[1];
     .cty nav.ctabs a { flex: 1; text-align: center; padding: 8px 4px; font-size: 13px; }
   }
   @media (max-width: 620px) {
-    .cty .chero { grid-template-columns: auto 1fr; padding: 16px 14px; gap: 10px; border-radius: 16px; }
-    .cty .chero.photo { min-height: 160px; padding-bottom: 16px; }
+    .cty .chero { flex-direction: column; align-items: stretch; padding: 16px 14px; border-radius: 14px !important; min-height: 230px; justify-content: flex-end; }
+    .cty .chero.photo { min-height: 250px; }
+    .cty .hmain { gap: 11px; }
+    .cty .hflag .flag { width: 44px; height: 33px; }
+    .cty .chero h1 { font-size: 28px; }
+    .cty .chero h1 small { font-size: 15px; }
     .cty .hcities { font-size: 13px; }
-    .cty .hclock { padding: 6px 10px; }
-    .cty .hclock b { font-size: 15px; }
-    .cty .chero.photo { min-height: 220px; align-items: end; padding-bottom: 26px; }
-  .cty .hflag .flag { width: 48px; height: 36px; }
-    .cty .chero h1 { font-size: 23px; }
-    .cty .hclock { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .cty .hpills span { font-size: 12px; padding: 4px 10px; }
+    .cty .hclock { flex-direction: row; align-items: baseline; gap: 8px; align-self: flex-start; padding: 6px 10px; }
+    .cty .hclock b { font-size: 14px; }
+    .cty .chero .pcredit { top: 8px; right: 10px; font-size: 9px; }
     .cty .tiles { grid-template-columns: 1fr 1fr; }
+    .cty .tile { padding: 13px; }
+    .cty .tile b { font-size: 16px; }
     .cty .tiles > .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
 </style>

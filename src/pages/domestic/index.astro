@@ -56,7 +56,7 @@ const rows = SEASON.map((th) => [th, SEASON_TITLE[th], spread(th)]);
       <div class="kregions">
         {regions.map(({ r, img, n }) => (
           <a class="kreg" href={`/domestic/${r.slug}/`}>
-            {img && <img src={imgUrl(img)} alt="" loading="lazy" decoding="async" width="300" height="225" />}
+            {(r.slug === 'seoul' || img) && <img src={r.slug === 'seoul' ? '/bg/k-seoul.webp' : imgUrl(img)} alt="" loading="lazy" decoding="async" width="300" height="225" />}
             <b>{r.ko}</b><small>{n}곳</small>
           </a>
         ))}

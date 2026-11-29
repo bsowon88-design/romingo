@@ -37,7 +37,7 @@ const rows = [
   ['문의', d.info || p.tel || ''],
 ].filter(([, v]) => v);
 ---
-<Base title={`${name} - ${p.region.ko} ${p.dist} ${cat}`} desc={desc} noindex={thin}>
+<Base band={p.region.slug === 'seoul' ? 'p-deoksu' : p.region.slug === 'jeju' ? 'p-jeju' : 'p-hanok'} title={`${name} - ${p.region.ko} ${p.dist} ${cat}`} desc={desc} noindex={thin}>
   <p class="crumb"><a href="/">홈</a> › <a href="/domestic/">국내여행</a> › <a href={`/domestic/${p.region.slug}/`}>{p.region.ko}</a> › {p.dist}</p>
   <div class="phead">
     <span class="pcat">{cat}</span>{tag && <span class="ptag">{tag}</span>}

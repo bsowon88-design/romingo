@@ -1,0 +1,162 @@
+---
+// 나라 2곳 비교 도구 — /compare/country/ 와 /compare/country/일본-vs-대만/ 같은 짝 페이지가 같이 씀
+import Updated from './Updated.astro';
+import { CC_DATA, COUNTRY_PAIRS } from '../data/ctrycompare.js';
+import { GROUPS, GROUP_OF } from '../data/countries.js';
+import { ENTRY_CHECKED } from '../data/entry.js';
+const { a = '', b = '' } = Astro.props;
+const all = Object.values(CC_DATA);
+const chips = COUNTRY_PAIRS.slice(0, 8);
+---
+<div class="pick">
+  {['a', 'b'].map((k, i) => (
+    <>
+      {i === 1 && <span class="vs">VS</span>}
+      <select id={`k-${k}`} aria-label={`나라 ${i + 1}`}>
+        <option value="">나라 고르기</option>
+        {GROUPS.map(([key, label]) => <optgroup label={label}>{all.filter((c) => GROUP_OF[c.s] === key).map((c) => <option value={c.s}>{c.ko}</option>)}</optgroup>)}
+      </select>
+    </>
+  ))}
+  <select id="k-m" aria-label="여행 달">
+    {Array.from({ length: 12 }, (_, i) => <option value={i + 1}>{i + 1}월 여행</option>)}
+  </select>
+</div>
+
+<div class="pairs">
+  <span>많이 비교해요</span>
+  {chips.map(([x, y]) => <a href={`/compare/country/${x}-vs-${y}/`}>{CC_DATA[x].ko} vs {CC_DATA[y].ko}</a>)}
+</div>
+
+<div id="kcmp" class="kcmp" data-a={a} data-b={b} aria-live="polite"></div>
+<Updated />
+<p class="muted small">입국 정보는 한국 일반 여권·관광 목적 기준이고 {ENTRY_CHECKED}에 확인한 내용이에요. 규칙은 바뀔 수 있으니 출발 전 공식 안내를 확인하세요. 비행시간은 서울 기준 추정값이에요(직항 기준, 실제와 다를 수 있음). 날씨는 최근 10년 평균(NASA POWER)을 나라 안 도시끼리 평균한 값이고, 여행경보는 외교부 발표 기준이에요. 경보가 없다고 해서 안전을 보장하는 것은 아니에요.</p>
+<p class="muted small">환율 변동은 한국은행 고시 기록에서 가장 오래된 날과 최근 날을 비교한 숫자예요. +는 그 통화 1단위를 사는 데 필요한 원화가 늘었다는 뜻이고, −는 줄었다는 뜻이에요.</p>
+
+{COUNTRY_PAIRS.length > 8 && (
+  <p class="morepairs"><b>다른 비교</b> {COUNTRY_PAIRS.slice(8).map(([x, y], i) => <>{i ? ' · ' : ' '}<a href={`/compare/country/${x}-vs-${y}/`}>{CC_DATA[x].ko} vs {CC_DATA[y].ko}</a></>)}</p>
+)}
+<script type="application/json" id="kdata" set:html={JSON.stringify(CC_DATA)}></script>
+
+<script>
+  const DATA: Record<string, any> = JSON.parse(document.getElementById('kdata')!.textContent || '{}');
+  const box = document.getElementById('kcmp')!;
+  const $a = document.getElementById('k-a') as HTMLSelectElement;
+  const $b = document.getElementById('k-b') as HTMLSelectElement;
+  const $m = document.getElementById('k-m') as HTMLSelectElement;
+  const q = new URLSearchParams(location.search);
+  const nowM = +new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date());
+  const qa = q.get('a') || box.dataset.a || '', qb = q.get('b') || box.dataset.b || '';
+  $a.value = DATA[qa] ? qa : 'japan';
+  $b.value = DATA[qb] ? qb : 'vietnam';
+  $m.value = String(nowM);
+
+  function h(tag: string, cls = '', text = '', href = ''): HTMLElement {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    if (href && e instanceof HTMLAnchorElement) e.href = href;
+    return e;
+  }
+  const ALARM_TXT = (c: any) => (c.al ? `${c.al.part ? '일부 지역 ' : ''}${c.al.lv}단계 ${c.al.label}` : '외교부 여행경보 없음');
+  const wx = (c: any, m: number) => { const d = c.m && c.m[m - 1]; return d ? `낮 ${d[0]}° · 밤 ${d[1]}°` : '자료 없음'; };
+
+  function render() {
+    const A = DATA[$a.value], B = DATA[$b.value], m = +$m.value;
+    box.replaceChildren();
+    if (!A || !B) { box.append(h('p', 'muted', '비교할 나라 두 곳을 골라 주세요.')); return; }
+    if (A === B) { box.append(h('p', 'muted', '서로 다른 나라를 골라 주세요.')); return; }
+    const rows: [string, string, (c: any) => string | Node, string?][] = [
+      ['갈 때', '', () => '', 'sec'],
+      ['비행시간', '서울 기준', (c) => c.fl || '자료 없음'],
+      ['시차', '', (c) => c.tz],
+      ['입국 (한국 여권)', '', (c) => c.en || '공식 안내 확인'],
+      ['여행하기 좋은 달', '날씨 기준', (c) => (c.best.length ? c.best.map((x: number) => `${x}월`).join(' · ') : '자료 없음')],
+      [`${m}월 날씨`, '평균', (c) => wx(c, m)],
+      ['안전', '', () => '', 'sec'],
+      ['외교부 여행경보', '', (c) => ALARM_TXT(c), 'al'],
+      ['돈·생활', '', () => '', 'sec'],
+      ['통화', '', (c) => c.cur || '자료 없음'],
+      ['환율', '', (c) => c.rate || '자료 없음'],
+      ['최근 환율 변동', '한국은행 기록', (c) => (c.mv ? `${c.mv.p} (최근 ${c.mv.n}영업일)` : '자료 없음')],
+      ['전압·플러그', '', (c) => c.volt || '자료 없음'],
+      ['언어', '', (c) => c.lang || '자료 없음'],
+      ['더 보기', '', () => '', 'sec'],
+      ['대표 도시', '', (c) => c.cities],
+    ];
+    const head = h('div', 'kh');
+    head.append(h('span', 'kl'));
+    for (const c of [A, B]) {
+      const a = h('a', 'kc', '', `/country/${c.s}/`);
+      a.append(h('span', 'kf', c.f), h('b', '', c.ko), h('small', '', c.grp));
+      head.append(a);
+    }
+    box.append(head);
+    for (const [label, sub, fn, kind] of rows) {
+      if (kind === 'sec') { box.append(h('p', 'ks', label)); continue; }
+      const r = h('div', 'kr');
+      const l = h('span', 'kl', label); if (sub) l.append(h('small', '', sub));
+      r.append(l);
+      for (const c of [A, B]) {
+        const v = fn(c);
+        const cell = h('span', 'kv', typeof v === 'string' ? v : '');
+        if (kind === 'al') cell.classList.add(c.al ? `lv${c.al.lv}` : 'lv0');
+        r.append(cell);
+      }
+      box.append(r);
+    }
+    const go = h('div', 'kgo');
+    go.append(h('span', 'kl'));
+    for (const c of [A, B]) {
+      const col = h('div', 'kgc');
+      col.append(h('a', '', `${c.ko} 여행 정보 보기`, `/country/${c.s}/`));
+      if (c.gd) col.append(h('a', '', `${c.ko} 여행가이드 ${c.gd}곳`, `/country/${c.s}/guide/`));
+      go.append(col);
+    }
+    box.append(go);
+    try { const u = new URL(location.href); u.searchParams.set('a', A.s); u.searchParams.set('b', B.s); history.replaceState(null, '', u.toString()); } catch {}
+  }
+  [$a, $b, $m].forEach((s) => s.addEventListener('change', render));
+  render();
+</script>
+
+<style>
+  .pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; }
+  .pick select { flex: 1 1 160px; min-width: 0; font: inherit; font-size: 16px; font-weight: 700; padding: 11px 12px; border: 1px solid #dfe7ec; background: #fff; color: #173B56; border-radius: 10px !important; }
+  .pick select#k-m { flex: 0 1 130px; }
+  .vs { font-weight: 800; color: #E8794A; }
+  .pairs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 18px; font-size: 13.5px; }
+  .pairs span { color: var(--sub); font-weight: 700; margin-right: 4px; }
+  .pairs a { padding: 5px 11px; border: 1px solid #dfe7ec; border-radius: 999px !important; text-decoration: none; color: #173B56; font-weight: 700; }
+  .pairs a:hover { border-color: #2684A8; }
+  .morepairs { font-size: 13px; line-height: 1.9; }
+  .small { font-size: 12.5px; margin: 10px 0 0; }
+  :global(.kcmp) { min-height: 120px; }
+  :global(.kh), :global(.kr) { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  :global(.kh) { padding: 0 0 12px; border-bottom: 2px solid #173B56; }
+  :global(.kc) { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: #173B56; }
+  :global(.kc b) { font-size: 24px; letter-spacing: -0.03em; }
+  :global(.kc small) { font-size: 12.5px; color: var(--sub); font-weight: 600; }
+  :global(.kf) { font-size: 26px; line-height: 1.1; }
+  :global(.ks) { margin: 20px 0 0; padding: 0 0 6px; font-size: 13px; font-weight: 800; color: #2684A8; border-bottom: 1px solid #dfe7ec; }
+  :global(.kr) { padding: 11px 0; border-bottom: 1px solid #edf2f5; font-size: 15px; }
+  :global(.kl) { font-weight: 800; color: #173B56; font-size: 14px; }
+  :global(.kl small) { display: block; font-weight: 600; font-size: 11.5px; color: var(--sub); margin-top: 1px; }
+  :global(.kv) { font-weight: 600; color: #243c4e; line-height: 1.5; overflow-wrap: anywhere; }
+  :global(.kv.lv0) { color: #173B56; }
+  :global(.kv.lv1) { color: #1f6f86; font-weight: 800; }
+  :global(.kv.lv2) { color: #8a6a10; font-weight: 800; }
+  :global(.kv.lv3) { color: #b8610c; font-weight: 800; }
+  :global(.kv.lv4) { color: #c0392f; font-weight: 800; }
+  :global(.kgo) { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr); gap: 8px 14px; margin-top: 18px; }
+  :global(.kgc) { display: flex; flex-direction: column; gap: 6px; }
+  :global(.kgo a) { font-size: 14px; font-weight: 700; color: #2684A8; text-decoration: none; }
+  @media (max-width: 640px) {
+    :global(.kh), :global(.kr), :global(.kgo) { grid-template-columns: 84px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+    :global(.kc b) { font-size: 18px; }
+    :global(.kf) { font-size: 22px; }
+    :global(.kr) { font-size: 13.5px; }
+    :global(.kl) { font-size: 12.5px; }
+    :global(.kgo a) { font-size: 12.5px; }
+  }
+</style>

@@ -5,6 +5,7 @@ import Flag from './Flag.astro';
 import PhotoCredit from './PhotoCredit.astro';
 import { countryPhoto } from '../data/photos.js';
 import { ENTRY } from '../data/entry.js';
+import { rateMove, fmtPct } from '../data/ctrycompare.js';
 const { c } = Astro.props;
 const st = c.st;
 const diff = tzDiff(c.tz);
@@ -14,6 +15,7 @@ const partial = al && al.levels.every((l) => /일부/.test(l.region));
 const fl = String(c.flight || '').replace(/\s*\(.*?\)\s*/g, '').trim();
 const showSt = st.level !== 'calm';
 const en = ENTRY[c.slug];
+const mv = rateMove(c);
 const entry = en ? `${en.kind === 'auth' ? '사전 허가 · ' : ''}${en.stay}${en.until ? ` (~${+en.until.slice(5, 7)}/${+en.until.slice(8, 10)})` : ''}` : '';
 ---
 <a class="ccard" href={`/country/${c.slug}/`} data-name={`${c.ko} ${c.cities.join(' ')}`}
@@ -29,6 +31,7 @@ const entry = en ? `${en.kind === 'auth' ? '사전 허가 · ' : ''}${en.stay}${
     <span class="cfacts">
       {fl && <span class="cf"><i>비행</i>{fl}</span>}
       {entry && <span class="cf"><i>입국</i>{entry}</span>}
+      {mv && <span class="cf" title={`한국은행 기록 최근 ${mv.n}영업일 변동`}><i>환율</i>{c.curName.replace(/\s*\(.*?\)/, '')} {fmtPct(mv.pct)}</span>}
       <span class="cf"><i>시차</i>{tzDiffText(diff).replace('한국보다 ', '').replace('시차 없음', '없음')}</span>
     </span>
     {al ? <span class={`mchip ${ALARM_KO[al.max].cls}`}>{partial ? `일부 지역 ${ALARM_KO[al.max].label} · 지역 확인` : `여행경보 ${al.max}단계 ${ALARM_KO[al.max].label}`}</span> : <span class="mchip m0">외교부 여행경보 없음</span>}

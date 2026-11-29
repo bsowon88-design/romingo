@@ -4,6 +4,7 @@ import { bigQuakes } from '../data/load.js';
 import { citiesWithClimate, MONTHS } from '../data/weather.js';
 import { GUIDES } from '../data/guides.js';
 import { PAIRS } from '../data/pairs.js';
+import { COUNTRY_PAIRS } from '../data/ctrycompare.js';
 import { PREP_GUIDES } from '../data/partners.js';
 import { ytCities } from '../data/youtube.js';
 import { KR_REGIONS, FESTIVALS, PLACES, detailOf } from '../data/domestic.js';
@@ -23,6 +24,8 @@ export function GET() {
     ['/prep/', now],
     ...PREP_GUIDES.map((g) => [`/prep/${g.slug}/`, new Date(g.date).toISOString()]),
     ['/compare/', null],
+    ['/compare/country/', null],
+    ...COUNTRY_PAIRS.map(([a, b]) => [`/compare/country/${a}-vs-${b}/`, null]),
     ...PAIRS.map(([a, b]) => [`/compare/${a}-vs-${b}/`, null]),
     ['/popular/', now],
     ['/airport/', now],

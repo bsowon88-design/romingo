@@ -9,6 +9,8 @@ import { cityBySlug, CITIES } from '../../data/cities.js';
 import { flightMin } from '../../data/tripdata.js';
 import { climateOf, travelScore } from '../../data/weather.js';
 import PageBanner from '../../components/PageBanner.astro';
+import { CMAP_ASIA, CMAP_WORLD } from '../../data/countrymap.js';
+const mviews = [['asia', '아시아·태평양', CMAP_ASIA], ['world', '전 세계', CMAP_WORLD]];
 const lvOf = (c) => (c.alarm && c.alarm.max) || 0;
 const counts = [0, 1, 2, 3, 4].map((n) => countryCards.filter((c) => lvOf(c) === n).length);
 const FILTERS = [['all', '전체', countryCards.length, ''], ...[0, 1, 2, 3, 4].filter((n) => counts[n]).map((n) => [String(n), n ? `${n}단계 ${ALARM_KO[n].label}` : '경보 없음', counts[n], n ? ALARM_KO[n].cls : 'm0'])];
@@ -48,7 +50,7 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
     <div><b>{noAlarm}</b><span>외교부 여행경보 없는 곳</span></div>
   </section>
   <section class="blk myrow" id="myrow" hidden>
-    <div id="fav-box" hidden><h2 class="rh">관심 국가 <small>♥ 찜한 나라</small></h2><div class="tbchips" id="fav-list"></div><a class="cmpgo" id="fav-cmp" href="/compare/" hidden>찜한 두 나라 비교하기 →</a></div>
+    <div id="fav-box" hidden><h2 class="rh">관심 국가 <small>♥ 찜한 나라</small></h2><div class="tbchips" id="fav-list"></div><a class="cmpgo" id="fav-cmp" href="/compare/country/" hidden>찜한 두 나라 비교하기 →</a></div>
     <div id="rec-box" hidden><h2 class="rh">최근 본 국가</h2><div class="tbchips" id="rec-list"></div></div>
   </section>
   <section class="blk fbar">
@@ -56,7 +58,7 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
       <button type="button" data-rg="all" class="on">전체 <small>{countryCards.length}</small></button>
       {GROUPS.map(([k, l]) => <button type="button" data-rg={k}>{l} <small>{grpCount[k]}</small></button>)}
     </div>
-    <div class="vtog" role="group" aria-label="보기 방식"><button type="button" id="v-card" class="on">카드로 보기</button><button type="button" id="v-list">리스트로 보기</button></div>
+    <div class="vtog" role="group" aria-label="보기 방식"><button type="button" id="v-card" class="on">카드로 보기</button><button type="button" id="v-list">리스트로 보기</button><button type="button" id="v-map">지도로 보기</button></div>
     <div class="lvf enf" role="group" aria-label="입국 방식으로 거르기">
       <span class="gl">입국 (한국 여권)</span>
       {EN_F.map(([k, l, n], i) => <button type="button" data-en={k} class:list={[{ on: i === 0 }]}>{l} <small>{n}</small></button>)}
@@ -65,8 +67,37 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
       <span class="gl">외교부 여행경보</span>
       {FILTERS.map(([k, l, n, cls], i) => <button type="button" data-lv={k} class:list={[{ on: i === 0 }]}><i class={`dot ${cls}`}></i>{l} <small>{n}</small></button>)}
     </div>
-    <p class="muted lvn">국가 내 최고 경보 단계 기준이에요. 일부 지역에만 내려진 경보는 카드에 “일부 지역”으로 표시하니, 국가 페이지에서 해당 지역을 확인하세요. 입국 정보는 한국 일반 여권·관광 목적 기준이고 2026-11-25에 확인한 내용이에요. 규칙은 바뀔 수 있으니 출발 전 공식 안내를 확인하세요. 경보가 없다고 해서 안전을 보장하는 것은 아니에요.</p>
+    <p class="muted lvn">국가 내 최고 경보 단계 기준이에요. 일부 지역에만 내려진 경보는 카드에 “일부 지역”으로 표시하니, 국가 페이지에서 해당 지역을 확인하세요. 입국 정보는 한국 일반 여권·관광 목적 기준이고 2026-11-25에 확인한 내용이에요. 규칙은 바뀔 수 있으니 출발 전 공식 안내를 확인하세요. 경보가 없다고 해서 안전을 보장하는 것은 아니에요. 카드의 환율 숫자는 한국은행 기록에서 가장 오래된 날(약 한 달 전)과 최근 값을 비교한 변동률이고, +는 그 통화를 사는 데 필요한 원화가 늘었다는 뜻이에요.</p>
     {guides.length > 0 && <a class="gall" href="/guide/">도시별 여행가이드 {guides.length}곳 보기 <span>→</span></a>}
+  </section>
+  <section class="blk cmapsec" id="cmapsec" hidden>
+    <div class="mtabs" role="tablist" aria-label="지도 범위">
+      {mviews.map(([k, l], i) => <button type="button" role="tab" data-v={k} class={i === 0 ? 'on' : ''}>{l}</button>)}
+    </div>
+    {mviews.map(([k, , m], i) => (
+      <div class="cmbox" data-view={k} hidden={i !== 0}>
+        <svg viewBox={`0 0 ${m.W} ${m.H}`} role="group" aria-label={`나라별 지도 (${k === 'asia' ? '아시아·태평양' : '전 세계'})`}>
+          <rect width={m.W} height={m.H} fill="#EEF6FA" />
+          {m.lands.map((l) => <path d={l.d} fill={l.on ? '#CFE6F0' : '#E3EAEF'} stroke="#fff" stroke-width=".7" />)}
+          {m.pts.map((pt) => (
+            <g class="cdot" data-s={pt.slug} tabindex="0" role="button" aria-label={`${pt.ko} 카드 열기`} transform={`translate(${pt.x} ${pt.y})`}>
+              <circle class="hit" r="15" fill="transparent" />
+              <circle class="pin" r="7" />
+              <text class="lab" x="12" y="5">{pt.ko}</text>
+            </g>
+          ))}
+        </svg>
+      </div>
+    ))}
+    <div class="cpanel" id="cpanel" aria-live="polite">
+      <p class="muted cphint">지도의 점이나 나라 이름을 누르면 카드가 열려요. 점이 겹친 곳은 조금씩 떨어뜨려 그렸어요.</p>
+      {countryCards.map((c) => <div class="cpc" data-s={c.slug} hidden><CountryCard c={c} /></div>)}
+    </div>
+    <div class="cchips" role="group" aria-label="나라 고르기">
+      {GROUPS.map(([key, label]) => (
+        <div class="cgrp"><span class="gl">{label}</span>{countryCards.filter((c) => GROUP_OF[c.slug] === key).map((c) => <button type="button" class="cchip" data-s={c.slug}>{c.ko}</button>)}</div>
+      ))}
+    </div>
   </section>
   <div id="hl">
     {wx.length > 0 && (
@@ -93,7 +124,7 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
   {GROUPS.map(([key, label]) => (
     <section class="blk rsec" data-rg={key}>
       <h2 class="rh">{label} <small>{grpCount[key]}곳</small></h2>
-      <div class="grid cgrid">{countryCards.filter((c) => GROUP_OF[c.slug] === key).map((c) => <div class="cw" data-lv={String(lvOf(c))} data-en={enOf(c)}><CountryCard c={c} /><button type="button" class="favc" data-s={c.slug} aria-label={`${c.ko} 찜하기`}>♡</button></div>)}</div>
+      <div class="grid cgrid">{countryCards.filter((c) => GROUP_OF[c.slug] === key).map((c) => <div class="cw" data-s={c.slug} data-lv={String(lvOf(c))} data-en={enOf(c)}><CountryCard c={c} /><button type="button" class="favc" data-s={c.slug} aria-label={`${c.ko} 찜하기`}>♡</button></div>)}</div>
     </section>
   ))}
 </Base>
@@ -112,6 +143,8 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
       w.hidden = !(okRg && okLv && okEn && okQ);
     });
     document.querySelectorAll<HTMLElement>('.rsec').forEach((s) => (s.hidden = !s.querySelector('.cw:not([hidden])')));
+    const off = new Set(Array.from(document.querySelectorAll<HTMLElement>('.cw[hidden]')).map((w) => w.dataset.s));
+    document.querySelectorAll<HTMLElement>('.cdot, .cchip').forEach((d) => d.classList.toggle('dim', off.has(d.dataset.s)));
     const hl = document.getElementById('hl'); if (hl) hl.hidden = !!v || st.rg !== 'all' || st.lv !== 'all' || st.en !== 'all';
   }
   document.querySelectorAll<HTMLButtonElement>('.enf button').forEach((b, _i, all) =>
@@ -144,9 +177,9 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
     (document.getElementById('rec-box') as HTMLElement).hidden = !rec.length;
     (document.getElementById('myrow') as HTMLElement).hidden = !fav.length && !rec.length;
     const cmp = document.getElementById('fav-cmp') as HTMLAnchorElement;
-    const two = fav.filter((s) => CM[s].rep).slice(0, 2);
+    const two = fav.slice(0, 2);
     cmp.hidden = two.length < 2;
-    if (two.length === 2) { cmp.href = `/compare/?a=${CM[two[0]].rep}&b=${CM[two[1]].rep}`; cmp.textContent = `${CM[two[0]].ko} · ${CM[two[1]].ko} 비교하기 →`; }
+    if (two.length === 2) { cmp.href = `/compare/country/?a=${two[0]}&b=${two[1]}`; cmp.textContent = `${CM[two[0]].ko} · ${CM[two[1]].ko} 나라 비교하기 →`; }
   }
   document.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.favc'); if (!b) return;
@@ -155,10 +188,33 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
     f = f.includes(s) ? f.filter((x) => x !== s) : [s, ...f];
     wr('tb-fav-c', f.slice(0, 30)); paint();
   });
-  const vc = document.getElementById('v-card'), vl = document.getElementById('v-list');
-  function view(list: boolean) { document.body.classList.toggle('cl', list); vc?.classList.toggle('on', !list); vl?.classList.toggle('on', list); try { localStorage.setItem('tb-cview', list ? 'list' : 'card'); } catch {} }
-  vc?.addEventListener('click', () => view(false)); vl?.addEventListener('click', () => view(true));
-  try { if (localStorage.getItem('tb-cview') === 'list') view(true); } catch {}
+  const vc = document.getElementById('v-card'), vl = document.getElementById('v-list'), vm = document.getElementById('v-map');
+  const msec = document.getElementById('cmapsec');
+  function view(mode: 'card' | 'list' | 'map') {
+    document.body.classList.toggle('cl', mode === 'list');
+    document.body.classList.toggle('cm', mode === 'map');
+    vc?.classList.toggle('on', mode === 'card'); vl?.classList.toggle('on', mode === 'list'); vm?.classList.toggle('on', mode === 'map');
+    if (msec) msec.hidden = mode !== 'map';
+    try { localStorage.setItem('tb-cview', mode); } catch {}
+  }
+  vc?.addEventListener('click', () => view('card')); vl?.addEventListener('click', () => view('list')); vm?.addEventListener('click', () => view('map'));
+  try { const m = localStorage.getItem('tb-cview'); if (m === 'list' || m === 'map') view(m); } catch {}
+  // 지도: 범위 전환 · 점/이름 누르면 카드
+  document.querySelectorAll<HTMLButtonElement>('.mtabs button').forEach((b, _i, all) => b.addEventListener('click', () => {
+    all.forEach((x) => x.classList.toggle('on', x === b));
+    document.querySelectorAll<HTMLElement>('.cmbox').forEach((m) => (m.hidden = m.dataset.view !== b.dataset.v));
+  }));
+  function pick(s: string) {
+    document.querySelectorAll<HTMLElement>('.cpc').forEach((c) => (c.hidden = c.dataset.s !== s));
+    const h = document.querySelector<HTMLElement>('.cphint'); if (h) h.hidden = true;
+    document.querySelectorAll('.cdot, .cchip').forEach((d) => d.classList.toggle('sel', (d as HTMLElement).dataset.s === s));
+    document.getElementById('cpanel')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  document.querySelectorAll<HTMLElement>('.cdot').forEach((d) => {
+    d.addEventListener('click', () => pick(d.dataset.s || ''));
+    d.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') { e.preventDefault(); pick(d.dataset.s || ''); } });
+  });
+  document.querySelectorAll<HTMLButtonElement>('.cchip').forEach((b) => b.addEventListener('click', () => pick(b.dataset.s || '')));
   paint();
   document.getElementById('n3more')?.addEventListener('click', (e) => { document.getElementById('n3')?.classList.add('open'); (e.currentTarget as HTMLElement).hidden = true; });
 </script>
@@ -216,6 +272,33 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
   #hl[hidden], .myrow[hidden], #fav-box[hidden], #rec-box[hidden] { display: none; }
   @media (max-width: 520px) { .cx { flex-basis: 62vw; } .favc { top: 7px; right: 7px; width: 30px; height: 30px; font-size: 16px; } }
 
+  .vtog { flex-wrap: wrap; }
+  :global(body.cm) .rsec { display: none; }
+  :global(body.cm) #hl { display: none; }
+  .mtabs { display: flex; gap: 18px; margin: 0 0 10px; border-bottom: 1px solid #dfe7ec; }
+  .mtabs button { font: inherit; font-size: 15px; font-weight: 800; padding: 8px 2px; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--sub); cursor: pointer; margin-bottom: -1px; }
+  .mtabs button.on { color: #173B56; border-bottom-color: #173B56; }
+  .cmbox svg { display: block; width: 100%; height: auto; border-radius: 12px !important; background: #EEF6FA; }
+  .cmbox[hidden] { display: none; }
+  .cdot { cursor: pointer; outline: none; }
+  .cdot .pin { fill: #173B56; stroke: #fff; stroke-width: 2.5; transition: r .15s, fill .15s; }
+  .cdot .lab { display: none; font-size: 15px; font-weight: 800; fill: #173B56; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+  .cdot:hover .pin, .cdot:focus-visible .pin { r: 9; fill: #2684A8; }
+  .cdot:hover .lab, .cdot:focus-visible .lab, .cdot.sel .lab { display: block; }
+  .cdot.sel .pin { r: 10; fill: #E8794A; }
+  .cdot:focus-visible .pin { stroke: #E8794A; }
+  .cdot.dim { opacity: .22; }
+  .cchips { display: grid; gap: 8px; margin-top: 18px; }
+  .cgrp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .cgrp .gl { flex: 0 0 150px; font-size: 13px; color: var(--sub); }
+  .cchip { font: inherit; font-size: 13.5px; font-weight: 700; padding: 5px 11px; background: #fff; border: 1px solid #dfe7ec; border-radius: 999px !important; cursor: pointer; color: #173B56; }
+  .cchip:hover { border-color: #2684A8; }
+  .cchip.sel { background: #173B56; border-color: #173B56; color: #fff; }
+  .cchip.dim { opacity: .35; }
+  .cpanel { margin-top: 14px; max-width: 340px; }
+  .cpanel .cphint { margin: 0; font-size: 13px; }
+  .cpc[hidden] { display: none; }
+  @media (max-width: 700px) { .cdot .pin { r: 13px; stroke-width: 4px; } .cdot .hit { r: 30px; } .cdot:hover .pin { r: 16px; } .cdot.sel .pin { r: 18px; } .cgrp .gl { flex-basis: 100%; } .cpanel { max-width: none; } .cdot .lab { font-size: 22px; } }
   .cw > :global(a) { height: 100%; }
   .cgrid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
   .rh { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid #0f2233; font-size: 22px; letter-spacing: -0.02em; }

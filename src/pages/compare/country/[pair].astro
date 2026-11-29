@@ -1,0 +1,36 @@
+---
+// 나라 짝 비교 페이지 (예: /compare/country/japan-vs-vietnam/) — 검색에 걸리도록 요약 글을 미리 만들어 둠
+import Base from '../../../layouts/Base.astro';
+import PageBanner from '../../../components/PageBanner.astro';
+import CountryCompare from '../../../components/CountryCompare.astro';
+import { CC_DATA, COUNTRY_PAIRS } from '../../../data/ctrycompare.js';
+
+export function getStaticPaths() {
+  return COUNTRY_PAIRS.map(([a, b]) => ({ params: { pair: `${a}-vs-${b}` }, props: { a, b } }));
+}
+const { a, b } = Astro.props;
+const A = CC_DATA[a], B = CC_DATA[b];
+const nowM = +new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date());
+const josa = (w, x, y) => { const ch = w.charCodeAt(w.length - 1) - 0xac00; return ch >= 0 && ch <= 11171 && ch % 28 ? x : y; };
+const wx = (c) => { const d = c.m && c.m[nowM - 1]; return d ? `${nowM}월 낮 ${d[0]}° · 밤 ${d[1]}°` : ''; };
+const line = (c) => [c.fl && `비행 ${c.fl}`, c.en && `입국 ${c.en}`, wx(c), c.best.length && `좋은 달 ${c.best.map((m) => `${m}월`).join('·')}`].filter(Boolean).join(' · ');
+const title = `${A.ko} vs ${B.ko} 비교 - 비행시간·입국·날씨·여행경보·환율`;
+const desc = `${A.ko}${josa(A.ko, '과', '와')} ${B.ko} 어디가 좋을까? ${A.ko}: ${line(A)} / ${B.ko}: ${line(B)}. 외교부 여행경보와 환율 변동까지 한 표로 비교하세요.`;
+---
+<Base blocks={true} title={title} desc={desc}>
+  <PageBanner name="compare">
+    <p class="crumb"><a href="/">홈</a> › <a href="/compare/">여행지 비교</a> › <a href="/compare/country/">나라 비교</a> › {A.ko} vs {B.ko}</p>
+    <h1>{A.ko} vs {B.ko}, 어디가 좋을까?</h1>
+  </PageBanner>
+  <section class="blk">
+    <ul class="sum">
+      {[A, B].map((c) => <li><b>{c.ko}</b> — {line(c)}</li>)}
+    </ul>
+    <CountryCompare a={a} b={b} />
+  </section>
+</Base>
+
+<style>
+  .sum { margin: 0 0 14px; font-size: 15px; line-height: 1.7; list-style: none; padding: 0 0 14px; border-bottom: 2px solid #173B56; }
+  .sum li { margin: 0 0 4px; }
+</style>

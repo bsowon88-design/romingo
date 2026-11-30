@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000ueli",
+  "mag": 5.2,
+  "place": "269 km ESE of Attu Station, Alaska",
+  "time": 1796070258219,
+  "lat": 51.7,
+  "lon": 176.6,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": "green",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueli"
+ },
+ {
   "id": "us6000uei4",
   "mag": 6.8,
   "place": "4 km ESE of Nueva Palestina, Mexico",
@@ -166,6 +178,18 @@
   "tsunami": 0,
   "alert": "green",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueea"
+ },
+ {
+  "id": "aka2026xrhvwc",
+  "mag": 5.1,
+  "place": "Rat Islands, Aleutian Islands, Alaska",
+  "time": 1796008605696,
+  "lat": 51.9,
+  "lon": 177.4,
+  "depth": 9,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrhvwc"
  },
  {
   "id": "us6000uee7",

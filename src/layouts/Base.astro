@@ -924,4 +924,21 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
     .top nav .ndrop a.cur { color: #2684A8; background: #F2F8FB; }
     .top nav .ndrop a::after { display: none !important; }
   }
+  /* 태블릿·폰: 가로 스크롤 방지 + 맨 위 안내 줄(옆으로 밀어 보기) */
+  @media (min-width: 761px) and (max-width: 1023px) {
+    .tact .sbtn { padding: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50% !important; }
+    .tact .sbtn span { display: none; }
+    .top-in { grid-template-columns: auto minmax(0, 1fr) auto; }
+    #mainnav { min-width: 0; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+    #mainnav::-webkit-scrollbar { display: none; }
+  }
+  @media (max-width: 1023px) {
+    .tstrip { display: block; background: #F2F8FB; border-bottom: 1px solid #e1ecf2; font-size: 12.5px; color: #34495a; }
+    .tsin { display: flex; align-items: center; gap: 20px; padding: 8px 14px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+    .tsin::-webkit-scrollbar { display: none; }
+    .tsd { display: none; }
+    .tsin a { flex: none; display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; }
+    .tsin b { color: #173B56; }
+    .tsin .up { color: #D9534F; font-weight: 700; } .tsin .dn { color: #2684A8; font-weight: 700; }
+  }
 </style>

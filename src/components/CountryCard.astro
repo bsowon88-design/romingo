@@ -54,7 +54,8 @@ const entry = en ? `${en.kind === 'auth' ? '사전 허가 · ' : ''}${en.stay}${
   .cf i { font-style: normal; font-weight: 700; color: #6b7d8a; margin-right: 5px; font-size: 12px; }
   .cbody .mchip { align-self: flex-start; margin-top: 2px; white-space: normal; line-height: 1.35; }
   @media (max-width: 760px) {
-    .ctop { aspect-ratio: 4 / 3; }
+    .ctop { aspect-ratio: 16 / 9; }
+    .cfacts .cf:last-child { display: none; }
     .ctop .badge { left: 7px; top: 7px; font-size: 11.5px; padding: 2px 7px; }
     .cbody { padding: 9px 10px 11px; gap: 4px; }
     .cbody b { font-size: 16px; gap: 6px; }

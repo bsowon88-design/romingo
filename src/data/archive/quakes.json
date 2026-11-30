@@ -1466,11 +1466,11 @@
  {
   "id": "us7000txc0",
   "mag": 5.2,
-  "place": "21 km WNW of Popondetta, Papua New Guinea",
-  "time": 1794332209391,
+  "place": "24 km W of Popondetta, Papua New Guinea",
+  "time": 1794332209522,
   "lat": -8.7,
   "lon": 148,
-  "depth": 124,
+  "depth": 127,
   "tsunami": 0,
   "alert": null,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000txc0"
@@ -1570,6 +1570,30 @@
   "tsunami": 0,
   "alert": null,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tx7v"
+ },
+ {
+  "id": "us7000tx6m",
+  "mag": 5,
+  "place": "147 km NW of Port-Olry, Vanuatu",
+  "time": 1794252474142,
+  "lat": -14.2,
+  "lon": 166,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tx6m"
+ },
+ {
+  "id": "us7000tx6j",
+  "mag": 5,
+  "place": "207 km E of Kirakira, Solomon Islands",
+  "time": 1794250305469,
+  "lat": -10.5,
+  "lon": 163.8,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tx6j"
  },
  {
   "id": "us7000tx38",

@@ -1,5 +1,29 @@
 [
  {
+  "id": "attpauwe",
+  "mag": 5.5,
+  "place": "274 km SSE of Attu Station, Alaska",
+  "time": 1796016110000,
+  "lat": 50.8,
+  "lon": 175.4,
+  "depth": 31,
+  "tsunami": 1,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/attpauwe"
+ },
+ {
+  "id": "us6000uef8",
+  "mag": 5,
+  "place": "Rat Islands, Aleutian Islands, Alaska",
+  "time": 1796015905936,
+  "lat": 51.7,
+  "lon": 177.3,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": "green",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uef8"
+ },
+ {
   "id": "us6000ueee",
   "mag": 5.6,
   "place": "287 km ESE of Attu Station, Alaska",
@@ -44,7 +68,7 @@
   "lon": 177.1,
   "depth": 10,
   "tsunami": 0,
-  "alert": null,
+  "alert": "green",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee7"
  },
  {
@@ -62,11 +86,11 @@
  {
   "id": "us6000uee1",
   "mag": 5.1,
-  "place": "71 km NNW of Thang, India",
-  "time": 1796006906112,
-  "lat": 35.5,
+  "place": "78 km NNW of Thang, India",
+  "time": 1796006910339,
+  "lat": 35.6,
   "lon": 76.5,
-  "depth": 10,
+  "depth": 38,
   "tsunami": 0,
   "alert": null,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee1"
@@ -937,11 +961,11 @@
  },
  {
   "id": "us7000tyw6",
-  "mag": 5.3,
-  "place": "7 km SE of Karakenja, Tajikistan",
-  "time": 1794962791418,
+  "mag": 5.2,
+  "place": "3 km SSE of Karakenja, Tajikistan",
+  "time": 1794962791279,
   "lat": 39.2,
-  "lon": 71.6,
+  "lon": 71.5,
   "depth": 10,
   "tsunami": 0,
   "alert": null,

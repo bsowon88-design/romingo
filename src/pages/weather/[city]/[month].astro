@@ -29,6 +29,8 @@ const se = seoulM(m);
 const diff = se ? Math.round((d.hi + d.lo) / 2 - (se.hi + se.lo) / 2) : null;
 const prev = m === 1 ? 12 : m - 1;
 const next = m === 12 ? 1 : m + 1;
+const g = guideByCity[city.slug];
+const spots = (g?.spots || []).slice(0, 4);
 const sameCountry = CITIES.filter((x) => x.country === city.country && x.slug !== city.slug && HAS_CLIMATE(x.slug));
 
 const title = `${city.ko} ${m}월 날씨 - 기온·강수량·옷차림`;
@@ -57,6 +59,17 @@ const desc = `${city.ko} ${m}월 평균 최고 ${t1(d.hi)}, 최저 ${t1(d.lo)}, 
 
   {diff !== null && (
     <p class="note cmp">🇰🇷 같은 {m}월 서울(평균 {t1(se.lo)} ~ {t1(se.hi)})보다 <b>{diff === 0 ? '비슷해요' : `${Math.abs(diff)}도 ${diff > 0 ? '따뜻해요' : '추워요'}`}</b></p>
+  )}
+
+  {g && (
+    <section class="gprev">
+      <div class="gph"><h2>{city.ko} 가볼 만한 곳</h2><a href={`/guide/${city.slug}/`}>여행가이드 전체 보기 →</a></div>
+      <div class="gpg">
+        {spots.map((x) => (
+          <a class="gpc" href={`/guide/${city.slug}/`}><b>{x.name}</b><span>{x.desc}</span></a>
+        ))}
+      </div>
+    </section>
   )}
 
   <h2>{cw.icon} {m}월 {city.ko} 옷차림</h2>
@@ -126,7 +139,20 @@ const desc = `${city.ko} ${m}월 평균 최고 ${t1(d.hi)}, 최저 ${t1(d.lo)}, 
   .pn { display: flex; justify-content: space-between; margin-top: 14px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chips a { text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; font-weight: 600; font-size: 14px; }
+  .gprev { margin-top: 24px; }
+  .gph { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .gph h2 { margin: 0; }
+  .gph a { font-size: 13.5px; font-weight: 800; color: #2684A8; text-decoration: none; }
+  .gpg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gpc { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: linear-gradient(135deg, #F3F9FD, #E4F1FA); border: 1px solid #cfe3ee; border-radius: 16px !important; text-decoration: none; color: #173B56; box-shadow: 0 5px 14px rgba(23,59,86,.06); }
+  .gpc b { font-size: 16px; }
+  .gpc span { font-size: 13.5px; line-height: 1.55; color: #4b6678; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .tile { background: linear-gradient(160deg, #fff, #F3F9FD) !important; border: 1px solid #cfe3ee !important; border-radius: 16px !important; box-shadow: 0 4px 12px rgba(23,59,86,.05); }
+  .card { background: linear-gradient(135deg, #F3F9FD, #E4F1FA) !important; border: 1px solid #cfe3ee !important; border-radius: 16px !important; padding: 16px 18px; }
+  .mnav a { border-radius: 12px !important; border-color: #cfe3ee; }
+  .mnav a.on { background: #E8794A; border-color: #E8794A; }
   @media (max-width: 620px) {
+    .gpg { grid-template-columns: 1fr; }
     .tiles { grid-template-columns: 1fr 1fr; }
     .whero h1 { font-size: 25px; }
   }

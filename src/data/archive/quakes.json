@@ -1,5 +1,29 @@
 [
  {
+  "id": "us6000uehk",
+  "mag": 5.3,
+  "place": "northern Mid-Atlantic Ridge",
+  "time": 1796034839363,
+  "lat": 23.8,
+  "lon": -46.3,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uehk"
+ },
+ {
+  "id": "us6000uehf",
+  "mag": 5,
+  "place": "63 km NNE of Isangel, Vanuatu",
+  "time": 1796034740269,
+  "lat": -19.1,
+  "lon": 169.6,
+  "depth": 295,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uehf"
+ },
+ {
   "id": "us6000uegc",
   "mag": 5.2,
   "place": "Kermadec Islands region",

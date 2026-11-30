@@ -33,7 +33,7 @@ const SECS = [
 ];
 const al = (d) => (d.al ? { t: `${d.al.part ? '일부 지역 ' : ''}${d.al.lv}단계 ${d.al.label}`, cls: d.al.cls } : { t: '여행경보 없음', cls: 'm0' });
 ---
-<Base band="p-fujisakura" blocks={true} title="비자 없이 갈 수 있는 해외여행지 - 한국 여권 무비자·사전 허가·비자 필요 나라 모음" desc={`한국 일반 여권으로 비자 없이 갈 수 있는 나라 ${free.length}곳과 사전 허가·비자가 필요한 나라를 체류 기간별로 정리했어요. ${ENTRY_CHECKED} 확인 기준이에요.`}>
+<Base band="k:country:thailand" blocks={true} title="비자 없이 갈 수 있는 해외여행지 - 한국 여권 무비자·사전 허가·비자 필요 나라 모음" desc={`한국 일반 여권으로 비자 없이 갈 수 있는 나라 ${free.length}곳과 사전 허가·비자가 필요한 나라를 체류 기간별로 정리했어요. ${ENTRY_CHECKED} 확인 기준이에요.`}>
   <PageBanner name="country">
     <p class="crumb"><a href="/">홈</a> › <a href="/country/">나라별</a> › 비자 없이 갈 수 있는 곳</p>
     <h1>비자 없이 갈 수 있는 곳</h1>

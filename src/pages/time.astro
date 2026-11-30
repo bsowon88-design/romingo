@@ -7,7 +7,7 @@ import { COUNTRIES } from '../data/countries.js';
 
 const list = COUNTRIES.filter((c) => c.tz).map((c) => ({ slug: c.slug, ko: c.ko, cap: c.capital, tz: c.tz, iso: c.iso2?.[0] }));
 ---
-<Base band="p-jersey" title="세계 시각 - 나라별 현지 시간과 한국과의 시차" desc="여행 가는 나라의 지금 현지 시각과 한국과의 시차를 한눈에. 서머타임도 자동으로 반영돼요.">
+<Base band="k:city:london" title="세계 시각 - 나라별 현지 시간과 한국과의 시차" desc="여행 가는 나라의 지금 현지 시각과 한국과의 시차를 한눈에. 서머타임도 자동으로 반영돼요.">
   <PageBanner name="time">
     <p class="crumb"><a href="/">홈</a> › 세계 시각</p>
     <h1>세계 시각</h1>

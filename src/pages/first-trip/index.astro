@@ -21,7 +21,7 @@ const list = countryCards.filter(ok).sort((a, b) => minutes(CC_DATA[a.slug].fl) 
 const nowM = +new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date());
 const wx = (c) => { const d = CC_DATA[c.slug].m?.[nowM - 1]; return d ? `${nowM}월 평균 낮 ${d[0]}° · 밤 ${d[1]}°` : ''; };
 ---
-<Base band="p-fujisakura" blocks={true} title="처음 해외여행 가기 좋은 곳 - 무비자·비행 5시간 이내 나라" desc={`한국 여권으로 비자 없이 가고, 비행 5시간 안에 도착하고, 외교부 여행경보 기준을 확인한 나라 ${list.length}곳을 비행시간이 짧은 순으로 모았어요.`}>
+<Base band="k:country:vietnam" blocks={true} title="처음 해외여행 가기 좋은 곳 - 무비자·비행 5시간 이내 나라" desc={`한국 여권으로 비자 없이 가고, 비행 5시간 안에 도착하고, 외교부 여행경보 기준을 확인한 나라 ${list.length}곳을 비행시간이 짧은 순으로 모았어요.`}>
   <PageBanner name="country">
     <p class="crumb"><a href="/">홈</a> › <a href="/country/">나라별</a> › 처음 해외여행</p>
     <h1>처음 해외여행 가기 좋은 곳</h1>

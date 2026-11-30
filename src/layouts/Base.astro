@@ -3,8 +3,12 @@ import { SITE_NAME, SITE_TAGLINE, SITE_URL, SITE_DESC, MOFA_URL } from '../site.
 import Icon from '../components/Icon.astro';
 import { SEARCH_INDEX, ALARM_INDEX } from '../data/search.js';
 import { ALARM_KO } from '../data/load.js';
+import { photoOf } from '../data/photos.js';
 const { title, desc = SITE_DESC, noindex = false, bare = false, blocks = false, band = '' } = Astro.props;
 const full = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} - ${SITE_TAGLINE}`;
+// band="k:country:vietnam" 처럼 쓰면 Unsplash 대표 사진(작가 표기는 /credits 에 이미 있음)을 상단 띠로 씀
+const bandPh = band.startsWith('k:') ? photoOf(band.slice(2)) : null;
+const bandUrl = bandPh ? bandPh.src(1600, 520) : band.startsWith('p-') ? `/bg/${band}.webp` : '';
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
 const path = Astro.url.pathname;
 import { existsSync } from 'node:fs';
@@ -80,7 +84,7 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <slot name="head" />
 </head>
-<body class:list={{ home: bare, photo: heroPhoto, photom: heroPhotoM, bdark: band.startsWith('p-') }} style={band ? `--bandimg:url('/bg/${band}.webp')` : undefined}>
+<body class:list={{ home: bare, photo: heroPhoto, photom: heroPhotoM, bdark: !!bandUrl }} style={bandUrl ? `--bandimg:url('${bandUrl}')` : (band ? `--bandimg:url('/bg/${band}.webp')` : undefined)}>
   
   <header class="top">
     <div class="wrap top-in">

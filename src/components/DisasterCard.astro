@@ -14,6 +14,8 @@ const sevKo = (() => {
   if (m && KIND[m[2].toLowerCase()]) return `영향 ${IMP[m[1].toLowerCase()]} · ${KIND[m[2].toLowerCase()]} · 면적 약 ${Number(m[3]).toLocaleString('ko-KR')}㎢`;
   return '';
 })();
+const CKO = { Albania: '알바니아', Austria: '오스트리아', Belarus: '벨라루스', Belgium: '벨기에', Belize: '벨리즈', 'Bosnia & Herzegovina': '보스니아 헤르체고비나', Bulgaria: '불가리아', Burundi: '부룬디', Cameroon: '카메룬', 'Central African Republic': '중앙아프리카공화국', Chad: '차드', China: '중국', 'Costa Rica': '코스타리카', Croatia: '크로아티아', Cuba: '쿠바', 'Czech Republic': '체코', 'Democratic Republic of Congo': '콩고민주공화국', Denmark: '덴마크', 'Dominican Republic': '도미니카공화국', 'El Salvador': '엘살바도르', Eritrea: '에리트레아', Ethiopia: '에티오피아', France: '프랑스', Germany: '독일', Guam: '괌', Guatemala: '과테말라', Honduras: '온두라스', Hungary: '헝가리', India: '인도', Ireland: '아일랜드', Italy: '이탈리아', Japan: '일본', Kenya: '케냐', Liechtenstein: '리히텐슈타인', Luxembourg: '룩셈부르크', Mexico: '멕시코', México: '멕시코', Montenegro: '몬테네그로', Nicaragua: '니카라과', 'Northern Mariana Islands': '북마리아나 제도', Panama: '파나마', Philippines: '필리핀', Poland: '폴란드', Romania: '루마니아', Rwanda: '르완다', Serbia: '세르비아', Slovakia: '슬로바키아', Slovenia: '슬로베니아', 'South Korea': '한국', 'South Sudan': '남수단', Spain: '스페인', Sudan: '수단', Sweden: '스웨덴', Switzerland: '스위스', Tanzania: '탄자니아', Uganda: '우간다', Ukraine: '우크라이나', 'United States': '미국', Vanuatu: '바누아투' };
+const countryKo = (t) => String(t || '').split(/,\s*/).filter(Boolean).map((n) => CKO[n] || n).join('·');
 const cs = d.countries.map((s) => bySlug[s]).filter(Boolean);
 ---
 <article class={`card dcard lv-${String(d.level || '').toLowerCase()}`} data-type={d.type}>
@@ -22,7 +24,7 @@ const cs = d.countries.map((s) => bySlug[s]).filter(Boolean);
     <span class={`badge b-${d.level}`}>{LEVEL_KO[d.level] || d.level}</span>
     <span class="dtype">{TYPE_KO[d.type] || d.type}</span>
   </div>
-  <h3>{cs.length ? cs.map((c) => c.ko).join('·') : d.country} {TYPE_KO[d.type] || ''}{d.name && !/^(earthquake|flood|drought|forest fires?) in /i.test(d.name) ? ` (${d.name})` : ''}</h3>
+  <h3>{cs.length ? cs.map((c) => c.ko).join('·') : countryKo(d.country)} {TYPE_KO[d.type] || ''}{d.name && (d.type === 'TC' || d.type === 'VO') && !/^(earthquake|flood|drought|forest fires?) in /i.test(d.name) ? ` (${d.name})` : ''}</h3>
   <p class="muted">{kstDate(d.from)}{d.to && d.to - d.from > 864e5 ? ` ~ ${kstDate(d.to)}` : ''}</p>
   {sevKo && <p class="sev">{sevKo}</p>}
   <p class="dlinks">

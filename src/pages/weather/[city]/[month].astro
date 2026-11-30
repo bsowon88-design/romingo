@@ -60,6 +60,13 @@ const desc = `${city.ko} ${m}월 평균 최고 ${t1(d.hi)}, 최저 ${t1(d.lo)}, 
     <div class="score"><b>{score}</b><span>{sl.label}</span></div>
   </section>
 
+  <nav class="ctabs" aria-label={`${city.ko} 정보 바로가기`}>
+    {g && <a href={`/guide/${city.slug}/`}>📖 여행가이드</a>}
+    <a href={`/weather/${city.slug}/${m}/`} class="on">☀️ 월별 날씨</a>
+    <a href={`/country/${co.slug}/safety/`}>🛡️ 안전 정보</a>
+    <a href={`/country/${co.slug}/info/`}>🛂 입국·환율</a>
+  </nav>
+
   <div class="tiles">
     <div class="tile"><span class="tl">평균 최고 기온</span><b class="hi">{t1(d.hi)}</b></div>
     <div class="tile"><span class="tl">평균 최저 기온</span><b class="lo">{t1(d.lo)}</b></div>
@@ -163,6 +170,9 @@ const desc = `${city.ko} ${m}월 평균 최고 ${t1(d.hi)}, 최저 ${t1(d.lo)}, 
   .pn { display: flex; justify-content: space-between; margin-top: 14px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chips a { text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; font-weight: 600; font-size: 14px; }
+  .ctabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .ctabs a { padding: 10px 16px; border: 1px solid #cfe3ee; background: #fff; border-radius: 999px !important; font-size: 14px; font-weight: 800; color: #173B56; text-decoration: none; }
+  .ctabs a.on { background: #173B56; border-color: #173B56; color: #fff; }
   .wchart { margin-top: 20px; padding: 18px 18px 12px; background: #fff; border: 1px solid #cfe3ee; border-radius: 18px !important; box-shadow: 0 5px 16px rgba(23,59,86,.06); }
   .wchart h2 { margin: 0 0 8px; font-size: 18px; }
   .wchart svg { width: 100%; height: auto; display: block; }

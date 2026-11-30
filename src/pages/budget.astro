@@ -6,8 +6,8 @@ import { rateList } from '../data/load.js';
 const date = rateList[0]?.line?.date || '';
 const data = rateList.map((r) => ({ cur: r.cur, name: r.name, ko: r.c.ko, value: r.value, unit: r.unit }));
 ---
-<Base band="k:country:singapore" blocks={true} title="여행 경비 계산기 - 인원·일정별 총 경비와 1인당 비용" desc="항공권, 숙소, 식비, 교통, 관광비를 직접 넣으면 총 경비와 1인당 비용, 현지 통화 환산액까지 계산해 줘요. 금액은 입력한 값만 사용하고 기기에만 저장돼요.">
-  <PageBanner name="budget" slim>
+<Base blocks={true} title="여행 경비 계산기 - 인원·일정별 총 경비와 1인당 비용" desc="항공권, 숙소, 식비, 교통, 관광비를 직접 넣으면 총 경비와 1인당 비용, 현지 통화 환산액까지 계산해 줘요. 금액은 입력한 값만 사용하고 기기에만 저장돼요.">
+  <PageBanner name="budget" deco="/bg/d-budget.webp">
     <p class="crumb"><a href="/">홈</a> › 경비 계산기</p>
     <h1>여행 경비 계산기</h1>
     <p class="lead">내가 알아본 금액을 넣으면 총 경비와 1인당 비용을 바로 계산해요. 입력한 값은 이 기기에만 저장돼요.</p>

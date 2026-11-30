@@ -15,8 +15,8 @@ DEP_AIRPORTS.forEach((a) => airportCities(a.code).list.forEach((r) => {
 }));
 const cityRows = Object.values(byCity).sort((x, y) => x.ko.localeCompare(y.ko, 'ko'));
 ---
-<Base band="p-aerial" title="공항별 해외 직항 여행지 - 인천·김포·김해·제주 출발" desc="인천공항, 김포공항, 김해공항(부산), 제주공항에서 이번 주 직항으로 갈 수 있는 해외 도시와 편수, 비행시간, 날씨를 공항별로 확인하세요.">
-  <PageBanner name="airport">
+<Base title="공항별 해외 직항 여행지 - 인천·김포·김해·제주 출발" desc="인천공항, 김포공항, 김해공항(부산), 제주공항에서 이번 주 직항으로 갈 수 있는 해외 도시와 편수, 비행시간, 날씨를 공항별로 확인하세요.">
+  <PageBanner name="airport" deco="/bg/d-airport.webp">
     <p class="crumb"><a href="/">홈</a> › 공항별 직항</p>
     <h1>공항별 해외 직항 여행지</h1>
     <p class="lead">출발 공항별 이번 주 <b>직항으로 갈 수 있는 해외 도시</b></p>

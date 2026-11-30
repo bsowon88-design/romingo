@@ -4,7 +4,7 @@ const { q, link = true } = Astro.props;
 const href = link && q.mag >= 5 ? `/quake/${q.id}/` : null;
 const Tag = href ? 'a' : 'div';
 ---
-<li>
+<li data-mag={q.mag.toFixed(1)} data-lv={magLevel(q.mag)} data-ts={q.tsunami ? '1' : undefined}>
   <Tag class="qrow" href={href}>
     <span class={`mag ${magLevel(q.mag)}`}>{q.mag.toFixed(1)}</span>
     <span>

@@ -32,24 +32,33 @@ const near = quakes
   .slice(0, 10);
 ---
 <Base title={title} desc={desc}>
+  <div class="qd">
   <p class="crumb"><a href="/">홈</a> › <a href="/quakes/">지진</a> › {region}</p>
   <h1>{title}</h1>
 
-  <section class="card info">
-    <span class={`mag big ${magLevel(q.mag)}`}>{q.mag.toFixed(1)}</span>
-    <dl>
-      <dt>위치</dt><dd>{where}<br /><small class="muted">{q.place}</small></dd>
-      <dt>시각</dt><dd>{kstDateTime(q.time)} (한국 시간)</dd>
-      <dt>깊이</dt><dd>{q.depth}km {q.depth < 70 ? '(얕은 지진 — 흔들림이 크게 느껴질 수 있어요)' : ''}</dd>
-      {q.tsunami ? <><dt>쓰나미</dt><dd>쓰나미 관련 안내가 발표된 지진입니다. (실제 쓰나미 발생을 뜻하지는 않습니다)</dd></> : null}
-    </dl>
+  <section class={`qhero lv-${magLevel(q.mag)}`}>
+    <div class="qmag">
+      <span class={`mag big ${magLevel(q.mag)}`}>{q.mag.toFixed(1)}</span>
+      <small>규모</small>
+    </div>
+    <div class="qcells">
+      <div class="qcell wide"><span class="qi" aria-hidden="true">📍</span><div><small>위치</small><b>{where}</b><em>{q.place}</em></div></div>
+      <div class="qcell"><span class="qi" aria-hidden="true">🕒</span><div><small>시각 (한국 시간)</small><b>{kstDateTime(q.time)}</b></div></div>
+      <div class="qcell"><span class="qi" aria-hidden="true">↧</span><div><small>깊이</small><b>{q.depth}km</b>{q.depth < 70 && <em>얕은 지진 — 흔들림이 크게 느껴질 수 있어요</em>}</div></div>
+      {q.tsunami ? <div class="qcell wide ts"><span class="qi" aria-hidden="true">🌊</span><div><small>쓰나미</small><b>쓰나미 관련 안내가 발표된 지진입니다.</b><em>실제 쓰나미 발생을 뜻하지는 않습니다.</em></div></div> : null}
+    </div>
   </section>
 
-  <p class="note" style="margin-top:12px"><b>여행자 안내</b> — {guide}</p>
+  <aside class="qguide">
+    <span class="qi" aria-hidden="true">🧳</span>
+    <p><b>여행자 안내</b>{guide}</p>
+  </aside>
 
   <h2>위치</h2>
-  <iframe class="map" src={map} title="지진 위치 지도" loading="lazy"></iframe>
-  <p class="muted">지도 ©OpenStreetMap 기여자</p>
+  <div class="qmapw">
+    <iframe class="map" src={map} title="지진 위치 지도" loading="lazy"></iframe>
+  </div>
+  <p class="muted qcap">지도 ©OpenStreetMap 기여자</p>
 
   <div class="links">
     {c && <a class="btn" href={`/country/${c.slug}/`}><Flag iso={flagOf(c)} /> {c.ko} 안전 정보 보기</a>}
@@ -64,16 +73,54 @@ const near = quakes
     </>
   )}
 
-  <p class="muted" style="margin-top:24px">자료: 미국 지질조사국(USGS). 규모와 위치는 나중에 조금 바뀔 수 있어요. 각 나라 기상 당국 발표와 숫자가 다를 수 있어요.</p>
+  <p class="qsrcd">자료: 미국 지질조사국(USGS). 규모와 위치는 나중에 조금 바뀔 수 있으며, 각 나라 기상 당국 발표와 숫자가 다를 수 있습니다. <a href="/quakes/">전체 지진 기록 →</a></p>
+  </div>
 </Base>
 
 <style>
-  .info { display: flex; gap: 18px; align-items: flex-start; }
-  .mag.big { min-width: 74px; height: 74px; font-size: 28px; border-radius: 16px; }
-  dl { margin: 0; display: grid; grid-template-columns: 52px 1fr; gap: 6px 10px; }
-  dt { color: var(--sub); font-size: 14px; }
-  dd { margin: 0; font-weight: 600; }
-  .map { width: 100%; height: 320px; border: 1px solid var(--line); border-radius: var(--radius); }
+  .qd { --sky: #F3F9FD; --skyl: #cfe3ee; --navy: #173B56; }
+  .qi { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px !important; background: #E4F1FA; font-size: 18px; flex: none; color: var(--navy); font-weight: 800; }
+  .qhero { margin-top: 14px; position: relative; display: flex; gap: 22px; align-items: stretch; padding: 22px 22px 22px 28px; background: linear-gradient(135deg, #fff, var(--sky)); border: 1px solid var(--skyl); border-radius: 20px !important; box-shadow: 0 8px 22px rgba(23,59,86,.07); overflow: hidden; }
+  .qhero::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--gray); }
+  .qhero.lv-yellow::before { background: var(--yellow); } .qhero.lv-orange::before { background: var(--orange); } .qhero.lv-red::before { background: var(--red); }
+  .qmag { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .qmag small { font-size: 12px; font-weight: 700; color: var(--sub); }
+  .mag.big { min-width: 84px; height: 84px; font-size: 30px; border-radius: 20px !important; box-shadow: inset 0 -4px 0 rgba(0,0,0,.12); }
+  .qcells { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; }
+  .qcell { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; background: rgba(255,255,255,.8); border: 1px solid #e1edf4; border-radius: 14px !important; min-width: 0; }
+  .qcell.wide { grid-column: 1 / -1; }
+  .qcell div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .qcell small { font-size: 12px; font-weight: 700; color: var(--sub); }
+  .qcell b { font-size: 15.5px; color: var(--ink); line-height: 1.45; }
+  .qcell em { font-style: normal; font-size: 12.5px; color: var(--sub); word-break: break-word; }
+  .qcell.ts { background: #FDF1EC; border-color: #f2cdbd; }
+  .qcell.ts .qi { background: #FBE3D8; }
+  .qguide { display: flex; gap: 14px; align-items: flex-start; margin-top: 14px; padding: 16px 18px; background: linear-gradient(135deg, #FFF8F3, #FDEEE5); border: 1px solid #f3d6c6; border-radius: 16px !important; }
+  .qguide .qi { background: #FBE3D8; }
+  .qguide p { margin: 0; line-height: 1.65; font-size: 15px; }
+  .qguide b { display: block; color: var(--sea); margin-bottom: 2px; }
+  .qmapw { border: 1px solid var(--skyl); border-radius: 18px !important; overflow: hidden; box-shadow: 0 6px 16px rgba(23,59,86,.06); }
+  .map { display: block; width: 100%; height: 340px; border: 0; }
+  .qcap { margin-top: 6px; font-size: 12.5px; }
   .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  @media (max-width: 520px) { .info { flex-direction: column; } }
+  .links .btn { border-radius: 999px !important; }
+  .qd :global(.qlist) { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; background: none; border: 0; overflow: visible; }
+  .qd :global(.qlist li + li) { border-top: 0; }
+  .qd :global(.qlist li) { position: relative; background: linear-gradient(135deg, #fff, var(--sky)); border: 1px solid var(--skyl); border-radius: 14px !important; overflow: hidden; }
+  .qd :global(.qlist li::before) { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--gray); }
+  .qd :global(.qlist li[data-lv="yellow"]::before) { background: var(--yellow); }
+  .qd :global(.qlist li[data-lv="orange"]::before) { background: var(--orange); }
+  .qd :global(.qlist li[data-lv="red"]::before) { background: var(--red); }
+  .qd :global(.qrow) { padding-left: 18px; }
+  .qd :global(.qrow .mag) { border-radius: 12px !important; }
+  .qsrcd { margin-top: 28px; padding: 14px 16px; font-size: 13.5px; line-height: 1.6; color: var(--sub); background: var(--sky); border-radius: 14px !important; }
+  .qsrcd a { color: var(--sea); font-weight: 700; text-decoration: none; white-space: nowrap; }
+  @media (max-width: 760px) {
+    .qhero { flex-direction: column; gap: 14px; padding: 16px 14px 16px 20px; }
+    .qmag { flex-direction: row; }
+    .mag.big { min-width: 64px; height: 64px; font-size: 24px; }
+    .qcells { grid-template-columns: 1fr; }
+    .map { height: 260px; }
+    .qd :global(.qlist) { grid-template-columns: 1fr; }
+  }
 </style>

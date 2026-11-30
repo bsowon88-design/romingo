@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
 import QuakeRow from '../components/QuakeRow.astro';
 import { bigQuakes } from '../data/load.js';
+import { translatePlace, kstDate } from '../data/place.js';
 
 const list = bigQuakes.slice(0, 300);
 const groups = [];
@@ -12,17 +13,184 @@ for (const q of list) {
   if (!g) groups.push((g = { key, items: [] }));
   g.items.push(q);
 }
+
+// 요약 숫자 — 모두 위 목록(USGS 자료)에서 바로 셈
+const now = Date.now();
+const last30 = list.filter((q) => now - q.time < 30 * 864e5).length;
+const strong = list.filter((q) => q.mag >= 6).length;
+const tsunamiN = list.filter((q) => q.tsunami).length;
+const maxQ = list.reduce((m, q) => (!m || q.mag > m.mag ? q : m), null);
+const oldest = list.length ? list[list.length - 1] : null;
+const cnt = (min) => list.filter((q) => q.mag >= min).length;
 ---
 <Base band="k:city:istanbul" title="전세계 큰 지진 기록" desc="전세계에서 일어난 규모 5 이상 지진을 한국 시간·한국어 위치로 정리했어요. 미국 지질조사국(USGS) 공식 자료 기준.">
   <PageBanner name="top">
-    <p class="crumb"><a href="/">홈</a> › 지진</p>
+    <p class="crumb"><a href="/">홈</a> › <a href="/safety/">안전 정보</a> › 지진</p>
     <h1>전세계 큰 지진 기록</h1>
     <p class="lead">규모 5 이상 지진 기록 · 한국 시간 기준. 누르면 위치 지도와 여행자 안내를 볼 수 있어요.</p>
   </PageBanner>
-  {groups.length ? groups.map((g) => (
-    <>
-      <h2>{g.key} <small>{g.items.length}번</small></h2>
-      <ul class="qlist">{g.items.map((q) => <QuakeRow q={q} />)}</ul>
-    </>
-  )) : <p class="card empty">아직 기록이 없어요. 곧 자동으로 채워져요.</p>}
+
+  <div class="qpage">
+    {list.length > 0 && (
+      <section class="qsum" aria-label="지진 기록 요약">
+        <div class="qt">
+          <span class="qi" aria-hidden="true">🌐</span>
+          <span class="ql">최근 30일</span>
+          <b class="qn">{last30}<small>건</small></b>
+          <span class="qs">규모 5 이상</span>
+        </div>
+        <div class="qt">
+          <span class="qi" aria-hidden="true">📈</span>
+          <span class="ql">규모 6 이상</span>
+          <b class="qn">{strong}<small>건</small></b>
+          <span class="qs">아래 기록 {list.length}건 중</span>
+        </div>
+        {maxQ && (
+          <a class="qt hot" href={`/quake/${maxQ.id}/`}>
+            <span class="qi" aria-hidden="true">⚠️</span>
+            <span class="ql">기록 중 가장 큰 규모</span>
+            <b class="qn">{maxQ.mag.toFixed(1)}</b>
+            <span class="qs">{kstDate(maxQ.time)} · {translatePlace(maxQ.place)}</span>
+          </a>
+        )}
+        <div class="qt">
+          <span class="qi" aria-hidden="true">🌊</span>
+          <span class="ql">쓰나미 관련 안내</span>
+          <b class="qn">{tsunamiN}<small>건</small></b>
+          <span class="qs">실제 쓰나미 발생과는 다름</span>
+        </div>
+      </section>
+    )}
+
+    {list.length > 0 && (
+      <div class="qtool">
+        <div class="qchips" id="qchips" role="group" aria-label="규모로 거르기">
+          <button type="button" class="on" data-f="">전체 <small>{list.length}</small></button>
+          <button type="button" data-f="6"><i class="dot orange"></i>규모 6 이상 <small>{cnt(6)}</small></button>
+          <button type="button" data-f="7"><i class="dot red"></i>규모 7 이상 <small>{cnt(7)}</small></button>
+          {tsunamiN > 0 && <button type="button" data-f="ts">🌊 쓰나미 안내 <small>{tsunamiN}</small></button>}
+        </div>
+        <ul class="qlegend" aria-label="색 설명">
+          <li><i class="dot yellow"></i>5.0~5.9 흔들림 느낄 수 있음</li>
+          <li><i class="dot orange"></i>6.0~6.9 건물 피해 가능</li>
+          <li><i class="dot red"></i>7.0 이상 큰 지진</li>
+        </ul>
+      </div>
+    )}
+
+    {groups.length ? groups.map((g) => (
+      <section class="qmon">
+        <header>
+          <h2>{g.key}</h2>
+          <span class="qc">{g.items.length}건</span>
+        </header>
+        <ul class="qlist">{g.items.map((q) => <QuakeRow q={q} />)}</ul>
+      </section>
+    )) : <p class="qempty">지진 기록 수집 중</p>}
+
+    <p class="qempty" id="qnone" hidden>조건에 맞는 지진 기록 없음</p>
+
+    <aside class="qsrc">
+      <span class="qi" aria-hidden="true">ℹ️</span>
+      <p>
+        <b>자료: 미국 지질조사국(USGS)</b><br />
+        자동으로 업데이트됩니다{oldest ? ` (${kstDate(oldest.time)}부터 최근 ${list.length}건)` : ''}. 규모와 위치는 나중에 조금 바뀔 수 있으며, 각 나라 기상 당국 발표와 숫자가 다를 수 있습니다.
+        <a href="/disasters/">재난 경보 보기 →</a>
+      </p>
+    </aside>
+  </div>
 </Base>
+
+<script>
+  const box = document.getElementById('qchips');
+  if (box) box.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+    box.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    const f = b.dataset.f || '';
+    let any = false;
+    document.querySelectorAll<HTMLElement>('.qmon').forEach((sec) => {
+      let n = 0;
+      sec.querySelectorAll<HTMLElement>('li[data-mag]').forEach((li) => {
+        const m = Number(li.dataset.mag);
+        const ok = !f || (f === 'ts' ? li.dataset.ts === '1' : m >= Number(f));
+        li.style.display = ok ? '' : 'none';
+        if (ok) n++;
+      });
+      sec.style.display = n ? '' : 'none';
+      const c = sec.querySelector('.qc'); if (c) c.textContent = `${n}건`;
+      if (n) any = true;
+    });
+    const none = document.getElementById('qnone'); if (none) none.hidden = any;
+  });
+</script>
+
+<style is:global>
+  .qpage { --sky: #F3F9FD; --skyl: #cfe3ee; --navy: #173B56; }
+  .qpage .qi { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px !important; background: #E4F1FA; font-size: 20px; flex: none; }
+
+  /* 요약 타일 */
+  .qsum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 54px 0 22px; position: relative; z-index: 1; }
+  .qt { display: flex; flex-direction: column; gap: 4px; padding: 18px; background: linear-gradient(135deg, #fff, var(--sky)); border: 1px solid var(--skyl); border-radius: 18px !important; box-shadow: 0 6px 16px rgba(23,59,86,.06); text-decoration: none; color: inherit; min-width: 0; }
+  .qt .qi { margin-bottom: 6px; }
+  .qt .ql { font-size: 13px; font-weight: 700; color: var(--sub); }
+  .qt .qn { font-size: 32px; line-height: 1.1; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+  .qt .qn small { font-size: 15px; font-weight: 700; margin-left: 2px; color: var(--sub); }
+  .qt .qs { font-size: 12.5px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  a.qt.hot { background: linear-gradient(135deg, #fff, #FDF1EC); border-color: #f2cdbd; }
+  a.qt.hot .qi { background: #FBE3D8; }
+  a.qt.hot .qn { color: #C0392B; }
+  a.qt:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(23,59,86,.1); }
+  .qt { transition: transform .15s, box-shadow .15s; }
+
+  /* 거르기 칩 + 색 설명 */
+  .qtool { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin: 0 0 8px; }
+  .qchips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .qchips button { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border: 1px solid var(--skyl); background: #fff; color: var(--navy); font-size: 14px; font-weight: 700; border-radius: 999px !important; cursor: pointer; font-family: inherit; }
+  .qchips button small { font-size: 12px; font-weight: 700; opacity: .65; }
+  .qchips button.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .qlegend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--sub); }
+  .qlegend li { display: inline-flex; align-items: center; gap: 6px; }
+  .qpage .dot { width: 10px; height: 10px; border-radius: 50% !important; display: inline-block; flex: none; }
+  .qpage .dot.red { background: var(--red); } .qpage .dot.orange { background: var(--orange); } .qpage .dot.yellow { background: var(--yellow); }
+
+  /* 달별 묶음 */
+  .qmon { margin-top: 34px; }
+  .qmon header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .qmon h2 { margin: 0; font-size: 22px; }
+  .qmon .qc { font-size: 13px; font-weight: 700; color: var(--navy); background: #E4F1FA; padding: 4px 11px; border-radius: 999px !important; }
+  .qpage .qlist { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; background: none; border: 0; border-radius: 0; overflow: visible; }
+  .qpage .qlist li + li { border-top: 0; }
+  .qpage .qlist li { position: relative; background: linear-gradient(135deg, #fff, var(--sky)); border: 1px solid var(--skyl); border-radius: 16px !important; box-shadow: 0 5px 14px rgba(23,59,86,.05); overflow: hidden; transition: transform .15s, box-shadow .15s; }
+  .qpage .qlist li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--gray); }
+  .qpage .qlist li[data-lv="yellow"]::before { background: var(--yellow); }
+  .qpage .qlist li[data-lv="orange"]::before { background: var(--orange); }
+  .qpage .qlist li[data-lv="red"]::before { background: var(--red); }
+  .qpage .qlist li:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(23,59,86,.1); }
+  .qpage .qrow { padding: 14px 16px 14px 20px; height: 100%; box-sizing: border-box; }
+  .qpage a.qrow:hover { background: transparent; }
+  .qpage .qrow .mag { border-radius: 14px !important; width: 50px; height: 50px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.12); }
+  .qpage .qrow .t { color: var(--ink); }
+
+  .qempty { margin: 24px 0; padding: 28px; text-align: center; color: var(--sub); font-weight: 600; background: linear-gradient(135deg, #fff, var(--sky)); border: 1px dashed var(--skyl); border-radius: 16px !important; }
+  .qsrc { display: flex; gap: 14px; align-items: flex-start; margin: 40px 0 8px; padding: 18px 20px; background: linear-gradient(135deg, #fff, var(--sky)); border: 1px solid var(--skyl); border-radius: 16px !important; }
+  .qsrc p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--sub); }
+  .qsrc b { color: var(--navy); }
+  .qsrc a { color: var(--sea); font-weight: 700; text-decoration: none; margin-left: 4px; white-space: nowrap; }
+
+  @media (max-width: 900px) {
+    .qsum { grid-template-columns: repeat(2, 1fr); }
+    .qpage .qlist { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .qsum { margin-top: 8px; gap: 10px; }
+    .qt { padding: 14px; }
+    .qt .qn { font-size: 26px; }
+    .qt .qi { width: 34px; height: 34px; font-size: 17px; }
+    .qtool { flex-direction: column; align-items: flex-start; }
+    .qchips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; scrollbar-width: none; }
+    .qchips button { white-space: nowrap; padding: 8px 14px; font-size: 13.5px; }
+    .qmon { margin-top: 28px; }
+    .qmon h2 { font-size: 19px; }
+    .qpage .qlist { gap: 10px; }
+  }
+</style>

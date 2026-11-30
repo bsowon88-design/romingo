@@ -44,7 +44,8 @@ const allMenu = [
 ];
 // PC 메뉴 묶음 — [이름, 대표 주소, [[주소, 이름], ...]]
 const groups = [
-  ['해외여행', '/country/', [['/popular/', '인기 도시'], ['/country/', '나라별'], ['/guide/', '여행가이드'], ['/find/', '여행지 찾기'], ['/compare/', '여행지 비교'], ['/compare/country/', '나라 비교'], ['/visa-free/', '비자 없이 갈 수 있는 곳'], ['/first-trip/', '처음 해외여행'], ['/videos/', '여행 영상']]],
+  ['해외여행', '/country/', [['/popular/', '인기 도시'], ['/country/', '나라별'], ['/guide/', '여행가이드'], ['/videos/', '여행 영상']]],
+  ['여행지 고르기', '/find/', [['/find/', '여행지 찾기'], ['/compare/', '여행지 비교'], ['/compare/country/', '나라 비교'], ['/visa-free/', '비자 없이 갈 수 있는 곳'], ['/first-trip/', '처음 해외여행']]],
   ['국내여행', '/domestic/', [['/domestic/', '국내여행 홈'], ['/domestic/festival/', '축제 달력']]],
   ['안전·날씨', '/safety/', [['/safety/', '안전 정보'], ['/map/', '안전 지도'], ['/weather/', '날씨']]],
   ['환율·도구', '/rates/', [['/rates/', '환율'], ['/budget/', '경비 계산기'], ['/holidays/', '연차 꿀팁'], ['/time/', '세계 시각'], ['/checklist/', '여행 체크리스트'], ['/my/', '나의 여행']]],
@@ -911,12 +912,12 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
     .top-in { grid-template-areas: 'search logo act' 'nav nav nav' !important; }
     .spill { grid-area: search; justify-self: start; display: inline-flex; align-items: center; gap: 8px; width: 270px; padding: 10px 16px; border: 1px solid #dcebf5; border-radius: 999px !important; background: #F5FAFC; color: #6b8090; font: inherit; font-size: 14px; cursor: pointer; }
     .spill:hover { border-color: #2684A8; color: #173B56; background: #fff; }
-    .gnav { gap: 6px; }
+    .gnav { gap: 14px; }
     .gnav .ng { position: relative; display: flex; align-items: stretch; }
-    .gnav .ng > a { gap: 5px; padding: 0 18px; font-size: 15.5px; }
+    .gnav .ng > a { gap: 6px; padding: 0 24px; font-size: 16px; }
     .gnav .car { width: 12px; height: 12px; color: #9fb0bc; transition: transform .15s; }
     .gnav .ng:hover .car, .gnav .ng:focus-within .car { transform: rotate(180deg); color: #2684A8; }
-    .gnav .ng > a.on::after { left: 18px; right: 18px; }
+    .gnav .ng > a.on::after { left: 24px; right: 24px; }
     .ndrop { display: none; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); min-width: 220px; padding: 8px; background: #fff; border: 1px solid #dcebf5; border-radius: 16px !important; box-shadow: 0 16px 36px rgba(23,59,86,.17); z-index: 40; }
     .gnav .ng:hover .ndrop, .gnav .ng:focus-within .ndrop { display: block; }
     .top nav .ndrop a { display: flex; align-items: center; height: auto; padding: 10px 14px; font-size: 14.5px; font-weight: 700; letter-spacing: 0; color: #243c4e; border-radius: 10px !important; }

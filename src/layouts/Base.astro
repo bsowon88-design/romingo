@@ -45,11 +45,19 @@ const allMenu = [
 // PC 메뉴 묶음 — [이름, 대표 주소, [[주소, 이름], ...]]
 const prepItems = [['/prep/#data', 'eSIM·유심'], ['/prep/#stay', '숙소'], ['/prep/#tour', '투어·입장권'], ['/prep/#flight', '항공권']];
 const groups = [
-  ['해외여행', '/country/', [['/popular/', '인기 도시'], ['/country/', '나라별'], ['/guide/', '여행가이드'], ['/airport/', '공항별 직항'], ['/videos/', '여행 영상']]],
-  ['여행지 고르기', '/find/', [['/find/', '여행지 찾기'], ['/compare/', '도시 비교'], ['/compare/country/', '나라 비교'], ['/visa-free/', '무비자·입국 조건'], ['/first-trip/', '처음 해외여행']]],
-  ['국내여행', '/domestic/', [['/domestic/', '국내여행 홈'], ['/domestic/festival/', '축제 달력']]],
-  ['안전·날씨', '/safety/', [['/safety/', '안전 정보'], ['/map/', '안전 지도'], ['/weather/', '날씨']]],
-  ['여행 도구', '/rates/', [['/rates/', '환율'], ['/budget/', '경비 계산기'], ['/holidays/', '연차 꿀팁'], ['/time/', '세계 시각'], ['/checklist/', '여행 체크리스트'], ['/my/', '나의 여행']]],
+  ['해외여행', '/country/', [
+    ['둘러보기', [['/popular/', '인기 도시', '이번 주 출발 항공편이 많은 곳'], ['/country/', '나라별', '입국·날씨·안전을 나라별로'], ['/guide/', '여행가이드', '도시별 가볼 곳·교통'], ['/airport/', '공항별 직항', '출발 공항에서 갈 수 있는 곳'], ['/videos/', '여행 영상', '관광청 공식 영상']]],
+    ['여행지 고르기', [['/find/', '여행지 찾기', '시기·비행시간·스타일로 찾기'], ['/compare/', '도시 비교', '두 도시를 나란히'], ['/compare/country/', '나라 비교', '두 나라를 나란히'], ['/visa-free/', '무비자·입국 조건', '비자 없이 갈 수 있는 곳'], ['/first-trip/', '처음 해외여행', '가깝고 쉬운 나라부터']]],
+  ]],
+  ['국내여행', '/domestic/', [
+    [null, [['/domestic/', '국내여행 홈', '지역·축제·가볼 만한 곳'], ['/domestic/festival/', '축제 달력', '월별·지역별 축제']]],
+  ]],
+  ['안전·날씨', '/safety/', [
+    [null, [['/safety/', '안전 정보', '여행경보·재난 경보'], ['/map/', '안전 지도', '지도에서 한눈에'], ['/weather/', '날씨', '도시별 월별 날씨']]],
+  ]],
+  ['여행 도구', '/rates/', [
+    [null, [['/rates/', '환율', '오늘 환율·계산기'], ['/budget/', '경비 계산기', '내 경비 합계'], ['/holidays/', '연차 꿀팁', '쉬는 날 붙이기'], ['/time/', '세계 시각', '현지 시간'], ['/checklist/', '여행 체크리스트', '짐 챙기기'], ['/my/', '나의 여행', 'D-day·일정 모으기']]],
+  ]],
 ];
 // 맨 위 안내 줄 — 이미 모아 둔 자료만
 const usd = ratesData?.USD;
@@ -115,11 +123,16 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
     <div class="wrap top-in">
       <a href="/" class="logo"><img class="logo-img" src="/favicon-48.png" srcset="/favicon-48.png 1x, /logo-96.png 2x" width="32" height="32" alt="트립베리 홈" /><span class="logo-txt">트립베리</span><small>여행 정보</small></a>
       <nav id="gnav" class="gnav" aria-label="주 메뉴">
-        {groups.map(([label, href, items]) => (
+        {groups.map(([label, href, secs]) => (
           <div class="ng">
-            <a href={href} class:list={['gl', { on: items.some(([h]) => isOn(h)) }]}>{label}<svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
-            <div class="ndrop">
-              {items.map(([h, l]) => <a href={h} class:list={{ cur: path === h }}>{l}</a>)}
+            <a href={href} class:list={['gl', { on: secs.some(([, its]) => its.some(([h]) => isOn(h))) }]}>{label}<svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+            <div class:list={['ndrop', { mega: secs.length > 1 }]}>
+              {secs.map(([title, its]) => (
+                <div class="nsec">
+                  {title && <p class="nst">{title}</p>}
+                  {its.map(([h, l, d]) => <a href={h} class:list={{ cur: path === h }}><b>{l}</b>{d && <small>{d}</small>}</a>)}
+                </div>
+              ))}
             </div>
           </div>
         ))}
@@ -946,6 +959,13 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
     .top nav .ndrop a:hover { background: #EEF4F8; color: #173B56; }
     .top nav .ndrop .pnote2 { margin: 6px 14px 4px; padding-top: 8px; border-top: 1px solid #e5edf3; font-size: 12px; color: #6b7f8e; }
     .top nav .ndrop a.cur { color: #2684A8; background: #F2F8FB; }
+    .ndrop { min-width: 260px; padding: 12px; }
+    .ndrop.mega { display: none; left: 0; transform: none; min-width: 560px; }
+    .gnav .ng:hover .ndrop.mega, .gnav .ng:focus-within .ndrop.mega { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+    .top nav .ndrop .nst { margin: 4px 14px 6px; font-size: 12px; font-weight: 800; letter-spacing: .08em; color: #2684A8; }
+    .top nav .ndrop a { flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 14px; }
+    .top nav .ndrop a b { font-size: 15px; font-weight: 800; color: #173B56; }
+    .top nav .ndrop a small { font-size: 12.5px; font-weight: 600; color: #6b7f8e; }
     .top nav .ndrop a::after { display: none !important; }
   }
   /* 태블릿·폰: 가로 스크롤 방지 + 맨 위 안내 줄(옆으로 밀어 보기) */

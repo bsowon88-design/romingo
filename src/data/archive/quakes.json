@@ -2,11 +2,11 @@
  {
   "id": "us6000uei4",
   "mag": 6.8,
-  "place": "8 km WNW of Nuevo México, Mexico",
-  "time": 1796045761655,
+  "place": "4 km ESE of Nueva Palestina, Mexico",
+  "time": 1796045761024,
   "lat": 16.5,
-  "lon": -93.5,
-  "depth": 145,
+  "lon": -93.6,
+  "depth": 139,
   "tsunami": 1,
   "alert": "green",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4"

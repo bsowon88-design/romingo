@@ -18,6 +18,8 @@ const all = popularCities(300);
 const apLists = DEP_AIRPORTS.map((a) => ({ ...a, ...airportCities(a.code) })).filter((a) => a.list.length);
 // 급상승 — 전주 대비 늘어난 도시 (이번 주 30편 이상, 지난주도 20편 이상이었던 곳만)
 const risers = all.list.filter((r) => r.change != null && r.change >= 5 && r.flights >= 30 && r.flights / (1 + r.change / 100) >= 20).sort((a, b) => b.change - a.change).slice(0, 3);
+const ph1 = list[0]?.city ? cityPhoto(list[0].city) : null;
+const ph2 = risers[0]?.city ? cityPhoto(risers[0].city) : null;
 // 국가별 합계 (수집된 전체 도시 기준)
 const isoName = {};
 for (const c of COUNTRIES) for (const i of c.iso2) if (!isoName[i.toLowerCase()]) isoName[i.toLowerCase()] = c.ko;
@@ -45,10 +47,10 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
   {POP_READY && list.length ? (
     <>
       <section class="blk stats">
-        <div class="stc"><small>이번 주 출발 항공편 1위</small><b>{list[0].ko}</b><em>{list[0].flights}편</em></div>
-        <div class="stc"><small>주간 급상승</small>{risers[0] ? <><b>{risers[0].ko}</b><em class="g">▲ {risers[0].change}%</em></> : <><b>–</b><em>변화가 큰 도시 없음</em></>}</div>
-        <div class="stc"><small>전체 출발 항공편</small><b>{total.toLocaleString()}편</b><em>취항 도시 {all.list.length}곳</em></div>
-        <div class="stc"><small>집계 공항</small><b>{DEP_AIRPORTS.length}곳</b><em>인천·김포·김해·제주</em></div>
+        <div class="stc s1"><i class="sti"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 14l16-6-2-3-5 2-6-3-2 1 4 4-4 2z"/></svg></i><small>이번 주 출발 항공편 1위</small><b>{list[0].ko}</b><em><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 12l20-8-5 17-5-7z"/></svg>{list[0].flights}편</em>{ph1 && <span class="stp"><img src={ph1.src(520, 360)} alt="" loading="lazy" decoding="async" /></span>}</div>
+        <div class="stc s2"><i class="sti"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><small>주간 급상승</small>{risers[0] ? <><b>{risers[0].ko}</b><em class="g"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l10 16H2z"/></svg>{risers[0].change}%</em></> : <><b>–</b><em>변화가 큰 도시 없음</em></>}{ph2 && <span class="stp"><img src={ph2.src(520, 360)} alt="" loading="lazy" decoding="async" /></span>}</div>
+        <div class="stc s3"><i class="sti"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 14l16-6-2-3-5 2-6-3-2 1 4 4-4 2z"/></svg></i><small>전체 출발 항공편</small><b>{total.toLocaleString()}편</b><em>취항 도시 {all.list.length}곳</em><span class="stp plane"><img src="/bg/stat-plane.webp" alt="" loading="lazy" decoding="async" /></span></div>
+        <div class="stc s4"><i class="sti"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21V9l3-5 3 5v12M5 21h14M5 21v-6h4M19 21v-6h-4"/></svg></i><small>집계 공항</small><b>{DEP_AIRPORTS.length}곳</b><em><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>인천·김포·김해·제주</em><span class="stp ap"></span></div>
       </section>
 
       <section class="blk topbar">
@@ -275,11 +277,23 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
     .ph b { font-size: 15.5px; }
     .pl { display: none; }
   }
-  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
-  .stc { background: #F7FAFC; border: 1px solid #E5EDF3; border-radius: 10px !important; padding: 14px 16px; display: flex; flex-direction: column; gap: 3px; }
-  .stc small { font-size: 12.5px; font-weight: 700; color: #4a5c6a; }
-  .stc b { font-size: 24px; letter-spacing: -0.04em; color: #173B56; }
-  .stc em { font-style: normal; font-size: 13px; font-weight: 800; color: #E8794A; } .stc em.g { color: #D9534F; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 10px; border-top: 1px solid #0f2233; padding-top: 22px; }
+  .stc { position: relative; overflow: hidden; min-height: 132px; border: 1px solid #dcebf5; border-radius: 18px !important; padding: 16px 18px 16px 70px; display: flex; flex-direction: column; justify-content: center; gap: 4px; box-shadow: 0 8px 22px rgba(23,59,86,.08); }
+  .stc.s1 { background: linear-gradient(100deg, #fff 30%, #EAF4F9); } .stc.s2 { background: linear-gradient(100deg, #fff 30%, #F1F0FB); }
+  .stc.s3 { background: linear-gradient(100deg, #fff 30%, #E3F4F7); } .stc.s4 { background: linear-gradient(100deg, #fff 30%, #E9F1FB); }
+  .stc .sti { position: absolute; left: 16px; top: 16px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px !important; box-shadow: 0 4px 10px rgba(23,59,86,.18); }
+  .stc .sti svg { width: 22px; height: 22px; }
+  .s1 .sti { background: linear-gradient(145deg, #4FB4E6, #2684A8); } .s2 .sti { background: linear-gradient(145deg, #8F86F0, #5E55C9); }
+  .s3 .sti { background: linear-gradient(145deg, #4CC9A0, #2E9A78); } .s4 .sti { background: linear-gradient(145deg, #5AA2F2, #2F6FCB); }
+  .stc small { position: relative; z-index: 1; font-size: 13px; font-weight: 800; color: #3a4d5c; }
+  .stc b { position: relative; z-index: 1; font-size: 30px; line-height: 1.15; letter-spacing: -0.04em; color: #173B56; }
+  .stc em { position: relative; z-index: 1; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: 14px; font-weight: 800; color: #E8794A; background: rgba(255,255,255,.92); padding: 6px 12px; border-radius: 999px !important; box-shadow: 0 3px 10px rgba(23,59,86,.1); }
+  .stc em svg { width: 14px; height: 14px; }
+  .stc em.g { color: #D9534F; }
+  .stc .stp { position: absolute; right: 0; top: 0; bottom: 0; width: 56%; z-index: 0; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 55%); mask-image: linear-gradient(to right, transparent 0%, #000 55%); }
+  .stc .stp img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .stc .stp.plane img { object-position: 45% 40%; }
+  .stc .stp.ap { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'><g fill='none' stroke='%232F6FCB' stroke-opacity='.28' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6 70h88'/><path d='M12 70V52c0-8 10-14 24-14h40c8 0 12 6 12 14v18'/><path d='M70 38V14h12v24M66 14h20'/><path d='M22 52h60'/></g></svg>") no-repeat right 10px bottom 6px / 70% auto; }
   .pfact { margin: 0; font-size: 13px; color: #4a5c6a; }
   .aff { margin: 12px 0 0; font-size: 14px; } .aff a { font-weight: 800; color: #2684A8; text-decoration: none; } .aff small { color: #6b7a86; margin-left: 6px; }
   .rsr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -296,7 +310,7 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
   .apt button { font: inherit; font-size: 14px; font-weight: 700; border: 1px solid var(--edge); background: #fff; color: var(--ink); padding: 7px 14px; cursor: pointer; }
   .apt button.on { background: #173B56; border-color: #173B56; color: #fff; }
   .board[hidden] { display: none; }
-  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rsr { grid-template-columns: minmax(0, 1fr); } .cr { grid-template-columns: 20px 56px minmax(0, 1fr) 54px; } }
+  @media (max-width: 760px) { .stats { grid-template-columns: minmax(0, 1fr); } .stc { padding-left: 66px; } .rsr { grid-template-columns: minmax(0, 1fr); } .cr { grid-template-columns: 20px 56px minmax(0, 1fr) 54px; } }
   .aplink { font-size: 14px; font-weight: 600; margin: -6px 0 14px; }
   .aplink a { color: var(--sea); text-decoration: none; font-weight: 700; }
 </style>

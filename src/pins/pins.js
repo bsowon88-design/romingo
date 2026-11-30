@@ -230,3 +230,5 @@ export async function pinJpg(p) {
     .toBuffer();
 }
 export { ymd as PIN_DAY };
+// 블로그 카드(blogcards.js)에서 재사용
+export { C, T, wrap, clip, textW, flagImg, toPng, fmtMin };

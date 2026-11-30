@@ -42,13 +42,9 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
     <p class="crumb"><a href="/">홈</a> › 나라별</p>
     <h1>나라별 여행 정보</h1>
     <p class="lead">비행시간 · 시차 · 날씨 · 환율 · 여행가이드를 나라별로 한눈에</p>
-    <input id="csearch" class="csearch" type="search" placeholder="나라 이름으로 찾기 (예: 일본, 베트남)" autocomplete="off" aria-label="나라 검색" />
+    <p class="hst"><span><b>{countryCards.length}</b>국가·지역</span><span><b>{guides.length}</b>가이드 도시</span><span><b>{noAlarm}</b>경보 없는 곳</span></p>
+    <label class="csw"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="csearch" class="csearch" type="search" placeholder="나라 이름으로 찾기 (예: 일본, 베트남)" autocomplete="off" aria-label="나라 검색" /></label>
   </PageBanner>
-  <section class="blk cstat">
-    <div><b>{countryCards.length}</b><span>국가·지역</span></div>
-    <div><b>{guides.length}</b><span>여행가이드 도시</span></div>
-    <div><b>{noAlarm}</b><span>외교부 여행경보 없는 곳</span></div>
-  </section>
   <section class="blk myrow" id="myrow" hidden>
     <div id="fav-box" hidden><h2 class="rh">관심 국가 <small>♥ 찜한 나라</small></h2><div class="tbchips" id="fav-list"></div><a class="cmpgo" id="fav-cmp" href="/compare/country/" hidden>찜한 두 나라 비교하기 →</a></div>
     <div id="rec-box" hidden><h2 class="rh">최근 본 국가</h2><div class="tbchips" id="rec-list"></div></div>
@@ -58,18 +54,23 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
       <button type="button" data-rg="all" class="on">전체 <small>{countryCards.length}</small></button>
       {GROUPS.map(([k, l]) => <button type="button" data-rg={k}>{l} <small>{grpCount[k]}</small></button>)}
     </div>
-    <div class="vtog" role="group" aria-label="보기 방식"><button type="button" id="v-card" class="on">카드로 보기</button><button type="button" id="v-list">리스트로 보기</button><button type="button" id="v-map">지도로 보기</button></div>
-    <div class="lvf enf" role="group" aria-label="입국 방식으로 거르기">
-      <span class="gl">입국 (한국 여권)</span>
-      {EN_F.map(([k, l, n], i) => <button type="button" data-en={k} class:list={[{ on: i === 0 }]}>{l} <small>{n}</small></button>)}
+    <div class="vtog" role="group" aria-label="보기 방식"><button type="button" id="v-card" class="on">카드로 보기</button><button type="button" id="v-list">리스트로 보기</button><button type="button" id="v-map">지도로 보기</button></div><button type="button" class="fopen" id="fopen" aria-expanded="false" aria-controls="fopt">입국·경보 필터 <i>▾</i></button>
+    <div class="fopt" id="fopt" hidden>
+      <div class="lvf enf" role="group" aria-label="입국 방식으로 거르기">
+        <span class="gl">입국 (한국 여권)</span>
+        {EN_F.map(([k, l, n], i) => <button type="button" data-en={k} class:list={[{ on: i === 0 }]}>{l} <small>{n}</small></button>)}
+      </div>
+      <div class="lvf" role="group" aria-label="외교부 여행경보 단계로 거르기">
+        <span class="gl">외교부 여행경보</span>
+        {FILTERS.map(([k, l, n, cls], i) => <button type="button" data-lv={k} class:list={[{ on: i === 0 }]}><i class={`dot ${cls}`}></i>{l} <small>{n}</small></button>)}
+      </div>
     </div>
-    <div class="lvf" role="group" aria-label="외교부 여행경보 단계로 거르기">
-      <span class="gl">외교부 여행경보</span>
-      {FILTERS.map(([k, l, n, cls], i) => <button type="button" data-lv={k} class:list={[{ on: i === 0 }]}><i class={`dot ${cls}`}></i>{l} <small>{n}</small></button>)}
-    </div>
-    <p class="muted lvn">국가 내 최고 경보 단계 기준이에요. 일부 지역에만 내려진 경보는 카드에 “일부 지역”으로 표시하니, 국가 페이지에서 해당 지역을 확인하세요. 입국 정보는 한국 일반 여권·관광 목적 기준이고 2026-11-25에 확인한 내용이에요. 규칙은 바뀔 수 있으니 출발 전 공식 안내를 확인하세요. 경보가 없다고 해서 안전을 보장하는 것은 아니에요. 카드의 환율 숫자는 한국은행 기록에서 가장 오래된 날(약 한 달 전)과 최근 값을 비교한 변동률이고, +는 그 통화를 사는 데 필요한 원화가 늘었다는 뜻이에요.</p>
-    <p class="tlinks"><a href="/visa-free/">비자 없이 갈 수 있는 곳</a><a href="/first-trip/">처음 해외여행 가기 좋은 곳</a><a href="/compare/country/">두 나라 비교하기</a></p>
-    {guides.length > 0 && <a class="gall" href="/guide/">도시별 여행가이드 {guides.length}곳 보기 <span>→</span></a>}
+    <nav class="tlinks" aria-label="바로가기">
+      <a href="/visa-free/"><b>비자 없이 갈 수 있는 곳</b><span>무비자 · 사전 허가 정리</span></a>
+      <a href="/first-trip/"><b>처음 해외여행 가기 좋은 곳</b><span>가깝고 입국이 쉬운 곳</span></a>
+      <a href="/compare/country/"><b>두 나라 비교하기</b><span>날씨 · 환율 · 입국</span></a>
+      {guides.length > 0 && <a href="/guide/"><b>도시별 여행가이드 {guides.length}곳</b><span>관광지 · 교통 · 일정</span></a>}
+    </nav>
   </section>
   <section class="blk cmapsec" id="cmapsec" hidden>
     <div class="mtabs" role="tablist" aria-label="지도 범위">
@@ -128,10 +129,15 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
       <div class="grid cgrid">{countryCards.filter((c) => GROUP_OF[c.slug] === key).map((c) => <div class="cw" data-s={c.slug} data-lv={String(lvOf(c))} data-en={enOf(c)}><CountryCard c={c} /><button type="button" class="favc" data-s={c.slug} aria-label={`${c.ko} 찜하기`}>♡</button></div>)}</div>
     </section>
   ))}
+  <section class="blk fnote">
+    <p class="muted lvn">국가 내 최고 경보 단계 기준이에요. 일부 지역에만 내려진 경보는 카드에 “일부 지역”으로 표시하니, 국가 페이지에서 해당 지역을 확인하세요. 입국 정보는 한국 일반 여권·관광 목적 기준이고 2026-11-25에 확인한 내용이에요. 규칙은 바뀔 수 있으니 출발 전 공식 안내를 확인하세요. 경보가 없다고 해서 안전을 보장하는 것은 아니에요. 카드의 환율 숫자는 한국은행 기록에서 가장 오래된 날(약 한 달 전)과 최근 값을 비교한 변동률이고, +는 그 통화를 사는 데 필요한 원화가 늘었다는 뜻이에요.</p>
+  </section>
 </Base>
 
 <script>
   const st = { rg: 'all', lv: 'all', en: 'all' };
+  const fo = document.getElementById('fopen'), fp = document.getElementById('fopt');
+  fo?.addEventListener('click', () => { const o = fp?.hasAttribute('hidden'); if (o) fp?.removeAttribute('hidden'); else fp?.setAttribute('hidden', ''); fo.setAttribute('aria-expanded', String(!!o)); fo.classList.toggle('open', !!o); });
   const qEl = document.getElementById('csearch') as HTMLInputElement | null;
   function apply() {
     const v = (qEl?.value || '').trim().toLowerCase();
@@ -306,6 +312,37 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
   .cgrid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
   .rh { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid #0f2233; font-size: 22px; letter-spacing: -0.02em; }
   .rh small { font-size: 13px; font-weight: 700; color: var(--sub); }
+
+  /* ── 매거진 상단 ── */
+  .hst { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+  .hst span { display: inline-flex; align-items: baseline; gap: 7px; padding: 8px 16px; font-size: 13.5px; font-weight: 700; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.38); border-radius: 999px !important; backdrop-filter: blur(6px); text-shadow: none; }
+  .hst b { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+  .csw { display: flex; align-items: center; gap: 12px; width: min(620px, 92%); margin: 22px auto 0; padding: 0 22px; height: 58px; background: #fff; border-radius: 999px !important; box-shadow: 0 14px 34px rgba(8,20,32,.3); color: #173B56; text-shadow: none; }
+  .csw:focus-within { outline: 3px solid #E8794A; outline-offset: 2px; }
+  .csw svg { flex: none; }
+  :global(main.wrap.panel.blocks) .blk.fbar { border-top: 0 !important; margin-top: 8px; padding: 22px 24px 24px; background: #fff !important; border-radius: 20px !important; box-shadow: 0 10px 34px rgba(15,34,51,.12); border: 1px solid #e5edf3 !important; position: relative; }
+  :global(main.wrap.panel.blocks) .blk.cmapsec, :global(main.wrap.panel.blocks) .blk.fnote, :global(main.wrap.panel.blocks) .blk.myrow { border-top: 0 !important; }
+  .fbar .rchips { margin-bottom: 14px; }
+  .fbar .vtog { margin: 0 12px 12px 0; vertical-align: middle; }
+  .fopen { font: inherit; font-size: 13.5px; font-weight: 700; padding: 8px 15px; margin: 0 0 12px; background: #fff; border: 1px solid var(--edge); border-radius: 999px !important; cursor: pointer; color: #173B56; vertical-align: middle; }
+  .fopen:hover, .fopen.open { border-color: #2684A8; color: #2684A8; }
+  .fopen i { font-style: normal; font-size: 11px; margin-left: 2px; }
+  .fopt { padding: 14px 0 6px; margin-bottom: 8px; border-top: 1px dashed #dfe7ec; display: grid; gap: 10px; }
+  .fopt[hidden] { display: none; }
+  .tlinks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 6px 0 0; }
+  .tlinks a { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; background: #F4F9FC; border: 1px solid #e1edf3 !important; border-radius: 14px !important; color: #173B56; text-decoration: none; position: relative; transition: transform .15s, box-shadow .15s; }
+  .tlinks a::after { content: '→'; position: absolute; right: 14px; top: 13px; color: #E8794A; font-weight: 800; }
+  .tlinks a:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,34,51,.1); }
+  .tlinks b { font-size: 15px; letter-spacing: -.02em; padding-right: 20px; }
+  .tlinks span { font-size: 12.5px; color: var(--sub); font-weight: 600; }
+  @media (max-width: 900px) { .tlinks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .hst { gap: 6px; margin-top: 16px; } .hst span { padding: 6px 11px; font-size: 12px; } .hst b { font-size: 16px; }
+    .csw { height: 50px; margin-top: 16px; padding: 0 16px; }
+    :global(main.wrap.panel.blocks) .blk.fbar { margin-top: 28px; padding: 16px 14px 16px; border-radius: 18px !important; }
+    .tlinks { gap: 8px; } .tlinks a { padding: 12px 12px; } .tlinks b { font-size: 13.5px; padding-right: 14px; } .tlinks a::after { right: 10px; top: 11px; }
+  }
+  /* 사진 띠를 키우고 아래를 하얗게 지우지 않음(이 페이지만) */
   .cstat { display: flex; justify-content: center; gap: 0; margin-bottom: 18px; }
   .cstat div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 34px; border-left: 1px solid #dfe7ec; }
   .cstat div:first-child { border-left: 0; }
@@ -331,6 +368,11 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
 
 <style is:global>
   .cw.sh, .rsec.sh { display: none; }
-  .csearch { display: block; width: min(560px, 90%); margin: 22px auto 0; padding: 15px 18px; font: inherit; font-size: 17px; font-weight: 600; border: 0; border-bottom: 3px solid #0f2233; background: rgba(255,255,255,.85); color: #0f2233; outline: none; }
+  .csearch { flex: 1; min-width: 0; padding: 0; font: inherit; font-size: 17px; font-weight: 600; border: 0 !important; background: transparent !important; color: #0f2233; outline: none; box-shadow: none; }
+  body::before { height: 540px !important; background: linear-gradient(to bottom, rgba(8,20,32,.5) 0%, rgba(8,20,32,.34) 55%, rgba(8,20,32,.5) 100%), #1b2f3f var(--bandimg) center / cover no-repeat !important; }
+  @media (max-width: 760px) { body::before { height: 450px !important; } }
+  .pbn .lead { word-break: keep-all; }
+  .pbn h1 { font-size: 60px !important; } .pbn { padding-top: 64px !important; }
+  @media (max-width: 760px) { .pbn h1 { font-size: 34px !important; } .pbn { padding-top: 40px !important; } }
   .csearch::placeholder { color: #5b6f7e; font-weight: 500; }
 </style>

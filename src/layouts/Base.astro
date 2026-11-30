@@ -719,7 +719,7 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
 
   /* ══ v3 — CN Traveller 구조: 맨 위 하늘 띠 + 흰 종이 · 가는 선 · 큰 제목 ══ */
   body { background: #fff; position: relative; }
-  body::before { position: absolute; left: 0; right: 0; top: 0; bottom: auto; height: 360px; background: linear-gradient(to bottom, rgba(255,255,255,0) 78%, #fff 100%), #cdeefb var(--bandimg, url('/bg/sky-pc.webp')) center top / cover no-repeat; }
+  body::before { position: absolute; left: 0; right: 0; top: 0; bottom: auto; height: 360px; background: linear-gradient(to bottom, rgba(255,255,255,0) 94%, #fff 100%), #cdeefb var(--bandimg, url('/bg/sky-pc.webp')) center top / cover no-repeat; }
   body.home::before { height: 760px; }
   /* 찜 버튼 · 찜/최근 본 목록 */
   .favbtn { position: absolute; top: 14px; right: 14px; z-index: 3; border: 1px solid rgba(255,255,255,.7); background: rgba(8,20,32,.45); color: #fff; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 999px !important; cursor: pointer; }
@@ -730,8 +730,8 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   .tbempty { margin: 0; font-size: 13.5px; color: var(--sub); }
 
   /* 사진 띠(p- 사진): 위에 어두운 막을 깔고 글자는 흰색 */
-  body.bdark::before { background: linear-gradient(to bottom, rgba(8,20,32,.42) 0%, rgba(8,20,32,.34) 55%, rgba(255,255,255,0) 80%, #fff 100%), #1b2f3f var(--bandimg) center / cover no-repeat; }
-  @media (max-width: 760px) { body.bdark::before { background: linear-gradient(to bottom, rgba(8,20,32,.42) 0%, rgba(8,20,32,.34) 50%, rgba(255,255,255,0) 72%, #fff 100%), #1b2f3f var(--bandimg) center / cover no-repeat; } }
+  body.bdark::before { background: linear-gradient(to bottom, rgba(8,20,32,.42) 0%, rgba(8,20,32,.3) 60%, rgba(8,20,32,.18) 94%, #fff 100%), #1b2f3f var(--bandimg) center / cover no-repeat; }
+  @media (max-width: 760px) { body.bdark::before { background: linear-gradient(to bottom, rgba(8,20,32,.42) 0%, rgba(8,20,32,.3) 55%, rgba(8,20,32,.18) 94%, #fff 100%), #1b2f3f var(--bandimg) center / cover no-repeat; } }
   body.bdark .pbn .pbn-in .crumb, body.bdark .pbn .pbn-in .crumb a { color: rgba(255,255,255,.92) !important; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
   body.bdark .pbn .pbn-in h1 { color: #fff !important; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
   body.bdark .pbn .pbn-in .lead, body.bdark .pbn .pbn-in .lead b, body.bdark .pbn .pbn-in p { color: #fff !important; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
@@ -746,7 +746,7 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   body.bdark main.wrap > h1, body.bdark .phead h1 { color: #fff !important; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
   body.bdark main.wrap > .lead, body.bdark .phead .lead, body.bdark .phead p { color: #fff !important; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
   @media (max-width: 760px) {
-    body::before { height: 300px; background: linear-gradient(to bottom, rgba(255,255,255,0) 55%, #fff 100%), #cdeefb var(--bandimg, url('/bg/sky-m.webp')) center top / cover no-repeat; }
+    body::before { height: 300px; background: linear-gradient(to bottom, rgba(255,255,255,0) 92%, #fff 100%), #cdeefb var(--bandimg, url('/bg/sky-m.webp')) center top / cover no-repeat; }
     body.home::before { height: 640px; }
   }
   /* 홈 맨 위 큰 사진(겨울) — 사진 파일이 있을 때만 켜짐 */

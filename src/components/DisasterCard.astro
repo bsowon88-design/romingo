@@ -5,9 +5,18 @@ import { TYPE_KO, TYPE_ICON, LEVEL_KO } from '../data/normalize.js';
 import { kstDate } from '../data/place.js';
 import { bySlug } from '../data/countries.js';
 const { d } = Astro.props;
+const IMP = { low: '낮음', medium: '보통', high: '높음' };
+const KIND = { 'agricultural drought': '농업 가뭄', drought: '가뭄', flood: '홍수', earthquake: '지진' };
+const sevKo = (() => {
+  const t = d.sev || '';
+  if (/[가-힣]/.test(t)) return t;
+  const m = t.match(/^(low|medium|high) impact for ([a-z ]+?) in ([\d.]+) km2$/i);
+  if (m && KIND[m[2].toLowerCase()]) return `영향 ${IMP[m[1].toLowerCase()]} · ${KIND[m[2].toLowerCase()]} · 면적 약 ${Number(m[3]).toLocaleString('ko-KR')}㎢`;
+  return '';
+})();
 const cs = d.countries.map((s) => bySlug[s]).filter(Boolean);
 ---
-<article class="card dcard">
+<article class={`card dcard lv-${String(d.level || '').toLowerCase()}`} data-type={d.type}>
   <div class="dtop">
     <span class="dicon">{TYPE_ICON[d.type] || '⚠️'}</span>
     <span class={`badge b-${d.level}`}>{LEVEL_KO[d.level] || d.level}</span>
@@ -15,7 +24,7 @@ const cs = d.countries.map((s) => bySlug[s]).filter(Boolean);
   </div>
   <h3>{cs.length ? cs.map((c) => c.ko).join('·') : d.country} {TYPE_KO[d.type] || ''}{d.name && !/^(earthquake|flood|drought|forest fires?) in /i.test(d.name) ? ` (${d.name})` : ''}</h3>
   <p class="muted">{kstDate(d.from)}{d.to && d.to - d.from > 864e5 ? ` ~ ${kstDate(d.to)}` : ''}</p>
-  {d.sev && <p class="sev">{d.sev}</p>}
+  {sevKo && <p class="sev">{sevKo}</p>}
   <p class="dlinks">
     {cs.map((c) => <a href={`/country/${c.slug}/`}><Flag iso={flagOf(c)} /> {c.ko} 안전 정보</a>)}
     <a href={d.report} target="_blank" rel="noopener">GDACS 원문 ↗</a>
@@ -23,7 +32,11 @@ const cs = d.countries.map((s) => bySlug[s]).filter(Boolean);
 </article>
 
 <style>
-  .dcard { display: flex; flex-direction: column; gap: 4px; }
+  .dcard { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 18px 18px 16px 22px; background: linear-gradient(135deg, #fff, #F3F9FD); border: 1px solid #cfe3ee; border-radius: 16px !important; box-shadow: 0 5px 14px rgba(23,59,86,.06); overflow: hidden; }
+  .dcard::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: #2684A8; }
+  .dcard.lv-red::before { background: #D4472B; }
+  .dcard.lv-orange::before { background: #E8794A; }
+  .dicon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px !important; background: #E4F1FA; }
   .dtop { display: flex; align-items: center; gap: 6px; }
   .dicon { font-size: 20px; }
   .dtype { font-size: 13px; color: var(--sub); font-weight: 600; }

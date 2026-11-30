@@ -29,6 +29,16 @@ const se = seoulM(m);
 const diff = se ? Math.round((d.hi + d.lo) / 2 - (se.hi + se.lo) / 2) : null;
 const prev = m === 1 ? 12 : m - 1;
 const next = m === 12 ? 1 : m + 1;
+const CW = 640, CH = 220, PL = 34, PR = 12, PT = 16, PB = 28;
+const his = cl.m.map((x) => x.hi), los = cl.m.map((x) => x.lo), rains = cl.m.map((x) => x.rain);
+const tmax = Math.ceil(Math.max(...his) / 5) * 5, tmin = Math.floor(Math.min(...los) / 5) * 5 - 0;
+const rmax = Math.max(60, Math.ceil(Math.max(...rains) / 100) * 100);
+const bw = (CW - PL - PR) / 12;
+const xAt = (i) => PL + bw * i + bw / 2;
+const yT = (t) => PT + (CH - PT - PB) * (1 - (t - tmin) / (tmax - tmin || 1));
+const yR = (r) => PT + (CH - PT - PB) * (1 - r / rmax);
+const line = (arr) => arr.map((v, i) => `${i ? 'L' : 'M'}${xAt(i).toFixed(1)} ${yT(v).toFixed(1)}`).join(' ');
+const ticks = [tmin, (tmin + tmax) / 2, tmax];
 const g = guideByCity[city.slug];
 const spots = (g?.spots || []).slice(0, 4);
 const sameCountry = CITIES.filter((x) => x.country === city.country && x.slug !== city.slug && HAS_CLIMATE(x.slug));
@@ -56,6 +66,20 @@ const desc = `${city.ko} ${m}월 평균 최고 ${t1(d.hi)}, 최저 ${t1(d.lo)}, 
     <div class="tile"><span class="tl">한 달 강수량</span><b>{d.rain}mm</b><small>1mm 이상 비 온 날 약 {d.rdays}일</small></div>
     <div class="tile"><span class="tl">평균 습도</span><b>{d.hum}%</b></div>
   </div>
+
+  <section class="wchart">
+    <h2>{city.ko} 12개월 기온·강수량</h2>
+    <svg viewBox={`0 0 ${CW} ${CH}`} role="img" aria-label={`${city.ko} 월별 평균 최고·최저 기온과 강수량`}>
+      {ticks.map((t) => <g><line x1={PL} x2={CW - PR} y1={yT(t)} y2={yT(t)} stroke="#dbe8f0" stroke-width="1" /><text x={PL - 6} y={yT(t) + 4} text-anchor="end" font-size="11" fill="#6a8394">{Math.round(t)}°</text></g>)}
+      {rains.map((r, i) => <rect x={xAt(i) - bw * 0.3} y={yR(r)} width={bw * 0.6} height={CH - PB - yR(r)} fill={i + 1 === m ? '#7FB8D3' : '#CFE3EE'} />)}
+      <path d={line(his)} fill="none" stroke="#E8794A" stroke-width="2.5" stroke-linejoin="round" />
+      <path d={line(los)} fill="none" stroke="#2684A8" stroke-width="2.5" stroke-linejoin="round" />
+      <circle cx={xAt(m - 1)} cy={yT(his[m - 1])} r="5" fill="#E8794A" stroke="#fff" stroke-width="2" />
+      <circle cx={xAt(m - 1)} cy={yT(los[m - 1])} r="5" fill="#2684A8" stroke="#fff" stroke-width="2" />
+      {MONTHS.map((x, i) => <text x={xAt(i)} y={CH - 8} text-anchor="middle" font-size="11" font-weight={x === m ? '800' : '500'} fill={x === m ? '#173B56' : '#6a8394'}>{x}월</text>)}
+    </svg>
+    <p class="wleg"><i style="background:#E8794A"></i>평균 최고 기온 <i style="background:#2684A8"></i>평균 최저 기온 <i style="background:#CFE3EE;border-radius:2px"></i>강수량(막대, 최대 {rmax}mm 기준)</p>
+  </section>
 
   {diff !== null && (
     <p class="note cmp">🇰🇷 같은 {m}월 서울(평균 {t1(se.lo)} ~ {t1(se.hi)})보다 <b>{diff === 0 ? '비슷해요' : `${Math.abs(diff)}도 ${diff > 0 ? '따뜻해요' : '추워요'}`}</b></p>
@@ -139,6 +163,11 @@ const desc = `${city.ko} ${m}월 평균 최고 ${t1(d.hi)}, 최저 ${t1(d.lo)}, 
   .pn { display: flex; justify-content: space-between; margin-top: 14px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chips a { text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; font-weight: 600; font-size: 14px; }
+  .wchart { margin-top: 20px; padding: 18px 18px 12px; background: #fff; border: 1px solid #cfe3ee; border-radius: 18px !important; box-shadow: 0 5px 16px rgba(23,59,86,.06); }
+  .wchart h2 { margin: 0 0 8px; font-size: 18px; }
+  .wchart svg { width: 100%; height: auto; display: block; }
+  .wleg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 8px 0 0; font-size: 12.5px; color: #4b6678; }
+  .wleg i { display: inline-block; width: 12px; height: 12px; border-radius: 50% !important; margin-right: -6px; }
   .gprev { margin-top: 24px; }
   .gph { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
   .gph h2 { margin: 0; }

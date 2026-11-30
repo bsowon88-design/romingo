@@ -2,9 +2,11 @@
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
 import DisasterCard from '../components/DisasterCard.astro';
+import { TYPE_KO, TYPE_ICON } from '../data/normalize.js';
 import { disasters, activeDisastersAll as activeDisasters } from '../data/load.js';
 const activeIds = new Set(activeDisasters.map((d) => d.id));
 const past = disasters.filter((d) => !activeIds.has(d.id)).slice(0, 60);
+const types = [...new Set([...activeDisasters, ...past].map((d) => d.type))].filter(Boolean);
 ---
 <Base band="k:country:switzerland" title="전세계 재난 경보 - 태풍·홍수·화산·지진" desc="국제 재난경보(GDACS)의 주의·위험 단계 태풍, 홍수, 화산, 지진, 산불 경보를 한국어로 정리했어요.">
   <PageBanner name="top">
@@ -12,6 +14,13 @@ const past = disasters.filter((d) => !activeIds.has(d.id)).slice(0, 60);
     <h1>전세계 재난 경보</h1>
     <p class="lead">국제 재난경보(GDACS) <b>주의</b>(주황)·<b>위험</b>(빨강) 단계 재난 경보</p>
   </PageBanner>
+
+  {types.length > 1 && (
+    <div class="dchips" id="dchips" role="group" aria-label="재난 종류">
+      <button type="button" class="on" data-t="">전체</button>
+      {types.map((t) => <button type="button" data-t={t}>{TYPE_ICON[t] || ''} {TYPE_KO[t] || t}</button>)}
+    </div>
+  )}
 
   <h2>지금·최근 7일</h2>
   {activeDisasters.length ? <div class="grid">{activeDisasters.map((d) => <DisasterCard d={d} />)}</div>
@@ -21,3 +30,19 @@ const past = disasters.filter((d) => !activeIds.has(d.id)).slice(0, 60);
   {past.length ? <div class="grid">{past.map((d) => <DisasterCard d={d} />)}</div>
     : <p class="card empty">아직 기록이 없어요. 곧 자동으로 채워져요.</p>}
 </Base>
+
+<script>
+  const box = document.getElementById('dchips');
+  if (box) box.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+    box.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    const t = b.dataset.t || '';
+    document.querySelectorAll<HTMLElement>('.dcard').forEach((c) => { c.style.display = !t || c.dataset.type === t ? '' : 'none'; });
+  });
+</script>
+
+<style is:global>
+  .dchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 54px 0 6px; position: relative; z-index: 1; }
+  .dchips button { padding: 9px 16px; border: 1px solid #cfe3ee; background: #fff; color: #173B56; font-size: 14px; font-weight: 700; border-radius: 999px !important; cursor: pointer; font-family: inherit; }
+  .dchips button.on { background: #173B56; border-color: #173B56; color: #fff; }
+</style>

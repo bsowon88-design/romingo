@@ -310,7 +310,7 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
   .apt button { font: inherit; font-size: 14px; font-weight: 700; border: 1px solid var(--edge); background: #fff; color: var(--ink); padding: 7px 14px; cursor: pointer; }
   .apt button.on { background: #173B56; border-color: #173B56; color: #fff; }
   .board[hidden] { display: none; }
-  @media (max-width: 760px) { .stats { grid-template-columns: minmax(0, 1fr); } .stc { padding-left: 66px; } .rsr { grid-template-columns: minmax(0, 1fr); } .cr { grid-template-columns: 20px 56px minmax(0, 1fr) 54px; } }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .stc { padding: 58px 12px 12px 14px; min-height: 0; justify-content: flex-start; } .stc b { font-size: 24px; } .stc em { font-size: 13px; padding: 4px 10px; } .stc .stp { width: 60%; opacity: .55; } .rsr { grid-template-columns: minmax(0, 1fr); } .cr { grid-template-columns: 20px 56px minmax(0, 1fr) 54px; } }
   .aplink { font-size: 14px; font-weight: 600; margin: -6px 0 14px; }
   .aplink a { color: var(--sea); text-decoration: none; font-weight: 700; }
 </style>

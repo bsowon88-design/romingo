@@ -13,35 +13,87 @@ export function getStaticPaths() {
 const city = cityBySlug[Astro.params.city];
 const co = bySlug[city.country];
 const list = ytOf(city.slug);
-const sibs = CITIES.filter((x) => x.country === city.country && x.slug !== city.slug && ytOf(x.slug).length);
+const sibs = CITIES.filter((x) => x.country === city.country && x.slug !== city.slug && ytOf(x.slug).length).map((x) => ({ x, v: ytOf(x.slug)[0] }));
+const chN = new Set(list.map((v) => v.ch)).size;
 ---
 <Base title={`${city.ko} 여행 브이로그 - 한국 유튜버 여행 영상 모음`} desc={`${city.ko} 여행 가기 전에 보면 좋은 한국 여행 유튜버 영상 ${list.length}개. ${list.slice(0, 3).map((v) => v.ch).join(', ')} 등의 최신 ${city.ko} 여행 영상을 모았어요.`}>
-  <p class="crumb"><a href="/">홈</a> › <a href="/videos/">여행 영상</a> › {city.ko}</p>
-  <h1><Flag iso={flagOf(co)} size={28} /> {city.ko} 여행 영상</h1>
-  <p class="lead">한국 여행 유튜버의 {city.ko} 여행 영상. 누르면 이 화면에서 바로 재생돼요.</p>
+  <div class="vcp">
+  <section class="vhead">
+    <p class="crumb"><a href="/">홈</a> › <a href="/videos/">여행 영상</a> › {city.ko}</p>
+    <h1><Flag iso={flagOf(co)} size={28} /> {city.ko} 여행 영상</h1>
+    <p class="lead">한국 여행 유튜버의 {city.ko} 여행 영상. 누르면 이 화면에서 바로 재생돼요.</p>
+    <div class="vpills">
+      <span>🎬 영상 <b>{list.length}</b>개</span>
+      <span>📺 채널 <b>{chN}</b>곳</span>
+      <span>🔄 일주일마다 업데이트</span>
+    </div>
+  </section>
 
   <YtCards list={list} />
 
   <div class="more">
-    {guideByCity[city.slug] && <a class="mb" href={`/guide/${city.slug}/`}>{city.ko} 여행가이드 보기 →</a>}
-    <a class="mb" href={`/country/${co.slug}/`}>{co.ko} 안전·환율·입국 정보 →</a>
+    {guideByCity[city.slug] && (
+      <a class="mb" href={`/guide/${city.slug}/`}>
+        <span class="mi" aria-hidden="true">🧭</span>
+        <span><b>{city.ko} 여행가이드</b><small>볼거리·교통·숙소 지역·주의사항</small></span>
+        <em aria-hidden="true">→</em>
+      </a>
+    )}
+    <a class="mb" href={`/country/${co.slug}/`}>
+      <span class="mi" aria-hidden="true">🛂</span>
+      <span><b>{co.ko} 안전·환율·입국</b><small>여행경보·환율·입국 조건</small></span>
+      <em aria-hidden="true">→</em>
+    </a>
   </div>
 
   {sibs.length > 0 && (
     <>
       <h2>{co.ko}의 다른 도시 영상</h2>
-      <div class="chips">{sibs.map((x) => <a href={`/videos/${x.slug}/`}>{x.ko}</a>)}</div>
+      <div class="sibs">
+        {sibs.map(({ x, v }) => (
+          <a href={`/videos/${x.slug}/`}>
+            <span class="sc"><img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" loading="lazy" width="160" height="90" /></span>
+            <b>{x.ko}</b>
+          </a>
+        ))}
+      </div>
     </>
   )}
-  <p class="muted note">유튜브에서 찾은 한국어 여행 영상 중 조회수가 높은 영상을 일주일마다 업데이트해요. 영상의 저작권은 만든 유튜버에게 있어요. <a href="/videos/">다른 도시 영상 보기</a></p>
+  <aside class="vsrc"><span class="mi" aria-hidden="true">ℹ️</span><p>유튜브에서 찾은 한국어 여행 영상 중 조회수가 높은 영상을 일주일마다 업데이트해요. 영상의 저작권은 만든 유튜버에게 있어요. <a href="/videos/">다른 도시 영상 보기 →</a></p></aside>
+  </div>
 </Base>
 
 <style>
-  h1 { display: flex; align-items: center; gap: 10px; }
-  .lead { margin-bottom: 20px; }
-  .more { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
-  .mb { text-decoration: none; font-weight: 700; color: var(--sea); background: #f2f6f9; border: 1px solid #d9e1e6; border-radius: 12px; padding: 12px 16px; }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-  .chips a { text-decoration: none; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
-  .note { margin-top: 26px; font-size: 13px; }
+  .vcp { --sky: #F3F9FD; --skyl: #cfe3ee; --navy: #173B56; }
+  .vhead { margin: 18px 0 22px; padding: 26px 28px; background: linear-gradient(135deg, #fff 30%, var(--sky)); border: 1px solid var(--skyl); border-radius: 22px !important; box-shadow: 0 8px 22px rgba(23,59,86,.06); }
+  .vhead .crumb { margin: 0 0 8px; }
+  .vhead h1 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
+  .vhead .lead { margin: 0; }
+  .vpills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .vpills span { font-size: 13.5px; font-weight: 600; color: var(--navy); background: #E4F1FA; padding: 6px 13px; border-radius: 999px !important; }
+  .vpills b { font-weight: 800; }
+  .mi { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px !important; background: #E4F1FA; font-size: 19px; flex: none; }
+  .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 28px; }
+  .mb { display: flex; align-items: center; gap: 14px; padding: 16px 18px; text-decoration: none; color: inherit; background: linear-gradient(135deg, #fff, var(--sky)); border: 1px solid var(--skyl); border-radius: 16px !important; box-shadow: 0 5px 14px rgba(23,59,86,.05); transition: transform .15s, box-shadow .15s; }
+  .mb:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(23,59,86,.1); }
+  .mb > span:nth-child(2) { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+  .mb b { font-size: 15.5px; color: var(--ink); }
+  .mb small { font-size: 12.5px; color: var(--sub); }
+  .mb em { font-style: normal; font-weight: 800; color: var(--sea); }
+  .sibs { display: flex; flex-wrap: wrap; gap: 18px 16px; }
+  .sibs a { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 86px; text-decoration: none; color: var(--ink); }
+  .sc { width: 74px; height: 74px; border-radius: 50% !important; overflow: hidden; background: #0f2233; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--skyl), 0 6px 14px rgba(23,59,86,.12); transition: transform .15s; }
+  .sc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sibs a:hover .sc { transform: scale(1.06); }
+  .sibs b { font-size: 13.5px; text-align: center; }
+  .vsrc { display: flex; gap: 14px; align-items: center; margin: 32px 0 8px; padding: 14px 18px; background: linear-gradient(135deg, #fff, var(--sky)); border: 1px solid var(--skyl); border-radius: 16px !important; }
+  .vsrc p { margin: 0; font-size: 13px; color: var(--sub); line-height: 1.6; }
+  .vsrc a { color: var(--sea); font-weight: 700; text-decoration: none; white-space: nowrap; }
+  @media (max-width: 760px) {
+    .vhead { padding: 18px 16px; margin-top: 10px; border-radius: 18px !important; }
+    .vpills span { font-size: 12.5px; padding: 5px 11px; }
+    .sibs { flex-wrap: nowrap; overflow-x: auto; gap: 12px; padding-bottom: 4px; scrollbar-width: none; }
+    .sibs a { flex: none; width: 76px; }
+    .sc { width: 64px; height: 64px; }
+  }
 </style>

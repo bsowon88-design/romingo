@@ -114,7 +114,6 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   <header class="top">
     <div class="wrap top-in">
       <a href="/" class="logo"><img class="logo-img" src="/favicon-48.png" srcset="/favicon-48.png 1x, /logo-96.png 2x" width="32" height="32" alt="트립베리 홈" /><span class="logo-txt">트립베리</span><small>여행 정보</small></a>
-      {path !== '/' && <button type="button" class="spill" id="sopen2"><Icon name="search" size={18} /><span>나라·도시·국내 여행지 검색</span></button>}
       <nav id="gnav" class="gnav" aria-label="주 메뉴">
         {groups.map(([label, href, items]) => (
           <div class="ng">
@@ -138,7 +137,6 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
         ))}
       </nav>
       <div class="tact">
-        {path !== '/' && <button class="ibtn" id="sopen" aria-label="검색"><Icon name="search" size={20} /></button>}
         <button class="ibtn" id="favopen" aria-label="찜한 곳·최근 본 곳" aria-expanded="false"><Icon name="heart" size={20} /></button>
         <a class:list={['sbtn', 'mytrip', { on: path.startsWith('/my/') }]} href="/my/" aria-label="나의 여행"><Icon name="luggage" size={18} /><span>나의 여행</span></a>
         <button class="sbtn" id="share" aria-label="공유하기"><Icon name="share" size={18} /><span>공유하기</span></button>

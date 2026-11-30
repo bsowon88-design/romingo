@@ -490,12 +490,17 @@ const QUICK = [
   /* 핵심 기능 3칸: 은은한 색 + 선 아이콘 */
   .core::before { background: transparent !important; }
   .core { gap: 18px !important; padding: 8px 0 0 !important; margin-top: 40px !important; }
-  .core a.ct { border: 0 !important; border-radius: 8px !important; padding: 24px 22px !important; align-items: flex-start; flex-direction: column; gap: 18px; }
-  .core .c1 { background: #EAF4F9; } .core .c2 { background: #FDF1E9; } .core .c3 { background: #E9F5F1; }
-  .core svg { width: 34px; height: 34px; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .core .c1 svg { stroke: #2684A8; } .core .c2 svg { stroke: #E8794A; } .core .c3 svg { stroke: #1F8A70; }
-  .core a.ct b { font-size: 20px; color: #173B56; }
-  @media (max-width: 1023px) { .core a.ct { padding: 18px 18px !important; flex-direction: row; align-items: center; } .core a.ct:nth-of-type(n) { border-top: 0 !important; } }
+  .core a.ct { display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; row-gap: 12px; align-items: center; border: 1px solid #d3e6f3 !important; border-radius: 18px !important; padding: 22px 24px !important; box-shadow: 0 8px 22px rgba(23,59,86,.08); background-repeat: no-repeat; background-position: right bottom; background-size: 40% 72%; }
+  .core .ctx { display: contents; }
+  .core .c1 { background-color: #EAF4FB; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 L60 40 L90 70 L130 20 L200 100Z' fill='%23BADBF2' fill-opacity='.45'/%3E%3C/svg%3E"); border-color: #cfe4f3 !important; }
+  .core .c2 { background-color: #FDF1E9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Ccircle cx='150' cy='62' r='22' fill='%23F7B58F' fill-opacity='.7'/%3E%3Cpath d='M0 78 Q25 70 50 78 T100 78 T150 78 T200 78 V100 H0Z' fill='%23F4A57C' fill-opacity='.4'/%3E%3C/svg%3E"); border-color: #f6dccb !important; }
+  .core .c3 { background-color: #E9F5F1; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M120 90 V30 L150 42 L180 30 V90 L150 78Z M150 42 V78' fill='%23BFE6D8' fill-opacity='.55' stroke='%2395D2BC' stroke-width='1.5'/%3E%3C/svg%3E"); border-color: #cde8df !important; }
+  .core svg { width: 48px; height: 48px; padding: 12px; border-radius: 14px !important; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; box-shadow: 0 4px 10px rgba(23,59,86,.15); }
+  .core .c1 svg { background: linear-gradient(135deg, #3BA0CF, #2684A8); } .core .c2 svg { background: linear-gradient(135deg, #F29A6C, #E8794A); } .core .c3 svg { background: linear-gradient(135deg, #3FAE91, #1F8A70); }
+  .core a.ct b { font-size: 21px; font-weight: 800; color: #173B56; letter-spacing: -0.04em; }
+  .core a.ct small { grid-column: 1 / -1; font-size: 14.5px; color: #3f5a6c; position: relative; }
+  .core a.ct:hover { box-shadow: 0 12px 26px rgba(23,59,86,.15); }
+  .core a.ct:hover b { text-decoration: none; }
   /* 안전 정보: 진한 네이비 칸 */
   .sbox { background: #173B56 !important; border: 0 !important; border-radius: 8px !important; padding: 24px !important; color: #fff; }
   .sbox p, .sbox b, .sbox .muted { color: #fff !important; }

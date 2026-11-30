@@ -286,6 +286,32 @@ const quick = ['danang', 'osaka', 'tokyo', 'bangkok', 'cebu', 'taipei'];
     if (c.g) links.append(link(`/guide/${t.city}/`, '여행가이드'));
     links.append(link(`/weather/${t.city}/`, '날씨'), link(`/country/${c.cs}/`, `${c.co} 안전 정보`), link(`/compare/?a=${t.city}`, '비교'));
 
+    // 출발 전 최종 점검 (출발 14일 전부터)
+    const left = dnum(t.from) - dnum(today());
+    if (left >= 0 && left <= 14) {
+      const fin = el('div', 'tfinal');
+      fin.append(el('b', '', `출발 전 최종 점검 · D-${left}`));
+      const KEY = `tb-final-${t.id}`;
+      let done: Record<string, boolean> = {};
+      try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+      const items: [string, string, string][] = [
+        ['visa', '입국·비자 조건 다시 보기', c.g ? `/guide/${t.city}/#facts` : `/country/${c.cs}/`],
+        ['alarm', '여행경보·안전 현황', `/country/${c.cs}/`],
+        ['wx', '여행 기간 날씨와 옷차림', `/weather/${t.city}/`],
+        ['fx', '환율 확인', '/rates/'],
+        ['pack', '짐 싸기 체크리스트', '/checklist/'],
+      ];
+      for (const [k, txt, href] of items) {
+        const row = el('label', 'frow');
+        const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!done[k];
+        cb.addEventListener('change', () => { done[k] = cb.checked; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} });
+        const a = document.createElement('a'); a.href = href; a.textContent = txt;
+        row.append(cb, a); fin.append(row);
+      }
+      fin.append(el('small', '', '입국 규정과 항공편은 출발 직전에 바뀔 수 있어요. 공식 안내를 마지막으로 확인하세요.'));
+      box.append(fin);
+    }
+
     box.insertBefore(head, box.firstChild);
     box.insertBefore(tiles, head.nextSibling);
     box.append(links);
@@ -321,6 +347,11 @@ const quick = ['danang', 'osaka', 'tokyo', 'bangkok', 'cebu', 'taipei'];
   .trips :global(.dday.now) { background: #1d9a5b; }
   .trips :global(.dday.past) { background: #b9aba2; }
   .trips :global(.tdel) { font: inherit; font-size: 12.5px; color: var(--sub); background: none; border: 0; cursor: pointer; padding: 4px; }
+  .trips :global(.tfinal) { margin-top: 12px; padding: 14px 16px; background: #FFF4EC; border: 1px solid #f6d9c6; display: grid; gap: 8px; }
+  .trips :global(.tfinal b) { color: #173B56; font-size: 14.5px; }
+  .trips :global(.tfinal .frow) { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .trips :global(.tfinal .frow a) { color: #173B56; text-decoration: none; font-weight: 600; }
+  .trips :global(.tfinal small) { color: var(--sub); font-size: 12.5px; }
   .trips :global(.ttiles) { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
   .trips :global(.tile) { display: flex; flex-direction: column; gap: 4px; background: #f2f6f9; border: 1px solid #d9e1e6; border-radius: 12px; padding: 11px 12px; text-decoration: none; color: inherit; min-width: 0; }
   .trips :global(a.tile:hover) { border-color: var(--coral); }

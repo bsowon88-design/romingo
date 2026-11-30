@@ -79,6 +79,7 @@ const featList = FEAT.map((c) => rateList.find((r) => r.cur === c));
               </button>
             ))}
           </div>
+          <p class="fnote">출처: 한국은행 매매기준율{date && ` · ${date} 기준`}. ▲▼는 최근 약 한 달 전 같은 통화 값과 비교한 변동률이고, 지금이 환전하기 좋은 때인지는 알려주지 않아요.</p>
         </section>
       </div>
 
@@ -230,6 +231,7 @@ const featList = FEAT.map((c) => rateList.find((r) => r.cur === c));
   .qamt button.on { background: #17364C; color: #fff; border-color: #17364C; }
   .rev { padding-top: 14px; border-top: 1px solid #E5EDF3; }
   .res2 { flex: 1; font-size: 19px; font-weight: 800; color: #1F8A70; margin: 0 0 12px; }
+  .fnote { margin: 10px 2px 0; font-size: 12.5px; color: var(--sub); }
   .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .fc { text-align: left; font: inherit; display: flex; flex-direction: column; gap: 6px; padding: 16px; background: #fff; border: 1px solid #E5EDF3; border-radius: 8px !important; cursor: pointer; color: #17364C; }
   .fc:hover { border-color: #2684A8; }

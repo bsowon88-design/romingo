@@ -785,9 +785,17 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   body.bdark .pbn .fsearch:not(.left) { display: block; width: min(620px, 92%); height: 58px; margin: 24px auto 0; padding: 0 26px; border: 0 !important; border-radius: 999px !important; background: #fff; box-shadow: 0 14px 34px rgba(8,20,32,.3); font-size: 17px; }
   body.bdark .pbn .fsearch:not(.left):focus { outline: 3px solid #E8794A; outline-offset: 2px; }
   @media (max-width: 760px) {
-    body.bdark:has(.pbn)::before { height: 400px; }
-    body.bdark .pbn .fsearch:not(.left) { height: 50px; margin-top: 16px; padding: 0 18px; }
+    body.bdark:has(.pbn)::before { height: 292px; }
+    body.bdark:has(.pbn .fsearch)::before { height: 336px; }
+    body.bdark:has(.pbn .kchips)::before { height: 410px; }
+    body.bdark .pbn .fsearch:not(.left) { height: 48px; margin-top: 12px; padding: 0 18px; }
   }
+  /* 배너 안 인라인 검색 결과 상자 */
+  .pbn .isearch.pbs { position: relative; text-align: left; }
+  .pbn .ires, .pbn .ires * { color: var(--ink) !important; text-shadow: none !important; }
+  .pbn .ires .sgo { color: var(--sea) !important; }
+  .pbn .ires .shint { color: var(--sub) !important; }
+  .pbn .isearch.pbs .ires { left: 50%; right: auto; width: min(620px, 92%); transform: translateX(-50%); }
   body.bdark .pbn .pbn-in .crumb, body.bdark .pbn .pbn-in .crumb a { color: rgba(255,255,255,.92) !important; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
   body.bdark .pbn .pbn-in h1 { color: #fff !important; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
   body.bdark .pbn .pbn-in .lead, body.bdark .pbn .pbn-in .lead b, body.bdark .pbn .pbn-in p { color: #fff !important; text-shadow: 0 1px 8px rgba(0,0,0,.5); }

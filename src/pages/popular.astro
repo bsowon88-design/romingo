@@ -42,6 +42,10 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
     <p class="crumb"><a href="/">홈</a> › 인기 도시</p>
     <h1>인기 도시</h1>
     <p class="lead">이번 주 <b>인천·김포·김해·제주에서 출발하는 국제선 여객기</b>가 가장 많은 도시 순위. 여행객 수가 아닌 <b>출발 운항편 수</b> 기준으로, 최근 노선이 늘어난 곳을 알 수 있습니다.</p>
+    <div class="isearch pbs">
+      <input class="fsearch" data-search-inline type="search" placeholder="나라·도시 이름으로 찾기 (예: 오사카, 다낭)" autocomplete="off" aria-label="도시 검색" />
+      <div class="ires sres" hidden></div>
+    </div>
   </PageBanner>
 
   {POP_READY && list.length ? (

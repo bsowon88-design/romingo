@@ -29,8 +29,9 @@ const { name = '', slim = false, deco = '' } = Astro.props;
     .pbn.deco :global(.lead) { font-size: 14.5px; }
     .pbn[data-slim] { min-height: 150px; padding: 24px 0 18px; }
     .pbn[data-slim] :global(h1) { font-size: 28px; }
-    .pbn { margin-bottom: 28px; padding: 34px 0 28px; min-height: 270px; }
-    .pbn-in :global(h1) { font-size: 34px; }
-    .pbn-in :global(.lead) { font-size: 14.5px; }
+    .pbn { margin-bottom: 18px; padding: 22px 0 16px; min-height: 0; }
+    .pbn-in :global(.crumb) { margin-bottom: 8px; }
+    .pbn-in :global(h1) { font-size: 30px; margin-bottom: 8px; }
+    .pbn-in :global(.lead) { font-size: 14px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   }
 </style>

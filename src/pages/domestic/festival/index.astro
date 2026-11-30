@@ -28,6 +28,7 @@ const nowN = list.filter((f) => f.s <= TODAY).length;
     {KR_REGIONS.filter((r) => regN[r.slug]).map((r) => <button type="button" data-r={r.slug}>{r.ko} <small>{regN[r.slug]}</small></button>)}
   </div>
 
+  <p class="fregl" id="fregl" hidden><a id="freglink" href="/domestic/">지역 페이지 →</a></p>
   <p class="fsum" id="fsum">이번 주말({fmtDW(WEEKEND[0])} ~ {fmtDW(WEEKEND[1])}) 열리는 축제</p>
   <div class="fmini" id="flist">
     {list.map((f, i) => <FestCard f={f} lazy={i > 11} mini />)}
@@ -69,6 +70,9 @@ const nowN = list.filter((f) => f.s <= TODAY).length;
     none.hidden = n > 0;
     const rb = reg.querySelector<HTMLElement>(`button[data-r="${r}"]`);
     const rl = r && rb ? `${rb.firstChild?.textContent?.trim()} ` : '';
+    const rl2 = document.getElementById('fregl')!, rk = document.getElementById('freglink') as HTMLAnchorElement;
+    rl2.hidden = !r;
+    if (r && rb) { rk.href = `/domestic/${r}/`; rk.textContent = `${rb.firstChild?.textContent?.trim()} 지역 페이지에서 관광지·축제 더 보기 →`; }
     const wl = w === 'wk' ? `이번 주말(${fmt(meta.wk[0])} ~ ${fmt(meta.wk[1])})` : w === 'now' ? '지금' : w === 'all' ? '앞으로' : `${+w.slice(4)}월에`;
     sum.textContent = `${rl}${wl} 열리는 축제 ${n}개`;
     const q = new URLSearchParams();

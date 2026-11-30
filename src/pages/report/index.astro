@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import DataNote from '../../components/DataNote.astro';
+import { buildReport } from '../../data/report.js';
+const r = buildReport();
+const d = r.date.replace(/-/g, '.');
+const f = (n) => n.toLocaleString('ko-KR');
+const rng = r.popRange ? `${r.popRange.from.slice(5).replace('-', '.')} ~ ${r.popRange.to.slice(5).replace('-', '.')}` : '';
+const ldDataset = {
+  '@context': 'https://schema.org', '@type': 'Dataset', name: '트립베리 여행 데이터 리포트', description: '한국 출발 국제선 직항 편수, 외교부 여행경보, 국내 축제, 환율을 매일 모아 정리한 자료', url: 'https://tripberry.kr/report/', dateModified: r.date, creator: { '@type': 'Organization', name: '트립베리' }, distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: 'https://tripberry.kr/report/data.csv' }],
+};
+---
+<Base band="p-sydney" blocks={true} title={`여행 데이터 리포트 ${r.month}월 - 직항 편수·외교부 경보·축제·환율`} desc={`${d} 기준 이번 주 한국 출발 직항 편수 순위, 외교부 여행경보 현황, 이번 달 국내 축제 수, 환율 변동을 한 장으로 정리했습니다. CSV로 내려받을 수 있어요.`}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ldDataset)}></script>
+  <PageBanner name="report" slim>
+    <p class="crumb"><a href="/">홈</a> › 여행 데이터 리포트</p>
+    <h1>여행 데이터 리포트</h1>
+    <p class="lead">{d} 기준 · 매일 모으는 공식 자료로 계산해 자동으로 고쳐지는 고정 페이지예요.</p>
+  </PageBanner>
+
+  <section class="rp">
+    <h2>이번 주 직항 편수 TOP 10 <small>{rng} 출발 · 인천·김포·김해·제주 국제선</small></h2>
+    {r.popReady ? (
+      <ol class="rk">
+        {r.popular.map((p) => <li><b>{p.rank}</b><span>{p.name}</span><em>{f(p.flights)}편</em></li>)}
+      </ol>
+    ) : <p>자료를 모으는 중이에요.</p>}
+    <p class="tt">전체 {f(r.popTotal)}편 (공동운항 편명은 한 번만 셌어요)</p>
+  </section>
+
+  <section class="rp">
+    <h2>출발 공항별 직항 여행지</h2>
+    <table>
+      <thead><tr><th>공항</th><th>직항 도시 수</th><th>이번 주 편수</th></tr></thead>
+      <tbody>{r.aps.map((a) => <tr><td>{a.ko}</td><td>{a.cities}곳</td><td>{f(a.flights)}편</td></tr>)}</tbody>
+    </table>
+  </section>
+
+  <section class="rp">
+    <h2>외교부 여행경보</h2>
+    <p>경보가 발령된 나라 <b>{r.alarmCountries}개국</b> — 1단계 {r.alarmLv[1]} · 2단계 {r.alarmLv[2]} · 3단계 {r.alarmLv[3]} · 4단계 {r.alarmLv[4]}개국 (오늘 기준)</p>
+    <p>이번 달 경보 조정 발표 {r.adjMonth}건 · 지난달 {r.adjPrev}건</p>
+  </section>
+
+  <section class="rp">
+    <h2>국내 축제</h2>
+    <p>{r.month}월에 열리는(걸쳐 있는 포함) 국내 축제 <b>{r.festMonth}개</b> · 전체 수집 {r.festTotal}개</p>
+  </section>
+
+  <section class="rp">
+    <h2>환율 변동 <small>최근 영업일 기준</small></h2>
+    <table>
+      <thead><tr><th>통화</th><th>현재</th><th>기간 내 최저~최고</th><th>기간 대비</th></tr></thead>
+      <tbody>{r.fx.map((x) => <tr><td>{x.cur}{x.unit > 1 ? ` ${x.unit}` : ''}</td><td>{f(x.now)}원</td><td>{f(x.min)} ~ {f(x.max)}원</td><td>{x.pct > 0 ? '+' : ''}{x.pct}% ({x.days}영업일)</td></tr>)}</tbody>
+    </table>
+  </section>
+
+  <section class="rp">
+    <h2>지진</h2>
+    <p>최근 30일 규모 5.0 이상 지진 <b>{r.bigQuakes30}건</b> (미국 지질조사국 기준)</p>
+  </section>
+
+  <p class="dl"><a href="/report/data.csv" download>CSV 내려받기 (report.csv)</a></p>
+  <DataNote source="인천공항·한국공항공사 운항 정보, 외교부 해외안전여행, 한국관광공사 TourAPI, 한국은행 ECOS, USGS" basis={`${d} 기준`} note="직항 편수는 앞으로 7일 출발편, 경보 단계는 오늘 기준이에요. 결항·지연과 경보 단계 변화는 일별 기록을 쌓기 시작한 뒤 추가합니다." />
+  <p class="cite">이 자료를 인용할 때는 '트립베리(tripberry.kr/report/) {d} 기준'으로 적어 주세요.</p>
+</Base>
+
+<style>
+  .rp { margin: 0 0 26px; }
+  .rp h2 { font-size: 22px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid #173B56; }
+  .rp h2 small { font-size: 13px; font-weight: 600; color: var(--sub); margin-left: 8px; }
+  .rk { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
+  .rk li { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid #e5edf3; font-size: 16px; }
+  .rk b { color: #2684A8; } .rk em { font-style: normal; font-weight: 800; color: #173B56; }
+  .tt, .cite { font-size: 13.5px; color: var(--sub); margin: 8px 2px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; background: #EAF4F9; color: #173B56; padding: 9px 10px; border-bottom: 2px solid #173B56; }
+  td { padding: 9px 10px; border-bottom: 1px solid #e5edf3; }
+  .rp p { margin: 6px 0; font-size: 16px; }
+  .dl a { font-weight: 800; color: #2684A8; }
+  @media (max-width: 760px) { .rk { grid-template-columns: 1fr; } .rp h2 small { display: block; margin: 4px 0 0; } table { font-size: 13.5px; } th, td { padding: 8px 6px; } }
+</style>

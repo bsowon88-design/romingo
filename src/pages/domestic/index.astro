@@ -134,13 +134,22 @@ const rows = SEASON.map((th) => [th, SEASON_TITLE[th], spread(th)]);
         res.textContent = shownReg + cnt.p + cnt.f === 0 ? '“' + q.value.trim() + '” 검색 결과가 없어요. 다른 지역 이름으로 찾아보세요.' : '“' + q.value.trim() + '” 검색 결과 · 지역 ' + shownReg + '곳 · 관광지 ' + cnt.p + '곳 · 축제 ' + cnt.f + '건';
         var b = document.createElement('button'); b.type = 'button'; b.textContent = '지우기'; b.onclick = function () { q.value = ''; run(); sug.hidden = true; q.focus(); }; res.appendChild(b);
       } else res.hidden = true;
-      // 검색란 밑 추천
-      var m = regs.filter(function (r) { return v && norm(r.name).indexOf(v) !== -1; }).slice(0, 6);
+      // 검색란 밑 추천 — 지역 + 전국 시·군·구 · 관광지 · 축제 (kr-search.json)
+      var m = regs.filter(function (r) { return v && norm(r.name).indexOf(v) !== -1; }).slice(0, 3).map(function (r) { return [r.name, r.n, r.href]; });
+      if (v && KR) {
+        KR.d.filter(function (d) { return norm(d[0]).indexOf(v) !== -1 || norm(d[2] + d[0]).indexOf(v) !== -1; }).slice(0, 4).forEach(function (d) { m.push([d[2] + ' ' + d[0], '가볼 만한 곳', '/domestic/' + d[1] + '/?d=' + encodeURIComponent(d[0]) + '#places']); });
+        KR.f.filter(function (f) { return norm(f[1] + f[2] + f[3]).indexOf(v) !== -1; }).slice(0, 3).forEach(function (f) { m.push([f[1], '축제 · ' + f[2], '/domestic/festival/' + f[0] + '/']); });
+        KR.p.filter(function (p) { return norm(p[1] + p[2] + p[3]).indexOf(v) !== -1; }).slice(0, 4).forEach(function (p) { m.push([p[1], p[4] + ' · ' + p[2], '/domestic/place/' + p[0] + '/']); });
+      }
       sug.innerHTML = '';
-      m.forEach(function (r) { var a = document.createElement('a'); a.href = r.href; var s1 = document.createElement('span'); s1.textContent = r.name; var s2 = document.createElement('small'); s2.textContent = r.n; a.appendChild(s1); a.appendChild(s2); sug.appendChild(a); });
+      m.slice(0, 10).forEach(function (r) { var a = document.createElement('a'); a.href = r[2]; var s1 = document.createElement('span'); s1.textContent = r[0]; var s2 = document.createElement('small'); s2.textContent = r[1]; a.appendChild(s1); a.appendChild(s2); sug.appendChild(a); });
       sug.hidden = !m.length;
+      if (v && m.length && shownReg + cnt.p + cnt.f === 0) res.hidden = true;
     }
-    q.addEventListener('input', run);
+    var KR = null, krLoad = null;
+    function load() { if (krLoad) return; krLoad = fetch('/kr-search.json').then(function (r) { return r.json(); }).then(function (j) { KR = j; run(); }).catch(function () {}); }
+    q.addEventListener('focus', load);
+    q.addEventListener('input', function () { load(); run(); });
     q.addEventListener('keydown', function (e) { if (e.key === 'Escape') sug.hidden = true; if (e.key === 'Enter') { e.preventDefault(); sug.hidden = true; var t = document.getElementById('regions'); if (t) t.scrollIntoView({ behavior: 'smooth' }); } });
     document.addEventListener('click', function (e) { if (!e.target.closest('.ksw')) sug.hidden = true; });
   })();

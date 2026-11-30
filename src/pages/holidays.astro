@@ -10,6 +10,24 @@ import { guideByCity } from '../data/guides.js';
 const y0 = KR_HOLIDAYS[0]?.d.slice(0, 4) || '';
 const y1 = KR_HOLIDAYS[KR_HOLIDAYS.length - 1]?.d.slice(0, 4) || '';
 const years = y0 === y1 ? y0 : `${y0}~${y1}`;
+
+// 달력 띠·요약 — 위 계산 결과에서 바로 만듦
+const HSET = new Set(KR_HOLIDAYS.map((h) => h.d));
+const WK = ['일', '월', '화', '수', '목', '금', '토'];
+const strip = (o) => {
+  const out = []; const lv = new Set(o.leaveDays);
+  for (let t = Date.parse(o.from + 'T00:00:00Z'); t <= Date.parse(o.to + 'T00:00:00Z'); t += 864e5) {
+    const d = new Date(t); const k = d.toISOString().slice(0, 10); const w = d.getUTCDay();
+    out.push({ k, n: d.getUTCDate(), w: WK[w], c: lv.has(k) ? 'lf' : HSET.has(k) ? 'hd' : 'we' });
+  }
+  return out;
+};
+const freeN = LEAVE_PLANS.filter((p) => p.opts.some((o) => !o.leave)).length;
+const best = LEAVE_PLANS.flatMap((p) => p.opts.filter((o) => o.leave > 0).map((o) => ({ ...o, names: p.names })))
+  .sort((a, b) => b.len / b.leave - a.len / a.leave || b.len - a.len)[0];
+const longest = LEAVE_PLANS.flatMap((p) => p.opts.map((o) => ({ ...o, names: p.names }))).sort((a, b) => b.len - a.len)[0];
+const mon = (d) => +d.slice(5, 7);
+const day = (d) => +d.slice(8, 10);
 ---
 <Base band="p-daigo" title={`${years} 연차 꿀팁 - 공휴일에 연차 붙여 해외여행 가기 좋은 날`} desc={`${years} 한국 공휴일에 연차를 며칠 붙이면 며칠 쉴 수 있는지 자동으로 계산했습니다. 그 기간 날씨 좋은 해외 여행지와 현지 연휴 여부도 함께 확인할 수 있습니다.`}>
   <PageBanner name="holidays" slim>
@@ -18,10 +36,56 @@ const years = y0 === y1 ? y0 : `${y0}~${y1}`;
     <p class="lead">공휴일에 <b>연차를 며칠 붙이면 며칠 쉬는지</b> 자동 계산. 그 기간에 날씨 좋은 여행지까지 함께 추천합니다.</p>
   </PageBanner>
 
+  <div class="hpage">
+  {LEAVE_PLANS.length > 0 && (
+    <section class="hsum" aria-label="연차 꿀팁 요약">
+      <div class="ht">
+        <span class="hi" aria-hidden="true">📅</span>
+        <span class="hl">계산한 연휴</span>
+        <b class="hn">{LEAVE_PLANS.length}<small>번</small></b>
+        <span class="hs">{years} 한국 공휴일 기준</span>
+      </div>
+      <div class="ht">
+        <span class="hi" aria-hidden="true">🎉</span>
+        <span class="hl">연차 없이 4일 이상</span>
+        <b class="hn">{freeN}<small>번</small></b>
+        <span class="hs">주말·공휴일만으로 쉬는 연휴</span>
+      </div>
+      {best && (
+        <div class="ht hot">
+          <span class="hi" aria-hidden="true">✨</span>
+          <span class="hl">연차 대비 가장 긴 휴가</span>
+          <b class="hn">{best.leave}<small>일 →</small> {best.len}<small>일</small></b>
+          <span class="hs">{best.names.join(' · ')} · {md(best.from)}~{md(best.to)}</span>
+        </div>
+      )}
+      {longest && (
+        <div class="ht">
+          <span class="hi" aria-hidden="true">✈️</span>
+          <span class="hl">가장 길게 쉬는 조합</span>
+          <b class="hn">{longest.len}<small>일</small></b>
+          <span class="hs">{longest.names.join(' · ')} · 연차 {longest.leave}일</span>
+        </div>
+      )}
+    </section>
+  )}
+
+  <ul class="hlegend" aria-label="색 설명">
+    <li><i class="c hd"></i>공휴일</li>
+    <li><i class="c we"></i>주말</li>
+    <li><i class="c lf"></i>연차 쓸 날</li>
+  </ul>
+
   <div class="lv">
     {LEAVE_PLANS.map((p) => (
-      <section class="lp card">
-        <h2>{p.names.join(' · ')} <small>{p.days.map((d) => md(d)).join(', ')}</small></h2>
+      <section class="lp">
+        <header class="lph">
+          <span class="cal" aria-hidden="true"><small>{mon(p.days[0])}월</small><b>{day(p.days[0])}</b></span>
+          <div>
+            <h2>{p.names.join(' · ')}</h2>
+            <p>{p.days.map((d) => md(d)).join(', ')}</p>
+          </div>
+        </header>
         <div class="opts">
           {p.opts.map((o) => (
             <div class="op">
@@ -30,6 +94,9 @@ const years = y0 === y1 ? y0 : `${y0}~${y1}`;
                 <b>{o.len}일 쉬기</b>
                 <span class="od">{md(o.from)} ~ {md(o.to)}</span>
               </div>
+              <ol class="strip" aria-label={`${md(o.from)}부터 ${md(o.to)}까지`}>
+                {strip(o).map((x) => <li class={x.c} title={x.c === 'lf' ? '연차' : x.c === 'hd' ? '공휴일' : '주말'}><small>{x.w}</small>{x.n}</li>)}
+              </ol>
               {o.leave > 0 && <p class="ol">연차 쓸 날: {o.leaveDays.map((d) => md(d)).join(', ')}</p>}
               <div class="picks">
                 <span class="pl">{o.len <= 4 ? '3시간 안팎' : o.len <= 6 ? '5시간 안팎' : '이 기간'} 가기 좋은 곳</span>
@@ -49,27 +116,68 @@ const years = y0 === y1 ? y0 : `${y0}~${y1}`;
     ))}
   </div>
 
-  <p class="muted src">공휴일은 date-holidays 자료를 기준으로 계산했습니다. 임시공휴일·대체공휴일은 정부 발표로 바뀔 수 있으니 회사 일정과 함께 꼭 확인하세요. 추천 여행지는 그달 10년 평균 날씨(NASA POWER)와 서울 기준 비행시간으로 골랐고, "현지 연휴"는 해당 국가의 연휴와 겹쳐 붐빌 수 있다는 뜻입니다.</p>
+  <aside class="hsrc">
+    <span class="hi" aria-hidden="true">ℹ️</span>
+    <p>공휴일은 date-holidays 자료를 기준으로 계산했습니다. 임시공휴일·대체공휴일은 정부 발표로 바뀔 수 있으니 회사 일정과 함께 꼭 확인하세요. 추천 여행지는 그달 10년 평균 날씨(NASA POWER)와 서울 기준 비행시간으로 골랐고, "현지 연휴"는 해당 국가의 연휴와 겹쳐 붐빌 수 있다는 뜻입니다.</p>
+  </aside>
+  </div>
 </Base>
 
 <style>
-  .lv { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
-  .lp h2 { margin: 0 0 10px; font-size: 19px; }
-  .lp h2 small { font-size: 13px; color: var(--sub); font-weight: 600; }
+  .hpage { --sky: #F3F9FD; --skyl: #cfe3ee; --navy: #173B56; }
+  .hi { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px !important; background: #E4F1FA; font-size: 20px; flex: none; }
+  .hsum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 8px 0 18px; }
+  .ht { display: flex; flex-direction: column; gap: 4px; padding: 18px; background: linear-gradient(135deg, #fff, var(--sky)); border: 1px solid var(--skyl); border-radius: 18px !important; box-shadow: 0 6px 16px rgba(23,59,86,.06); min-width: 0; }
+  .ht .hi { margin-bottom: 6px; }
+  .hl { font-size: 13px; font-weight: 700; color: var(--sub); }
+  .hn { font-size: 30px; line-height: 1.1; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+  .hn small { font-size: 15px; font-weight: 700; margin: 0 3px 0 2px; color: var(--sub); }
+  .hs { font-size: 12.5px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ht.hot { background: linear-gradient(135deg, #fff, #FDF1EC); border-color: #f2cdbd; }
+  .ht.hot .hi { background: #FBE3D8; }
+  .ht.hot .hn { color: var(--sea); }
+
+  .hlegend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 4px; padding: 0; font-size: 12.5px; color: var(--sub); }
+  .hlegend li { display: inline-flex; align-items: center; gap: 6px; }
+  .c { width: 12px; height: 12px; border-radius: 4px !important; display: inline-block; }
+  .c.hd { background: #FBE3D8; border: 1px solid #e9a487; } .c.we { background: #E4F1FA; border: 1px solid #a9cde2; } .c.lf { background: var(--sea); }
+
+  .lv { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 14px; }
+  .lp { padding: 20px; background: linear-gradient(160deg, #fff 30%, var(--sky)); border: 1px solid var(--skyl); border-radius: 20px !important; box-shadow: 0 8px 20px rgba(23,59,86,.06); }
+  .lph { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+  .cal { width: 54px; flex: none; border-radius: 14px !important; overflow: hidden; text-align: center; background: #fff; border: 1px solid #f2cdbd; box-shadow: 0 3px 8px rgba(200,94,48,.12); }
+  .cal small { display: block; background: var(--sea); color: #fff; font-size: 11.5px; font-weight: 800; padding: 3px 0; }
+  .cal b { display: block; font-size: 22px; line-height: 1.5; color: var(--ink); }
+  .lph h2 { margin: 0; font-size: 19px; line-height: 1.35; }
+  .lph p { margin: 2px 0 0; font-size: 13px; color: var(--sub); font-weight: 600; }
   .opts { display: flex; flex-direction: column; gap: 10px; }
-  .op { border-top: 1px dashed var(--line); padding-top: 10px; }
-  .op:first-child { border-top: 0; padding-top: 0; }
+  .op { padding: 14px; background: rgba(255,255,255,.85); border: 1px solid #e1edf4; border-radius: 14px !important; }
   .oh { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .lvb { font-size: 12.5px; font-weight: 800; color: #fff; background: var(--sea); border-radius: 999px; padding: 3px 10px; }
+  .lvb { font-size: 12.5px; font-weight: 800; color: #fff; background: var(--sea); border-radius: 999px !important; padding: 3px 10px; }
   .lvb.z { background: #1d9a5b; }
   .oh b { font-size: 17px; }
   .od { font-size: 13.5px; color: var(--sub); }
-  .ol { margin: 4px 0 0; font-size: 13px; color: var(--sea); font-weight: 600; }
-  .picks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+  .strip { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 0; padding: 0; }
+  .strip li { width: 34px; padding: 3px 0 4px; text-align: center; font-size: 13.5px; font-weight: 800; line-height: 1.15; border-radius: 9px !important; color: var(--navy); background: #E4F1FA; }
+  .strip li small { display: block; font-size: 10px; font-weight: 700; opacity: .75; }
+  .strip li.hd { background: #FBE3D8; color: #B23A1E; }
+  .strip li.lf { background: var(--sea); color: #fff; }
+  .ol { margin: 8px 0 0; font-size: 13px; color: var(--sea); font-weight: 700; }
+  .picks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
   .pl { font-size: 12.5px; color: var(--sub); font-weight: 700; margin-right: 2px; }
-  .picks a { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; font-size: 13.5px; font-weight: 700; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; background: #fff; }
-  .picks a:hover { border-color: var(--coral); }
-  .picks em { font-style: normal; font-size: 11px; font-weight: 700; color: #b5651d; background: #f2f6f9; border-radius: 6px; padding: 1px 5px; }
-  .src { font-size: 12.5px; margin-top: 14px; }
-  @media (max-width: 900px) { .lv { grid-template-columns: 1fr; } }
+  .picks a { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; font-size: 13.5px; font-weight: 700; color: var(--ink); border: 1px solid var(--skyl); border-radius: 999px !important; padding: 5px 11px; background: #fff; transition: border-color .15s, transform .15s; }
+  .picks a:hover { border-color: var(--coral); transform: translateY(-1px); }
+  .picks em { font-style: normal; font-size: 11px; font-weight: 700; color: #b5651d; background: #FDF1EC; border-radius: 6px !important; padding: 1px 5px; }
+  .hsrc { display: flex; gap: 14px; align-items: flex-start; margin: 32px 0 8px; padding: 18px 20px; background: linear-gradient(135deg, #fff, var(--sky)); border: 1px solid var(--skyl); border-radius: 16px !important; }
+  .hsrc p { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--sub); }
+  @media (max-width: 900px) { .lv { grid-template-columns: 1fr; } .hsum { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 760px) {
+    .hsum { gap: 10px; }
+    .ht { padding: 14px; }
+    .hn { font-size: 24px; }
+    .ht .hi { width: 34px; height: 34px; font-size: 17px; }
+    .lp { padding: 16px 14px; }
+    .op { padding: 12px; }
+    .strip li { width: 31px; font-size: 13px; }
+  }
 </style>

@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000uemg",
+  "mag": 5,
+  "place": "South Sandwich Islands region",
+  "time": 1796075555625,
+  "lat": -58.2,
+  "lon": -26.2,
+  "depth": 105,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uemg"
+ },
+ {
   "id": "us6000ueli",
   "mag": 5.2,
   "place": "269 km ESE of Attu Station, Alaska",

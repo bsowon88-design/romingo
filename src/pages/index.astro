@@ -245,27 +245,40 @@ const QUICK = [
 
   <div class="two">
     {latestAdjusts.length > 0 && (
-      <section>
-        <h2>최근 외교부 여행경보</h2>
-        <ul class="qlist">
-          {latestAdjusts.slice(0, 4).map((a) => (
-            <li><a class="qrow" href={isoSlug[a.iso] ? `/country/${isoSlug[a.iso]}/safety/` : '/safety/#adjust'}>
-              <span><span class="t"><Flag iso={a.iso.toLowerCase()} size={16} /> {a.title}</span><br /><span class="s">{a.date}</span></span>
+      <section class="tw">
+        <div class="twh">
+          <i class="twi i1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M12 8v4M12 15.5v.1"/></svg></i>
+          <h2>최근 외교부 여행경보</h2>
+          <span class="twl"></span>
+          <a class="twm" href="/safety/#adjust">전체 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <ul class="qlist adj">
+          {latestAdjusts.slice(0, 4).map((a) => { const sl = isoSlug[a.iso]; const ph = sl && countryPhoto(sl); return (
+            <li><a class="qrow" href={sl ? `/country/${sl}/safety/` : '/safety/#adjust'}>
+              <span class="adth" style={ph ? `background:${ph.color}` : 'background:#E3EEF4'}>{ph ? <img src={ph.src(240, 160)} alt="" loading="lazy" decoding="async" /> : <Flag iso={a.iso.toLowerCase()} size={40} />}</span>
+              <span class="adtx"><span class="t"><Flag iso={a.iso.toLowerCase()} size={20} /> {a.title}</span><span class="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>{a.date}</span></span>
+              <i class="adgo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></i>
             </a></li>
-          ))}
+          ); })}
         </ul>
       </section>
     )}
-    <section>
-      <h2>안전 정보</h2>
+    <section class="tw">
+      <div class="twh">
+        <i class="twi i2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></i>
+        <h2>안전 정보</h2>
+        <span class="twl"></span>
+      </div>
       <div class="card sbox">
-        <p>지금 주의·위험 단계 국제 재난 경보 <b>{activeDisasters.length}건</b></p>
+        <div class="sbt">
+          <i class="sbi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18v-6a6 6 0 0112 0v6M4 18h16M12 3v2M4.5 7l1.5 1.2M19.5 7L18 8.2"/></svg></i>
+          <p>지금 주의·위험 단계 국제 재난 경보 <b>{activeDisasters.length}건</b></p>
+        </div>
         <p class="muted">외교부 여행경보 단계별 나라 목록, 재난 경보, 실시간 지진을 한곳에서 확인할 수 있습니다.</p>
-        <p class="sbtns"><a class="btn" href="/safety/">안전 정보 보기</a> <a class="btn ghost" href="/map/">안전 지도</a></p>
+        <p class="sbtns"><a class="btn" href="/safety/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>안전 정보 보기</a> <a class="btn ghost" href="/map/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>안전 지도</a></p>
         <Updated />
       </div>
     </section>
-  </div>
   </div>
 <script is:inline define:vars={{ CITY_KO }}>
   (function () {
@@ -579,6 +592,46 @@ const QUICK = [
   .tools .tg svg { width: 18px; height: 18px; }
   @media (max-width: 1023px) { .tools { grid-template-columns: 1fr; gap: 14px; } }
   .sbox p { margin: 0 0 8px; }
+  /* 하단 두 칸: 최근 외교부 여행경보 / 안전 정보 */
+  .two { gap: 0 28px; margin-top: 48px; }
+  .tw .twh { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .tw .twh h2 { margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: 24px; color: #173B56; white-space: nowrap; }
+  .tw .twi { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px !important; box-shadow: 0 4px 10px rgba(23,59,86,.18); }
+  .tw .twi svg { width: 19px; height: 19px; }
+  .tw .i1 { background: linear-gradient(145deg, #4FB4E6, #2684A8); }
+  .tw .i2 { background: linear-gradient(145deg, #4CC9A0, #2E9A78); }
+  .tw .twl { flex: 1; height: 2px; background: linear-gradient(90deg, #2684A8, rgba(38,132,168,0)); border-radius: 2px !important; }
+  .tw .twm { flex: none; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: #173B56; text-decoration: none; }
+  .tw .twm svg { width: 15px; height: 15px; }
+  .qlist.adj { border: 1px solid #dcebf5 !important; border-radius: 18px !important; box-shadow: 0 8px 22px rgba(23,59,86,.08); padding: 6px 16px; background: #fff; }
+  .qlist.adj li + li { border-top: 1px solid #e8eff4 !important; }
+  .qlist.adj .qrow { gap: 14px; padding: 12px 0; }
+  .qlist.adj a.qrow:hover { background: transparent; }
+  .adth { flex: none; display: grid !important; place-items: center; width: 112px; height: 66px; border-radius: 12px !important; overflow: hidden; display: block; }
+  .adth img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .adtx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .adtx .t { font-size: 16px; font-weight: 800; color: #173B56; line-height: 1.35; letter-spacing: -0.02em; }
+  .adtx .s { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: #5d7282; }
+  .adtx .s svg { width: 14px; height: 14px; }
+  .adgo { flex: none; width: 32px; height: 32px; display: grid; place-items: center; background: #EEF4F8; color: #173B56; border-radius: 50% !important; }
+  .adgo svg { width: 15px; height: 15px; }
+  .qlist.adj a.qrow:hover .adgo { background: #173B56; color: #fff; }
+  .sbox { position: relative; overflow: hidden; border-radius: 18px !important; padding: 26px 28px !important; min-height: 214px; box-shadow: 0 10px 26px rgba(23,59,86,.18);
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><g fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M60 12l38 15v28c0 28-17 45-38 55-21-10-38-27-38-55V27z'/><path d='M42 62l13 13 24-26'/></g></svg>") no-repeat right 14px bottom -14px / 150px 150px, linear-gradient(120deg, #173B56 0%, #1D5675 55%, #2684A8 130%) !important; }
+  .sbox .sbt { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .sbox .sbt p { margin: 0; font-size: 19px; font-weight: 800; }
+  .sbox .sbt b { color: #7FE3F2 !important; font-size: 22px; }
+  .sbox .sbi { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: linear-gradient(145deg, #FF7A66, #E8794A); border-radius: 12px !important; box-shadow: 0 4px 10px rgba(0,0,0,.2); }
+  .sbox .sbi svg { width: 22px; height: 22px; }
+  .sbox .muted { max-width: 440px; line-height: 1.6; margin-bottom: 16px !important; }
+  .sbox .sbtns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .sbox .btn { display: inline-flex; align-items: center; gap: 7px; border-radius: 12px !important; padding: 11px 16px !important; font-weight: 800; }
+  .sbox .btn svg { width: 18px; height: 18px; }
+  .sbox .btn:not(.ghost) { background: #fff !important; color: #173B56 !important; }
+  .sbox .btn:not(.ghost) svg { stroke: #2684A8; }
+  .sbox .btn.ghost { background: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.7) !important; }
+  .sbox .btn.ghost svg { stroke: #fff; }
+  @media (max-width: 820px) { .two { gap: 36px 0; } .adth { width: 88px; height: 58px; } .tw .twh h2 { font-size: 21px; } .sbox { padding: 22px 20px !important; } }
   @media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
 

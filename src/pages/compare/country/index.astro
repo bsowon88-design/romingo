@@ -1,4 +1,5 @@
 ---
+import DataNote from '../../../components/DataNote.astro';
 // 나라 2곳 비교 — 비행시간·시차·입국·날씨·경보·환율 변동을 한 표로
 import Base from '../../../layouts/Base.astro';
 import PageBanner from '../../../components/PageBanner.astro';
@@ -11,4 +12,5 @@ import CountryCompare from '../../../components/CountryCompare.astro';
     <p class="lead">고민되는 두 나라의 비행시간 · 시차 · 입국 · 날씨 · 여행경보 · 환율 변동 비교</p>
   </PageBanner>
   <section class="blk"><CountryCompare /></section>
+  <DataNote source="입국 외교부·각국 공식 안내, 환율 한국은행 매매기준율, 날씨 NASA POWER 10년 평균" basis="2026.11.25 확인" note="실제 값은 출발 전 공식 사이트에서 확인" />
 </Base>

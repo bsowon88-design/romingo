@@ -1,4 +1,5 @@
 ---
+import DataNote from '../../components/DataNote.astro';
 // 처음 해외여행 가기 좋은 곳 — 점수·순위 없이 조건에 맞는 나라만 비행시간 짧은 순으로
 import Base from '../../layouts/Base.astro';
 import PageBanner from '../../components/PageBanner.astro';
@@ -48,6 +49,7 @@ const wx = (c) => { const d = CC_DATA[c.slug].m?.[nowM - 1]; return d ? `${nowM}
 
   <p class="muted lvn">입국 방식은 한국 일반 여권·관광 목적 기준이고 {ENTRY_CHECKED}에 확인한 내용이에요. 비행시간은 서울 기준 추정값이라 실제 직항 시간과 다를 수 있어요. 경보가 없다고 해서 안전을 보장하는 것은 아니에요. 출발 전에 공식 안내를 확인하세요.</p>
   <p><a class="btn ghost" href="/visa-free/">비자 없이 갈 수 있는 곳 전체 보기</a> <a class="btn ghost" href="/compare/country/">두 나라 비교하기</a></p>
+  <DataNote source="입국 정보 외교부·각국 공식 안내, 여행경보 외교부, 비행시간 직선거리 기준 어림값" basis="2026.11.25 확인" note="출발 전 공식 안내 확인" />
 </Base>
 
 <style>

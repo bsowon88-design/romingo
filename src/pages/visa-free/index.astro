@@ -1,4 +1,5 @@
 ---
+import DataNote from '../../components/DataNote.astro';
 // 비자 없이 갈 수 있는 곳 모음 — 입국 방식(무비자·사전 허가·비자 필요)별 나라 목록
 import Base from '../../layouts/Base.astro';
 import PageBanner from '../../components/PageBanner.astro';
@@ -85,6 +86,7 @@ const al = (d) => (d.al ? { t: `${d.al.part ? '일부 지역 ' : ''}${d.al.lv}�
 
   <p class="muted lvn">한국 일반 여권·관광 목적 기준이고 {ENTRY_CHECKED}에 공식 사이트·외교부·각국 정부 발표로 확인한 내용이에요. 입국 규칙은 바뀔 수 있으니 출발 전에 공식 안내를 확인하세요. 한시 무비자는 표시한 날짜까지만 적용돼요. 여행경보 칩은 외교부 발표 기준이고, 경보가 없다고 해서 안전을 보장하는 것은 아니에요. 한국 여권 외에는 적용되지 않을 수 있어요.</p>
   <p><a class="btn ghost" href="/country/">나라별 여행 정보 보기</a> <a class="btn ghost" href="/first-trip/">처음 해외여행 가기 좋은 곳</a></p>
+  <DataNote source="외교부·각국 공식 입국 안내" basis="2026.11.25 확인 · 한국 일반 여권, 관광 목적 기준" note="규정은 바뀔 수 있으니 출발 전 공식 안내 확인" />
 </Base>
 
 <style>

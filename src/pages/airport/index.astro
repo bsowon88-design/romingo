@@ -8,6 +8,12 @@ const cards = DEP_AIRPORTS.map((a) => {
   const known = list.filter((r) => r.city && cityBySlug[r.city]);
   return { a, n: known.length, total, top: known.slice(0, 5).map((r) => cityBySlug[r.city].ko) };
 });
+const byCity = {};
+DEP_AIRPORTS.forEach((a) => airportCities(a.code).list.forEach((r) => {
+  const c = r.city && cityBySlug[r.city]; if (!c) return;
+  (byCity[r.city] ||= { ko: c.ko, slug: r.city, aps: [] }).aps.push({ code: a.code, ko: a.ko, slug: a.slug, n: r.n ?? r.flights ?? null });
+}));
+const cityRows = Object.values(byCity).sort((x, y) => x.ko.localeCompare(y.ko, 'ko'));
 ---
 <Base band="p-aerial" title="공항별 해외 직항 여행지 - 인천·김포·김해·제주 출발" desc="인천공항, 김포공항, 김해공항(부산), 제주공항에서 이번 주 직항으로 갈 수 있는 해외 도시와 편수, 비행시간, 날씨를 공항별로 확인하세요.">
   <PageBanner name="airport">
@@ -26,8 +32,47 @@ const cards = DEP_AIRPORTS.map((a) => {
       </a>
     ))}
   </div>
+  {AP_READY && cityRows.length > 0 && (
+    <section class="cfind" aria-label="도시로 직항 공항 찾기">
+      <h2>가고 싶은 도시로 찾기 <small>어느 공항에서 직항이 있는지 바로 확인해요</small></h2>
+      <div class="apf" id="apf" role="group" aria-label="출발 공항 선택">
+        <button type="button" class="on" data-ap="">전체</button>
+        {DEP_AIRPORTS.map((a) => <button type="button" data-ap={a.code}>{a.ko}</button>)}
+      </div>
+      <input id="cq" type="search" placeholder="도시 이름 (예: 오사카, 방콕)" autocomplete="off" />
+      <ul class="crows" id="crows">
+        {cityRows.map((c) => (
+          <li data-n={c.ko} data-ap={c.aps.map((x) => x.code).join(' ')}>
+            <a class="cn" href={`/guide/${c.slug}/`}>{c.ko}</a>
+            <span class="cap">{c.aps.map((x) => <a href={`/airport/${x.slug}/`}>{x.ko}</a>)}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="muted" id="cnone" hidden>해당하는 도시가 없어요. 이번 주 운항 기록에 없을 수 있으니 항공사·공항 공식 안내를 확인하세요.</p>
+    </section>
+  )}
   <p class="muted" style="margin-top:14px;font-size:12.5px">자료: 인천국제공항공사·한국공항공사 운항 정보 (공공데이터포털). 청주·대구·무안 등 다른 공항은 아직 포함되지 않았습니다.</p>
 </Base>
+<script is:inline>
+(function () {
+  var ap = '', q = '', li = [].slice.call(document.querySelectorAll('#crows li')), none = document.getElementById('cnone');
+  if (!li.length) return;
+  function run() {
+    var shown = 0;
+    li.forEach(function (e) {
+      var ok = (!ap || e.dataset.ap.split(' ').indexOf(ap) > -1) && (!q || e.dataset.n.indexOf(q) > -1);
+      e.hidden = !ok; if (ok) shown++;
+    });
+    none.hidden = shown > 0;
+  }
+  document.getElementById('cq').addEventListener('input', function (e) { q = e.target.value.trim(); run(); });
+  [].forEach.call(document.querySelectorAll('#apf button'), function (b) {
+    b.addEventListener('click', function () {
+      ap = b.dataset.ap; [].forEach.call(document.querySelectorAll('#apf button'), function (x) { x.classList.toggle('on', x === b); }); run();
+    });
+  });
+})();
+</script>
 
 <style>
   .apg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
@@ -40,4 +85,17 @@ const cards = DEP_AIRPORTS.map((a) => {
   .an b { color: var(--sea); }
   .at { font-size: 12.5px; color: var(--sub); }
   @media (max-width: 900px) { .apg { grid-template-columns: repeat(2, 1fr); } }
+  .cfind { margin-top: 28px; }
+  .cfind h2 { margin: 0 0 12px; font-size: 20px; }
+  .cfind h2 small { font-size: 13px; font-weight: 500; color: var(--sub); margin-left: 6px; }
+  .apf { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .apf button { font: inherit; font-size: 13.5px; font-weight: 700; padding: 8px 14px; border: 1px solid #cfdde7; background: #fff; color: #173B56; border-radius: 999px !important; cursor: pointer; }
+  .apf button.on { background: #173B56; color: #fff; border-color: #173B56; }
+  #cq { width: 100%; box-sizing: border-box; font: inherit; padding: 12px 14px; border: 1px solid #cfdde7; border-radius: 12px !important; }
+  .crows { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+  .crows li { display: flex; flex-direction: column; gap: 4px; padding: 11px 14px; border: 1px solid #e5edf3; background: #fff; border-radius: 12px !important; }
+  .crows li[hidden] { display: none; }
+  .cn { font-weight: 800; color: #173B56; text-decoration: none; }
+  .cap { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cap a { font-size: 12.5px; color: #2684A8; text-decoration: none; border: 1px solid #cfe3ee; padding: 2px 8px; border-radius: 999px !important; }
 </style>

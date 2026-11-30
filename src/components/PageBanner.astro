@@ -22,11 +22,12 @@ const { name = '', slim = false, deco = '' } = Astro.props;
   .pbn[data-slim] :global(h1) { font-size: 42px; margin-bottom: 10px; }
   .pbn[data-slim] :global(.lead) { font-size: 15.5px; }
   @media (max-width: 760px) {
-    .pbn.deco { padding: 22px 18px 112px; min-height: 0; margin: 14px 0 18px; }
-    .pbn.deco::before { top: auto; left: 0; width: auto; height: 104px; -webkit-mask-image: linear-gradient(0deg, #000 55%, transparent 100%); mask-image: linear-gradient(0deg, #000 55%, transparent 100%); }
+    .pbn.deco { padding: 18px 16px 84px; min-height: 0; margin: 12px 0 14px; }
+    .pbn.deco::before { top: auto; left: 0; width: auto; height: 80px; -webkit-mask-image: linear-gradient(0deg, #000 55%, transparent 100%); mask-image: linear-gradient(0deg, #000 55%, transparent 100%); }
     .pbn.deco .pbn-in { max-width: 100%; }
     .pbn.deco :global(h1) { font-size: 28px; }
-    .pbn.deco :global(.lead) { font-size: 14.5px; }
+    .pbn.deco :global(.lead) { font-size: 14px; line-height: 1.5; }
+    .pbn.deco :global(.lead small) { display: none; }
     .pbn[data-slim] { min-height: 150px; padding: 24px 0 18px; }
     .pbn[data-slim] :global(h1) { font-size: 28px; }
     .pbn { margin-bottom: 18px; padding: 22px 0 16px; min-height: 0; }

@@ -401,6 +401,20 @@ const quick = ['danang', 'osaka', 'tokyo', 'bangkok', 'cebu', 'taipei'];
     .tform .btn { grid-column: 1 / -1; }
     .trips :global(.ttiles) { grid-template-columns: 1fr 1fr; }
   }
+  /* 11/30 다듬기: 입력 카드·빈 상태·찜 목록을 매거진 톤으로 */
+  .tform { background: linear-gradient(120deg, #F3F9FD 0%, #E4F1FA 100%); border: 1px solid #cfe3ee; border-radius: 18px !important; box-shadow: 0 8px 22px rgba(23,59,86,.08); padding: 18px 20px; }
+  .tform label { font-size: 12.5px; letter-spacing: .02em; color: #4b6678; }
+  .tform select, .tform input { height: 46px; border: 1px solid #cfe3ee; border-radius: 12px !important; background: #fff; font-weight: 600; color: #173B56; }
+  .tform select:focus, .tform input:focus { outline: 2px solid #2684A8; outline-offset: 1px; }
+  .tform .btn { height: 46px; border-radius: 12px !important; background: #2684A8; color: #fff; font-weight: 800; box-shadow: 0 6px 14px rgba(38,132,168,.28); }
+  .empty { background: #fff; border: 1px solid #dcebf5; border-radius: 18px !important; box-shadow: 0 6px 18px rgba(23,59,86,.06); text-align: center; padding: 20px 18px 18px; }
+  .empty p { color: #3d5466; font-size: 14.5px; }
+  .empty p b { display: block; margin-bottom: 4px; font-size: 17px; color: #173B56; }
+  .qk { justify-content: center; }
+  .qk button { background: #EAF4F9; border-color: #cfe3ee; color: #173B56; padding: 9px 15px; }
+  .tbsec h2 { display: flex; align-items: center; gap: 8px; }
+  .tbsec h2::before { content: ''; width: 4px; height: 18px; border-radius: 2px !important; background: #E8794A; }
+  @media (max-width: 640px) { .tform { padding: 14px 14px 16px; margin-top: 12px; } }
   .tbsec { margin-top: 34px; } .tbsec h2 { margin: 24px 0 10px; font-size: 20px; } .tbsec .tbempty { margin-top: 18px; }
   .tbsec .tbempty a { color: #2684A8; }
 </style>

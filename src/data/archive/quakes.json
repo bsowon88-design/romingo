@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000uei4",
+  "mag": 6.8,
+  "place": "8 km WNW of Nuevo México, Mexico",
+  "time": 1796045761655,
+  "lat": 16.5,
+  "lon": -93.5,
+  "depth": 145,
+  "tsunami": 1,
+  "alert": "green",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4"
+ },
+ {
   "id": "us6000uei0",
   "mag": 5,
   "place": "275 km ESE of Attu Station, Alaska",
@@ -8,7 +20,7 @@
   "lon": 177.1,
   "depth": 10,
   "tsunami": 0,
-  "alert": null,
+  "alert": "green",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei0"
  },
  {
@@ -22,6 +34,18 @@
   "tsunami": 0,
   "alert": null,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsbbta"
+ },
+ {
+  "id": "us6000uehy",
+  "mag": 5.2,
+  "place": "261 km ESE of Attu Station, Alaska",
+  "time": 1796043196359,
+  "lat": 51.8,
+  "lon": 176.6,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": "green",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uehy"
  },
  {
   "id": "us6000uehk",

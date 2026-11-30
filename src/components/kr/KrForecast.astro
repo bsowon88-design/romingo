@@ -39,7 +39,8 @@ const { region, title = '' } = Astro.props;
 <style>
   .kfc h2 small { font-size: 13px; color: var(--sub); font-weight: 600; }
   .kdays { display: grid; grid-template-columns: repeat(9, minmax(70px, 1fr)); gap: 6px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
-  .kdays :global(.kwait) { grid-column: 1 / -1; margin: 0; color: var(--sub); background: #fff; border: 1px dashed var(--line); border-radius: 12px; padding: 14px; }
+  .kdays :global(.kwait) { grid-column: 1 / -1; margin: 0; color: var(--sub); font-weight: 600; background: linear-gradient(135deg, #fff, #F3F9FD); border: 1px dashed #b9d6e6; border-radius: 16px; padding: 16px 18px; }
+  .kdays :global(.kwait)::before { content: "⛅ "; }
   .kdays :global(.kd) { display: flex; flex-direction: column; align-items: center; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 4px; text-align: center; }
   .kdays :global(.kdt) { font-size: 12.5px; font-weight: 700; }
   .kdays :global(.we .kdt) { color: var(--sea); }

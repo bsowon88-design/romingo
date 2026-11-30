@@ -22,7 +22,7 @@ const regs = REGIONS.map(([k, l]) => [k, l, list.filter((o) => o.co.region === k
     <p class="lead">{list.length}개 도시의 숙소 위치 · 공항 이동 · 추천 일정 · 주의할 점</p>
   </PageBanner>
   <input class="fsearch left" type="search" data-fsearch="#glist .gc" placeholder="도시 이름으로 찾기 (예: 오사카, 다낭)" autocomplete="off" aria-label="도시 검색" />
-  <div class="gfil" id="gfil">
+  <div class="gchips" id="gfil">
     <button type="button" class="on" data-r="">전체 <small>{list.length}</small></button>
     {regs.map(([k, l, n]) => <button type="button" data-r={k}>{l} <small>{n}</small></button>)}
   </div>
@@ -57,14 +57,14 @@ const regs = REGIONS.map(([k, l]) => [k, l, list.filter((o) => o.co.region === k
 </script>
 
 <style>
-  .gfil { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; position: sticky; top: 64px; z-index: 4; padding: 8px 0; background: var(--bg); }
-  .gfil button { border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; font-size: 14.5px; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
-  .gfil button small { color: var(--sub); font-weight: 600; margin-left: 2px; }
-  .gfil button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .gfil button.on small { color: rgba(255,255,255,.75); }
-  @media (min-width: 1024px) { .gfil { top: 60px; } }
-  @media (max-width: 760px) { .gfil { top: 86px; } }
-  @media (max-width: 640px) { .gfil { flex-wrap: nowrap; overflow-x: auto; margin: 12px -18px 0; padding: 8px 18px; scrollbar-width: none; } .gfil button { flex: none; } }
+  .gchips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; position: sticky; top: 64px; z-index: 4; padding: 8px 0; background: var(--bg); }
+  .gchips button { border: 1px solid #cfe3ee; background: #fff; color: #173B56; font-weight: 700; font-size: 14.5px; padding: 8px 14px; border-radius: 999px !important; cursor: pointer; font-family: inherit; }
+  .gchips button small { color: var(--sub); font-weight: 600; margin-left: 2px; }
+  .gchips button.on { background: #173B56; border-color: #173B56; color: #fff; }
+  .gchips button.on small { color: rgba(255,255,255,.75); }
+  @media (min-width: 1024px) { .gchips { top: 60px; } }
+  @media (max-width: 760px) { .gchips { top: 86px; } }
+  @media (max-width: 640px) { .gchips { flex-wrap: nowrap; overflow-x: auto; margin: 12px -18px 0; padding: 8px 18px; scrollbar-width: none; } .gchips button { flex: none; } }
   .glist { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 18px; }
   .gc { display: flex; flex-direction: column; text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: transform .15s, box-shadow .15s; }
   .gc:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(90,50,30,.08); }

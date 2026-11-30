@@ -39,3 +39,27 @@
 .fmini { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 1023px) { .fmini { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .fmini { grid-template-columns: 1fr; gap: 8px; } .fmini.lim > :nth-child(n+5) { display: none; } }
+
+/* 12/1 하늘색 카드 정리 (지진·연차·지도 페이지와 같은 틀) */
+.kinfo { position: relative; background: linear-gradient(150deg, #fff 35%, #F3F9FD) !important; border: 1px solid #cfe3ee !important; border-radius: 20px !important; padding: 20px 22px !important; box-shadow: 0 8px 22px rgba(23,59,86,.07); overflow: hidden; }
+.kinfo dl { display: grid; grid-template-columns: auto 1fr; gap: 0; margin: 0; font-size: 15px; }
+.kinfo dt { display: flex; align-items: center; gap: 8px; font-weight: 800; color: #173B56; font-size: 13.5px; padding: 9px 14px 9px 0; white-space: nowrap; border-top: 1px solid #e4eef4; }
+.kinfo dd { margin: 0; padding: 10px 0; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.55; border-top: 1px solid #e4eef4; }
+.kinfo dt:first-of-type, .kinfo dt:first-of-type + dd { border-top: 0; }
+.kinfo dt i { width: 28px; height: 28px; display: grid; place-items: center; font-style: normal; font-size: 14px; border-radius: 9px; background: #E4F1FA; flex: none; }
+.kabout { margin-top: 30px; padding: 22px 24px 14px 28px; position: relative; background: linear-gradient(135deg, #fff, #F3F9FD); border: 1px solid #cfe3ee; border-radius: 20px; overflow: hidden; }
+.kabout::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--coral); }
+.kabout h2 { margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+.kabout h2::before { content: '📖'; width: 34px; height: 34px; display: grid; place-items: center; font-size: 17px; border-radius: 11px; background: #FBE3D8; }
+.kabout p { margin: 0 0 10px; line-height: 1.85; font-size: 16px; }
+.kempty { background: linear-gradient(135deg, #fff, #F3F9FD); border: 1px dashed #b9d6e6; border-radius: 16px; font-weight: 600; }
+.ksrcnote { display: flex; gap: 12px; align-items: flex-start; padding: 14px 18px; background: linear-gradient(135deg, #fff, #F3F9FD); border: 1px solid #cfe3ee; border-radius: 16px; }
+.ksrcnote::before { content: 'ℹ️'; width: 32px; height: 32px; flex: none; display: grid; place-items: center; font-size: 15px; border-radius: 10px; background: #E4F1FA; }
+@media (max-width: 760px) {
+  .kinfo { padding: 14px 16px !important; }
+  .kinfo dl { font-size: 14.5px; }
+  .kinfo dt { padding-right: 10px; font-size: 13px; }
+  .kinfo dt i { width: 24px; height: 24px; font-size: 12.5px; }
+  .kabout { padding: 18px 16px 10px 20px; }
+  .kabout p { font-size: 15px; }
+}

@@ -19,7 +19,9 @@ import Base from '../../layouts/Base.astro';
 import { GUIDES } from '../../data/guides.js';
 import { cityBySlug } from '../../data/cities.js';
 import { bySlug } from '../../data/countries.js';
-import { entryOf } from '../../data/entry.js';
+import { entryOf, ENTRY_CHECKED, KIND_KO } from '../../data/entry.js';
+import { tzDiff, tzDiffText } from '../../data/countries.js';
+import { SITE_URL } from '../../site.js';
 import { HAS_CLIMATE, bestMonths } from '../../data/weather.js';
 
 export function getStaticPaths() {
@@ -39,9 +41,29 @@ const best = HAS_CLIMATE(city.slug) ? bestMonths(city.slug) : [];
 const nowM = +new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date());
 import { AIRPORT_EXTRA } from '../../data/airportExtra.js';
 const AX = AIRPORT_EXTRA[city.slug] || {};
+
+// 핵심 사실(보이는 문장과 검색용 구조화 데이터를 같은 배열에서 만듦)
+const facts = [];
+if (en) facts.push([`${city.ko} 여행, 한국 여권으로 비자가 필요한가요?`, `${co.ko} 입국은 ${en.kind === 'free' && en.stay ? en.stay : `${KIND_KO[en.kind]?.label || ''}${en.stay ? ` · ${en.stay}` : ''}`}${en.until ? ` (${en.until.replace(/-/g, '.')}까지 한시)` : ''}이에요. 한국 일반 여권·관광 목적 기준이고 ${ENTRY_CHECKED.replace(/-/g, '.')}에 확인한 내용이에요. 규칙은 바뀔 수 있으니 출발 전 공식 안내를 확인하세요.`]);
+if (!co.tzMore) { const d = tzDiff(co.tz); facts.push([`${city.ko}와 한국의 시차는?`, `${d === 0 ? '한국과 시차가 없어요' : `${tzDiffText(d)}이에요`}.${d !== 0 && ['Europe', 'America', 'Australia', 'Pacific'].some((r) => co.tz.startsWith(r)) ? ' 서머타임 기간에는 1시간 달라질 수 있어요.' : ''}`]); }
+if (co.currency || co.volt) facts.push([`${city.ko}의 통화와 전압·플러그는?`, `${co.currency ? `통화는 ${co.currency}` : ''}${co.currency && co.volt ? ', ' : ''}${co.volt ? `전압은 ${co.volt}${co.plug ? `, 플러그는 ${co.plug}` : ''}${co.adapter ? '이라 변환 어댑터가 필요해요' : ''}` : ''}${co.currency || co.volt ? '.' : ''}`]);
+if (co.emergency?.length) facts.push([`${city.ko}에서 위급할 때 연락처는?`, `현지 ${co.emergency.map(([n, num]) => `${n} ${num}`).join(', ')}. 자세한 연락처는 ${co.ko} 페이지에서 볼 수 있어요.`]);
+if (best.length) facts.push([`${city.ko} 여행하기 좋은 달은?`, `월평균 기온과 강수량 기록으로 보면 ${best.map((m) => `${m}월`).join('·')}이에요. 달마다 날씨는 날씨 페이지에서 볼 수 있어요.`]);
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '홈', item: SITE_URL + '/' },
+      { '@type': 'ListItem', position: 2, name: co.ko, item: `${SITE_URL}/country/${co.slug}/` },
+      { '@type': 'ListItem', position: 3, name: `${city.ko} 여행가이드`, item: `${SITE_URL}/guide/${city.slug}/` },
+    ] },
+    ...(facts.length ? [{ '@type': 'FAQPage', mainEntity: facts.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
+  ],
+};
 const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천 일정·주의할 점`;
 ---
 <Base title={title} desc={`${city.ko} 자유여행 준비: ${g.intro}`}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <p class="crumb"><a href="/">홈</a> › <a href={`/country/${co.slug}/`}>{co.ko}</a> › {city.ko} 여행가이드</p>
 
   <section class:list={['ghero', 'hasbg', { photo: ph }]} style={`--c1:${co.color[0]};--c2:${co.color[1]}`}>
@@ -70,6 +92,13 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
     <a class="q" href={`/country/${co.slug}/`}><span>안전·환율·긴급번호</span><b>{co.ko} 정보 보기 →</b></a>
   </div>
 
+  {facts.length > 0 && (
+    <section class="facts" id="facts" aria-label={`${city.ko} 핵심 정보`}>
+      <h2>{city.ko} 가기 전 핵심 정보</h2>
+      <dl>{facts.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+      <p class="fsrc">입국 정보는 한국 외교부·각국 공식 안내, 시차는 현지 표준시, 날씨는 NASA POWER 월평균 기록 기준이에요. 정확한 값은 출발 전 공식 사이트에서 다시 확인하세요.</p>
+    </section>
+  )}
 
   {spots.length > 0 && (
     <>
@@ -172,6 +201,13 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
   .ghero :global(.pcredit) { right: 14px; bottom: 8px; top: auto; }
   @media (max-width: 620px) { .quick { grid-template-columns: 1fr 1fr; gap: 8px; } .q { padding: 11px 12px; } .q b { font-size: 14.5px; } .ghero { padding: 16px 14px 24px; min-height: 250px; border-radius: 14px !important; } .ghero.photo { min-height: 270px; } .ghero h1 { font-size: 30px; } .ghero h1 small { font-size: 15px; } .ghero .gintro { font-size: 13.5px; } .gpills span { font-size: 12px; padding: 4px 10px; } }
   .addtrip { display: inline-block; margin-top: 12px; text-decoration: none; font-weight: 700; color: var(--sea); background: #f2f6f9; border: 1px solid #d9e1e6; border-radius: 999px !important; padding: 8px 14px; }
+  .facts { margin-top: 34px; }
+  .facts h2 { margin: 0 0 14px; }
+  .facts dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+  .facts dl > div { padding: 14px 16px; background: #F7FAFC; border: 1px solid #e1edf3; border-radius: 14px !important; }
+  .facts dt { margin: 0 0 6px; font-size: 14.5px; font-weight: 800; color: #173B56; letter-spacing: -0.02em; }
+  .facts dd { margin: 0; font-size: 14px; line-height: 1.65; color: #243c4e; }
+  .facts .fsrc { margin: 10px 2px 0; font-size: 12.5px; color: var(--sub); }
   .toc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
   .toc a { text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 999px !important; padding: 6px 12px; font-size: 13.5px; font-weight: 600; }
   .ytmore { display: inline-block; margin-top: 12px; color: var(--sea); font-weight: 700; text-decoration: none; }

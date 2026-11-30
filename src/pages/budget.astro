@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import PageBanner from '../components/PageBanner.astro';
+import { rateList } from '../data/load.js';
+
+const date = rateList[0]?.line?.date || '';
+const data = rateList.map((r) => ({ cur: r.cur, name: r.name, ko: r.c.ko, value: r.value, unit: r.unit }));
+---
+<Base band="k:country:singapore" blocks={true} title="여행 경비 계산기 - 인원·일정별 총 경비와 1인당 비용" desc="항공권, 숙소, 식비, 교통, 관광비를 직접 넣으면 총 경비와 1인당 비용, 현지 통화 환산액까지 계산해 줘요. 금액은 입력한 값만 사용하고 기기에만 저장돼요.">
+  <PageBanner name="budget">
+    <p class="crumb"><a href="/">홈</a> › 경비 계산기</p>
+    <h1>여행 경비 계산기</h1>
+    <p class="lead">내가 알아본 금액을 넣으면 총 경비와 1인당 비용을 바로 계산해요. 입력한 값은 이 기기에만 저장돼요.</p>
+  </PageBanner>
+
+  <div class="bwrap">
+    <section class="card2 bin">
+      <h2>기본 정보</h2>
+      <div class="grid2">
+        <label>인원 (명)<input id="ppl" type="number" inputmode="numeric" min="1" value="2" /></label>
+        <label>여행 일수 (박)<input id="nights" type="number" inputmode="numeric" min="0" value="3" /></label>
+      </div>
+      <h2>들어가는 비용 <small>모두 원화로 직접 입력해요</small></h2>
+      <div class="grid2">
+        <label>항공권 (1인 왕복)<input id="air" type="number" inputmode="numeric" min="0" placeholder="직접 입력" /></label>
+        <label>숙소 (1박, 방 전체)<input id="stay" type="number" inputmode="numeric" min="0" placeholder="직접 입력" /></label>
+        <label>식비 (1인 하루)<input id="food" type="number" inputmode="numeric" min="0" placeholder="직접 입력" /></label>
+        <label>교통비 (1인 하루)<input id="move" type="number" inputmode="numeric" min="0" placeholder="직접 입력" /></label>
+        <label>관광·체험 (1인 전체)<input id="act" type="number" inputmode="numeric" min="0" placeholder="직접 입력" /></label>
+        <label>쇼핑·기타 (1인 전체)<input id="etc" type="number" inputmode="numeric" min="0" placeholder="직접 입력" /></label>
+      </div>
+      <p class="hint">예상 금액을 알고 싶다면 가고 싶은 도시의 가이드와 항공사·예약 사이트에서 확인한 값을 넣어 주세요. 트립베리는 가격을 대신 제시하지 않아요.</p>
+    </section>
+
+    <section class="card2 bout">
+      <h2>계산 결과</h2>
+      <p class="tot"><small>총 경비</small><b id="rtot">0원</b></p>
+      <p class="tot per"><small>1인당</small><b id="rper">0원</b></p>
+      <p class="tot per"><small>하루 평균(1인)</small><b id="rday">0원</b></p>
+      <ul class="brk" id="rbrk"></ul>
+      <div class="cvt">
+        <label>현지 통화로 보기
+          <select id="cur">
+            <option value="">선택 안 함</option>
+            {data.map((r) => <option value={r.cur}>{r.ko} ({r.name})</option>)}
+          </select>
+        </label>
+        <p class="cres" id="cres"></p>
+      </div>
+      <p class="src">환율은 한국은행 매매기준율{date && ` ${date}`} 기준이에요. 실제 환전·카드 결제 금액과는 차이가 있어요.</p>
+      <div class="acts"><button type="button" id="reset" class="ghost">모두 지우기</button><a class="ghost" href="/rates/">환율 자세히 보기</a></div>
+    </section>
+  </div>
+</Base>
+
+<script is:inline define:vars={{ RATES: data }}>
+(function () {
+  var K = 'tb-budget', ids = ['ppl', 'nights', 'air', 'stay', 'food', 'move', 'act', 'etc', 'cur'];
+  var $ = function (i) { return document.getElementById(i); };
+  var fmt = function (n) { return Math.round(n).toLocaleString('ko-KR'); };
+  var num = function (i) { var v = parseFloat($(i).value); return isFinite(v) && v > 0 ? v : 0; };
+  try { var s = JSON.parse(localStorage.getItem(K) || 'null'); if (s) ids.forEach(function (i) { if (s[i] != null) $(i).value = s[i]; }); } catch (e) {}
+  function calc() {
+    var p = Math.max(1, num('ppl')), n = num('nights'), d = n + 1;
+    var parts = [
+      ['항공권', num('air') * p], ['숙소', num('stay') * n], ['식비', num('food') * p * d],
+      ['교통비', num('move') * p * d], ['관광·체험', num('act') * p], ['쇼핑·기타', num('etc') * p],
+    ];
+    var tot = parts.reduce(function (a, b) { return a + b[1]; }, 0);
+    $('rtot').textContent = fmt(tot) + '원';
+    $('rper').textContent = fmt(tot / p) + '원';
+    $('rday').textContent = fmt(tot / p / d) + '원';
+    $('rbrk').innerHTML = parts.filter(function (x) { return x[1] > 0; }).map(function (x) {
+      return '<li><span>' + x[0] + '</span><b>' + fmt(x[1]) + '원</b><i>' + (tot ? Math.round((x[1] / tot) * 100) : 0) + '%</i></li>';
+    }).join('');
+    var c = $('cur').value, r = RATES.filter(function (x) { return x.cur === c; })[0];
+    $('cres').textContent = r && tot ? '총 경비 약 ' + fmt((tot / r.value) * r.unit) + ' ' + r.name + ' / 1인당 약 ' + fmt((tot / p / r.value) * r.unit) + ' ' + r.name : '';
+    try { var o = {}; ids.forEach(function (i) { o[i] = $(i).value; }); localStorage.setItem(K, JSON.stringify(o)); } catch (e) {}
+  }
+  ids.forEach(function (i) { $(i).addEventListener('input', calc); $(i).addEventListener('change', calc); });
+  $('reset').addEventListener('click', function () { ids.forEach(function (i) { $(i).value = i === 'ppl' ? 2 : i === 'nights' ? 3 : ''; }); calc(); });
+  calc();
+})();
+</script>
+
+<style>
+  .bwrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; align-items: start; margin-top: 8px; }
+  .card2 { background: #fff; border: 1px solid #e5edf3; border-radius: 18px !important; padding: 22px 24px; box-shadow: 0 10px 30px rgba(15,34,51,.08); }
+  .card2 h2 { margin: 0 0 12px; font-size: 18px; color: #173B56; }
+  .card2 h2 small { font-size: 12.5px; font-weight: 500; color: var(--sub); margin-left: 6px; }
+  .bin h2:not(:first-child) { margin-top: 20px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #173B56; min-width: 0; }
+  input, select { font: inherit; font-weight: 500; padding: 11px 12px; border: 1px solid #cfdde7; background: #fff; border-radius: 10px !important; width: 100%; box-sizing: border-box; }
+  input:focus, select:focus { outline: 2px solid #2684A8; outline-offset: 1px; }
+  .hint, .src { margin: 12px 2px 0; font-size: 12.5px; line-height: 1.6; color: var(--sub); }
+  .tot { margin: 0 0 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .tot small { font-size: 13px; color: var(--sub); }
+  .tot b { font-size: 30px; color: #E8794A; letter-spacing: -0.03em; }
+  .tot.per b { font-size: 20px; color: #173B56; }
+  .brk { list-style: none; margin: 14px 0; padding: 0; border-top: 1px solid #e5edf3; }
+  .brk :global(li) { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid #eef3f7; font-size: 14px; }
+  .brk :global(li span) { flex: 1; }
+  .brk :global(li b) { font-weight: 800; color: #173B56; }
+  .brk :global(li i) { width: 40px; text-align: right; font-style: normal; color: var(--sub); }
+  .cvt { margin-top: 6px; }
+  .cres { margin: 10px 0 0; font-weight: 800; color: #2684A8; font-size: 14.5px; }
+  .acts { display: flex; gap: 8px; margin-top: 14px; }
+  .ghost { font: inherit; font-size: 13px; font-weight: 700; padding: 9px 14px; border: 1px solid #cfdde7; background: #fff; color: #173B56; border-radius: 999px !important; cursor: pointer; text-decoration: none; }
+  @media (max-width: 820px) { .bwrap { grid-template-columns: 1fr; } .card2 { padding: 18px 16px; } .tot b { font-size: 26px; } }
+</style>

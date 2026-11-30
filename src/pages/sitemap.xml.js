@@ -16,6 +16,7 @@ export function GET() {
     ['/country/', now],
     ['/safety/', now],
     ['/rates/', now],
+    ['/budget/', now],
     ['/guide/', null],
     ['/quakes/', now],
     ['/disasters/', now],

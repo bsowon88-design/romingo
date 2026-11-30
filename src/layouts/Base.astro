@@ -2,8 +2,10 @@
 import { SITE_NAME, SITE_TAGLINE, SITE_URL, SITE_DESC, MOFA_URL } from '../site.js';
 import Icon from '../components/Icon.astro';
 import { SEARCH_INDEX, ALARM_INDEX } from '../data/search.js';
-import { ALARM_KO } from '../data/load.js';
+import { ALARM_KO, latestAdjusts } from '../data/load.js';
 import { photoOf } from '../data/photos.js';
+import ratesData from '../data/archive/rates.json';
+import { popularCities } from '../data/popular.js';
 const { title, desc = SITE_DESC, noindex = false, bare = false, blocks = false, band = '' } = Astro.props;
 const full = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} - ${SITE_TAGLINE}`;
 // band="k:country:vietnam" 처럼 쓰면 Unsplash 대표 사진(작가 표기는 /credits 에 이미 있음)을 상단 띠로 씀
@@ -40,6 +42,19 @@ const allMenu = [
   ['국내여행', [['/domestic/', '', '국내여행 홈'], ['/domestic/festival/', '', '축제 달력']]],
   ['여행 정보', [['/weather/', '', '날씨'], ['/safety/', '', '안전 정보'], ['/map/', '', '안전 지도'], ['/rates/', '', '환율'], ['/holidays/', '', '연차 꿀팁'], ['/visa-free/', '', '비자 없이 갈 수 있는 곳'], ['/first-trip/', '', '처음 해외여행'], ['/checklist/', '', '여행 체크리스트'], ['/time/', '', '세계 시각'], ['/my/', '', '나의 여행']]],
 ];
+// PC 메뉴 묶음 — [이름, 대표 주소, [[주소, 이름], ...]]
+const groups = [
+  ['해외여행', '/country/', [['/popular/', '인기 도시'], ['/country/', '나라별'], ['/guide/', '여행가이드'], ['/find/', '여행지 찾기'], ['/compare/', '여행지 비교'], ['/compare/country/', '나라 비교'], ['/visa-free/', '비자 없이 갈 수 있는 곳'], ['/first-trip/', '처음 해외여행'], ['/videos/', '여행 영상']]],
+  ['국내여행', '/domestic/', [['/domestic/', '국내여행 홈'], ['/domestic/festival/', '축제 달력']]],
+  ['안전·날씨', '/safety/', [['/safety/', '안전 정보'], ['/map/', '안전 지도'], ['/weather/', '날씨']]],
+  ['환율·도구', '/rates/', [['/rates/', '환율'], ['/holidays/', '연차 꿀팁'], ['/time/', '세계 시각'], ['/checklist/', '여행 체크리스트'], ['/my/', '나의 여행']]],
+];
+// 맨 위 안내 줄 — 이미 모아 둔 자료만
+const usd = ratesData?.USD;
+const usdPct = usd?.hist?.length > 1 ? ((usd.hist[usd.hist.length - 1] - usd.hist[usd.hist.length - 2]) / usd.hist[usd.hist.length - 2]) * 100 : null;
+const topCity = popularCities(1).list[0];
+const adj0 = latestAdjusts[0];
+const adjShort = adj0 ? adj0.title.slice(0, 26) : '';
 const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (href === '/safety/' && (path.startsWith('/quakes') || path.startsWith('/disasters') || path.startsWith('/quake/'))));
 ---
 <!doctype html>
@@ -86,9 +101,29 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
 </head>
 <body class:list={{ home: bare, photo: heroPhoto, photom: heroPhotoM, bdark: !!bandUrl }} style={bandUrl ? `--bandimg:url('${bandUrl}')` : (band ? `--bandimg:url('/bg/${band}.webp')` : undefined)}>
   
+  <div class="tstrip">
+    <div class="tsin">
+      <span class="tsd" id="mastdate"></span>
+      {usd && <a href="/rates/">오늘 환율 <b>USD {usd.value.toLocaleString('ko-KR')}원</b>{usdPct != null && Math.abs(usdPct) >= 0.05 && <span class={usdPct > 0 ? 'up' : 'dn'}>{usdPct > 0 ? '▲' : '▼'} {Math.abs(usdPct).toFixed(1)}%</span>}</a>}
+      {topCity && <a href="/popular/">이번 주 출발 항공편 1위 <b>{topCity.ko} {topCity.flights}편</b></a>}
+      {adj0 && <a href="/safety/#adjust">최근 외교부 경보 <b>{adjShort}</b></a>}
+    </div>
+  </div>
   <header class="top">
     <div class="wrap top-in">
       <a href="/" class="logo"><img class="logo-img" src="/favicon-48.png" srcset="/favicon-48.png 1x, /logo-96.png 2x" width="32" height="32" alt="트립베리 홈" /><span class="logo-txt">트립베리</span><small>여행 정보</small></a>
+      {path !== '/' && <button type="button" class="spill" id="sopen2"><Icon name="search" size={18} /><span>나라·도시·국내 여행지 검색</span></button>}
+      <nav id="gnav" class="gnav" aria-label="주 메뉴">
+        {groups.map(([label, href, items]) => (
+          <div class="ng">
+            <a href={href} class:list={['gl', { on: items.some(([h]) => isOn(h)) }]}>{label}<svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+            <div class="ndrop">
+              {items.map(([h, l]) => <a href={h} class:list={{ cur: path === h }}>{l}</a>)}
+            </div>
+          </div>
+        ))}
+        <a href="/prep/" class:list={['hot', { on: isOn('/prep/') }]}>여행 준비</a>
+      </nav>
       <nav id="mainnav">
         {nav.map(([href, label, icon]) => (
           <a href={href} class:list={{ on: isOn(href), hot: href === '/prep/' }}><Icon name={icon} size={18} />{label}</a>
@@ -162,6 +197,7 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
     const open = () => { if (!box) return; box.hidden = false; document.body.classList.add('noscroll'); setTimeout(() => q?.focus(), 30); };
     const close = () => { if (!box) return; box.hidden = true; document.body.classList.remove('noscroll'); };
     document.getElementById('sopen')?.addEventListener('click', open);
+    document.getElementById('sopen2')?.addEventListener('click', open);
 
     // 공유하기 — 폰은 공유 창(카톡 등), PC는 주소 복사
     const toast = (msg: string) => {
@@ -860,4 +896,32 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   .foot a { color: #d3e6ef; }
   @media (max-width: 1260px) { .foot { margin-left: 0; margin-right: 0; } }
   @media (max-width: 760px) { .foot { margin: 48px 0 0; padding-bottom: 100px; } }
+  /* 맨 위 안내 줄 · 헤더 검색 · 펼침 메뉴 (PC) */
+  .tstrip, .spill, .top nav.gnav, .ndrop { display: none; }
+  @media (min-width: 1024px) {
+    .tstrip { display: block; background: #F2F8FB; border-bottom: 1px solid #e1ecf2; font-size: 12.5px; color: #34495a; }
+    .tsin { max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; align-items: center; gap: 24px; }
+    .tsd { margin-right: auto; font-weight: 700; letter-spacing: .04em; color: #5d7282; }
+    .tsin a { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; white-space: nowrap; }
+    .tsin a:hover { color: #2684A8; }
+    .tsin b { color: #173B56; }
+    .tsin .up { color: #D9534F; font-weight: 700; } .tsin .dn { color: #2684A8; font-weight: 700; }
+    #mainnav { display: none !important; }
+    .top nav.gnav { display: flex; }
+    .top-in { grid-template-areas: 'search logo act' 'nav nav nav' !important; }
+    .spill { grid-area: search; justify-self: start; display: inline-flex; align-items: center; gap: 8px; width: 270px; padding: 10px 16px; border: 1px solid #dcebf5; border-radius: 999px !important; background: #F5FAFC; color: #6b8090; font: inherit; font-size: 14px; cursor: pointer; }
+    .spill:hover { border-color: #2684A8; color: #173B56; background: #fff; }
+    .gnav { gap: 6px; }
+    .gnav .ng { position: relative; display: flex; align-items: stretch; }
+    .gnav .ng > a { gap: 5px; padding: 0 18px; font-size: 15.5px; }
+    .gnav .car { width: 12px; height: 12px; color: #9fb0bc; transition: transform .15s; }
+    .gnav .ng:hover .car, .gnav .ng:focus-within .car { transform: rotate(180deg); color: #2684A8; }
+    .gnav .ng > a.on::after { left: 18px; right: 18px; }
+    .ndrop { display: none; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); min-width: 220px; padding: 8px; background: #fff; border: 1px solid #dcebf5; border-radius: 16px !important; box-shadow: 0 16px 36px rgba(23,59,86,.17); z-index: 40; }
+    .gnav .ng:hover .ndrop, .gnav .ng:focus-within .ndrop { display: block; }
+    .top nav .ndrop a { display: flex; align-items: center; height: auto; padding: 10px 14px; font-size: 14.5px; font-weight: 700; letter-spacing: 0; color: #243c4e; border-radius: 10px !important; }
+    .top nav .ndrop a:hover { background: #EEF4F8; color: #173B56; }
+    .top nav .ndrop a.cur { color: #2684A8; background: #F2F8FB; }
+    .top nav .ndrop a::after { display: none !important; }
+  }
 </style>

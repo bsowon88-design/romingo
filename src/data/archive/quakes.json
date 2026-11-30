@@ -1,5 +1,41 @@
 [
  {
+  "id": "us6000uegc",
+  "mag": 5.2,
+  "place": "Kermadec Islands region",
+  "time": 1796022745239,
+  "lat": -28.1,
+  "lon": -178.1,
+  "depth": 93,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uegc"
+ },
+ {
+  "id": "us6000ueg6",
+  "mag": 5.4,
+  "place": "287 km ESE of Attu Station, Alaska",
+  "time": 1796021574844,
+  "lat": 52.2,
+  "lon": 177.3,
+  "depth": 10,
+  "tsunami": 1,
+  "alert": "green",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueg6"
+ },
+ {
+  "id": "us6000uefc",
+  "mag": 5.3,
+  "place": "281 km ESE of Attu Station, Alaska",
+  "time": 1796016119417,
+  "lat": 51.6,
+  "lon": 176.8,
+  "depth": 10,
+  "tsunami": 1,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uefc"
+ },
+ {
   "id": "attpauwe",
   "mag": 5.5,
   "place": "274 km SSE of Attu Station, Alaska",
@@ -950,11 +986,11 @@
  {
   "id": "us7000tyw8",
   "mag": 5.3,
-  "place": "17 km ESE of Comandău, Romania",
-  "time": 1794962936305,
+  "place": "16 km ESE of Comandău, Romania",
+  "time": 1794962935603,
   "lat": 45.7,
-  "lon": 26.5,
-  "depth": 132,
+  "lon": 26.4,
+  "depth": 126,
   "tsunami": 0,
   "alert": "green",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tyw8"
@@ -962,10 +998,10 @@
  {
   "id": "us7000tyw6",
   "mag": 5.2,
-  "place": "3 km SSE of Karakenja, Tajikistan",
-  "time": 1794962791279,
+  "place": "3 km SE of Karakenja, Tajikistan",
+  "time": 1794962791332,
   "lat": 39.2,
-  "lon": 71.5,
+  "lon": 71.6,
   "depth": 10,
   "tsunami": 0,
   "alert": null,

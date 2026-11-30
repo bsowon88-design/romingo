@@ -76,6 +76,18 @@ const regs = REGIONS.map(([k, l]) => [k, l, list.filter((o) => o.co.region === k
   .gco { font-size: 12.5px; color: var(--sub); font-weight: 700; }
   .gi { font-size: 14.5px; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .go { color: var(--sea); font-weight: 700; margin-top: 4px; }
+  @media (max-width: 640px) {
+    .glist { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .gtop { padding: 10px 10px; gap: 7px; }
+    .gtop.photo { min-height: 92px; }
+    .gtop b { font-size: 17px; }
+    .gtop :global(.flag) { width: 24px; height: auto; }
+    .gtop :global(.pcredit) { top: 6px; bottom: auto; right: 6px; max-width: 80%; }
+    .gb { padding: 9px 11px 11px; gap: 3px; }
+    .gco { font-size: 12.5px; }
+    .gi { font-size: 13.5px; line-height: 1.45; -webkit-line-clamp: 2; }
+    .go { font-size: 13.5px; margin-top: 2px; }
+  }
 </style>
 
 <style is:global>

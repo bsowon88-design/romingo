@@ -854,6 +854,13 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   .phead h1 { font-size: 48px; letter-spacing: -0.045em; font-weight: 800; margin: 10px 0; }
   .phead .pcat, .phead .ptag { display: inline-block; margin: 0 3px; }
   @media (max-width: 760px) { .phead h1 { font-size: 30px; } }
+  /* 모바일 터치·글자 최소 크기 (11/30 점검) */
+  @media (max-width: 760px) {
+    .foot-links a { display: inline-block; padding: 12px 4px; }
+    main.wrap .crumb a { display: inline-block; padding: 10px 2px; }
+    .toc a { padding-top: 9px; padding-bottom: 9px; }
+    .badge, .mchip { font-size: max(12px, 1em); }
+  }
   @media (max-width: 760px) { main.wrap > .crumb { margin-top: 26px; } main.wrap > h1 { font-size: 31px; } main.wrap > .lead { font-size: 14.5px; } }
   /* 맨 위 한 줄 */
   @media (min-width: 1024px) {

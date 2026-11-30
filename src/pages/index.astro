@@ -432,6 +432,7 @@ const QUICK = [
     .eyebrow i, .eyebrow span + i + span { display: none; }
     .toc a:nth-child(4) { border-left: 1px solid #e4eaee; }
     .hero .lead { font-size: 14.5px; }
+    .hot a { display: inline-block; padding: 6px 0 4px; }
     .search input { padding: 13px 14px; font-size: 15px; }
     .search button { padding: 0 18px; }
     .toc a { padding: 11px 10px 12px; }
@@ -498,6 +499,11 @@ const QUICK = [
   .gcol.wide .gphn b { font-size: 28px; }
   .gcol.wide .gbody { display: flex; flex-direction: column; justify-content: center; padding: 8px 0; }
   @media (max-width: 760px) { .gcol.wide { grid-column: auto; display: block; } .gcol.wide .gph { aspect-ratio: 16 / 9; } .gcol.wide .gphn b { font-size: 22px; } .gtop2 { gap: 8px; padding: 12px 12px 4px; } .gpill { padding: 6px 12px 2px; } }
+  @media (max-width: 760px) {
+    .gcols { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 18px; gap: 12px !important; margin: 0 -18px; padding: 0 18px 10px; scrollbar-width: none; }
+    .gcols::-webkit-scrollbar { display: none; }
+    .gcol { flex: 0 0 82%; scroll-snap-align: start; align-self: flex-start; }
+  }
   .gtop2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 16px 6px; }
   .gfeat { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 6px; text-decoration: none; border: 1px solid #e3ecf1; border-radius: 12px !important; background: #fff; transition: border-color .15s, box-shadow .15s; }
   .gfeat:hover { border-color: #2684A8; box-shadow: 0 4px 12px rgba(15,34,51,.1); }

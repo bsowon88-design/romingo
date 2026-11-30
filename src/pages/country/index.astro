@@ -279,6 +279,7 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
   .myrow :global(.tbchips a) { padding: 8px 14px; background: #fff; border: 1px solid #dfe7ec; border-radius: 999px !important; text-decoration: none; color: #0f2233; font-weight: 700; font-size: 14px; }
   .cmpgo { display: inline-block; margin: 2px 0 14px; padding: 9px 16px; background: #0f2233; color: #fff; text-decoration: none; font-weight: 800; font-size: 14px; border-radius: 999px !important; }
   #hl[hidden], .myrow[hidden], #fav-box[hidden], #rec-box[hidden] { display: none; }
+  .favc::after { content: ''; position: absolute; inset: -8px; }
   @media (max-width: 520px) { .cx { flex-basis: 62vw; } .favc { top: 7px; right: 7px; width: 30px; height: 30px; font-size: 16px; } }
 
   .vtog { flex-wrap: wrap; }

@@ -1,8 +1,8 @@
 ---
 // 메뉴 페이지 맨 위 머리글 — 사진 없이 글자와 선으로만 (여행잡지 스타일). name 은 예전 호환용으로 받기만 함.
-const { name = '' } = Astro.props;
+const { name = '', slim = false } = Astro.props;
 ---
-<section class="pbn" data-name={name}>
+<section class="pbn" data-name={name} data-slim={slim ? "1" : undefined}>
   <div class="pbn-in"><slot /></div>
 </section>
 
@@ -13,7 +13,12 @@ const { name = '' } = Astro.props;
   .pbn-in :global(.crumb a) { color: #243c4e; text-decoration: none; }
   .pbn-in :global(h1) { margin: 0 0 14px; font-size: 60px; line-height: 1.12; letter-spacing: -0.03em; font-weight: 800; color: #0f2233; }
   .pbn-in :global(.lead) { word-break: keep-all; margin: 0 auto; max-width: 40em; color: #243c4e; font-size: 17px; line-height: 1.65; font-weight: 500; }
+  .pbn[data-slim] { min-height: 190px; padding: 34px 0 24px; margin-bottom: 20px; }
+  .pbn[data-slim] :global(h1) { font-size: 42px; margin-bottom: 10px; }
+  .pbn[data-slim] :global(.lead) { font-size: 15.5px; }
   @media (max-width: 760px) {
+    .pbn[data-slim] { min-height: 150px; padding: 24px 0 18px; }
+    .pbn[data-slim] :global(h1) { font-size: 28px; }
     .pbn { margin-bottom: 28px; padding: 34px 0 28px; min-height: 270px; }
     .pbn-in :global(h1) { font-size: 34px; }
     .pbn-in :global(.lead) { font-size: 14.5px; }

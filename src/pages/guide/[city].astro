@@ -96,6 +96,11 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
     <section class="facts" id="facts" aria-label={`${city.ko} 핵심 정보`}>
       <h2>{city.ko} 가기 전 핵심 정보</h2>
       <dl>{facts.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+      <div class="fgo">
+        <a href={`/budget/${co.cur ? `?cur=${co.cur}` : ''}`}>{co.cur ? `${co.curName || '현지 통화'}로 경비 계산` : '경비 계산하기'}</a>
+        <a href={`/my/?city=${city.slug}`}>나의 여행에 담기</a>
+        <a href="/checklist/">출발 전 점검하기</a>
+      </div>
       <p class="fsrc">입국 정보는 한국 외교부·각국 공식 안내, 시차는 현지 표준시, 날씨는 NASA POWER 월평균 기록 기준이에요. 정확한 값은 출발 전 공식 사이트에서 다시 확인하세요.</p>
     </section>
   )}
@@ -207,6 +212,10 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
   .facts dl > div { padding: 14px 16px; background: #F7FAFC; border: 1px solid #e1edf3; border-radius: 14px !important; }
   .facts dt { margin: 0 0 6px; font-size: 14.5px; font-weight: 800; color: #173B56; letter-spacing: -0.02em; }
   .facts dd { margin: 0; font-size: 14px; line-height: 1.65; color: #243c4e; }
+  .facts .fgo { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .facts .fgo a { padding: 9px 16px; border: 1.5px solid #173B56; color: #173B56; font-size: 13.5px; font-weight: 800; text-decoration: none; border-radius: 999px !important; background: #fff; }
+  .facts .fgo a:first-child { border-color: #E8794A; background: #E8794A; color: #fff; }
+  .facts .fgo a:hover { box-shadow: 0 6px 16px -8px rgba(15,34,51,.5); }
   .facts .fsrc { margin: 10px 2px 0; font-size: 12.5px; color: var(--sub); }
   .toc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
   .toc a { text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 999px !important; padding: 6px 12px; font-size: 13.5px; font-weight: 600; }

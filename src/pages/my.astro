@@ -16,7 +16,7 @@ const labels = {
 const quick = ['danang', 'osaka', 'tokyo', 'bangkok', 'cebu', 'taipei'];
 ---
 <Base band="p-yasaka" title="나의 여행 - D-day·안전·날씨·환율 한눈에" desc="여행지와 날짜를 넣어 두면 D-day, 도시 안전 현황, 여행 기간 날씨, 환율, 오늘 운항 현황을 한 화면에서 확인할 수 있어요." noindex>
-  <PageBanner name="my">
+  <PageBanner name="my" slim>
     <p class="crumb"><a href="/">홈</a> › 나의 여행</p>
     <h1>나의 여행</h1>
     <p class="lead">여행지와 날짜만 넣어 두면 <b>D-day · 안전 · 날씨 · 환율 · 운항</b>을 한 화면에서 확인<br /><small>로그인 없이 이 브라우저에만 저장돼요.</small></p>
@@ -87,6 +87,7 @@ const quick = ['danang', 'osaka', 'tokyo', 'bangkok', 'cebu', 'taipei'];
   const $from = document.getElementById('t-from') as HTMLInputElement;
   const $to = document.getElementById('t-to') as HTMLInputElement;
   $from.min = today();
+  try { const qc = new URLSearchParams(location.search).get('city'); if (qc && [...$city.options].some((o) => o.value === qc)) { $city.value = qc; document.getElementById('tform')?.scrollIntoView({ block: 'center' }); $from.focus(); } } catch (e) {}
   $from.addEventListener('change', () => {
     $to.min = $from.value;
     if (!$to.value || $to.value < $from.value) $to.value = addDays($from.value, 3);

@@ -817,7 +817,7 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   body.home.photo .hero a, body.home.photo .hero p, body.home.photo .hero span, body.home.photo .hero small, body.home.photo .hero label { color: #fff; }
   body.home.photo .hero .isearch input, body.home.photo .hero .search input { color: #0f2233; }
   body.home.photo .hero .search .sb, body.home.photo .hero button { color: #fff; }
-  @media (max-width: 760px) { body.home.photo::before { height: 700px; background-position: 70% center;} body.home.photom::before { background-image: linear-gradient(to bottom, rgba(8,20,32,.30) 0%, rgba(8,20,32,.10) 40%, rgba(8,20,32,.55) 100%), url('/bg/hero-winter-m.webp'); } }
+  @media (max-width: 760px) { body.home.photo::before { height: 560px; background-position: 70% center;} body.home.photo .hero { min-height: 0; padding-top: 96px; padding-bottom: 36px; } body.home.photom::before { background-image: linear-gradient(to bottom, rgba(8,20,32,.30) 0%, rgba(8,20,32,.10) 40%, rgba(8,20,32,.55) 100%), url('/bg/hero-winter-m.webp'); } }
   body.home.photo .hero-l *:not(input):not(em):not(.sbtn) { color: #fff; }
   body.home.photo .hero-l input { color: #0f2233; }
   /* 홈 큰 사진 위 검색 결과 목록은 흰 바탕이라 글씨를 어둡게 */

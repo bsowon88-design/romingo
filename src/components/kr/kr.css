@@ -63,3 +63,16 @@
   .kabout { padding: 18px 16px 10px 20px; }
   .kabout p { font-size: 15px; }
 }
+
+/* 12/1 상세 제목 — 배너 사진이 흐려지는 곳에서도 흰 글자가 보이도록 어두운 반투명 판 */
+body.bdark .fhead, body.bdark .phead { width: fit-content; max-width: 100%; box-sizing: border-box; padding: 14px 20px 12px; background: rgba(15,34,51,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.18); border-radius: 18px; box-shadow: 0 10px 28px rgba(8,20,32,.25); }
+body.bdark .phead { margin-left: auto; margin-right: auto; }
+body.bdark .fhead h1, body.bdark .phead h1 { text-shadow: none !important; }
+body.bdark .fhead .lead, body.bdark .phead .lead, body.bdark .fhead .lead a, body.bdark .phead .lead a { text-shadow: none !important; }
+body.bdark .fhead .lead, body.bdark .phead .lead { margin-bottom: 0; }
+@media (max-width: 760px) {
+  body.bdark .fhead, body.bdark .phead { width: auto; padding: 12px 14px 10px; border-radius: 16px; }
+  body.bdark .fhead h1 { font-size: 24px; line-height: 1.3; word-break: keep-all; }
+  body.bdark .phead h1 { font-size: 24px; line-height: 1.3; word-break: keep-all; }
+  body.bdark .fhead .lead, body.bdark .phead .lead { font-size: 14px; line-height: 1.5; }
+}

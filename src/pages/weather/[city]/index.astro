@@ -74,11 +74,11 @@ const others = CITIES.filter((x) => x.country === city.country && x.slug !== cit
   .mm { font-weight: 800; }
   .bar { position: relative; height: 30px; }
   .fill { position: absolute; top: 12px; height: 7px; border-radius: 4px; background: #ef6a2a; }
-  .lo, .hi { position: absolute; top: -3px; font-size: 12px; font-weight: 700; transform: translateX(-50%); }
+  .lo, .hi { position: absolute; top: -3px; font-size: 13px; font-weight: 700; transform: translateX(-50%); }
   .lo { color: #2f78c4; } .hi { color: #d9603b; }
-  .rain { font-size: 13px; }
+  .rain { font-size: 14px; }
   .rain small { color: var(--sub); }
-  .sc { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; text-align: center; }
+  .sc { font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 999px; text-align: center; }
   .sc.good { background: #dff3e8; color: #1d7a4c; }
   .sc.ok { background: #eef1f4; color: #55636e; }
   .sc.bad { background: #fde8e3; color: #b3452a; }
@@ -88,6 +88,6 @@ const others = CITIES.filter((x) => x.country === city.country && x.slug !== cit
   @media (max-width: 620px) {
     .mrow { grid-template-columns: 38px 1fr 90px; }
     .rain { display: none; }
-    .sc { font-size: 11px; padding: 3px 5px; }
+    .sc { font-size: 12px; padding: 3px 5px; }
   }
 </style>

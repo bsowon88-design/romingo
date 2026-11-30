@@ -51,7 +51,7 @@ const cityRows = Object.values(byCity).sort((x, y) => x.ko.localeCompare(y.ko, '
       <p class="muted" id="cnone" hidden>해당하는 도시가 없어요. 이번 주 운항 기록에 없을 수 있으니 항공사·공항 공식 안내를 확인하세요.</p>
     </section>
   )}
-  <p class="muted" style="margin-top:14px;font-size:12.5px">자료: 인천국제공항공사·한국공항공사 운항 정보 (공공데이터포털). 청주·대구·무안 등 다른 공항은 아직 포함되지 않았습니다.</p>
+  <p class="muted" style="margin-top:14px;font-size:13.5px">자료: 인천국제공항공사·한국공항공사 운항 정보 (공공데이터포털). 청주·대구·무안 등 다른 공항은 아직 포함되지 않았습니다.</p>
 </Base>
 <script is:inline>
 (function () {
@@ -78,18 +78,18 @@ const cityRows = Object.values(byCity).sort((x, y) => x.ko.localeCompare(y.ko, '
   .apg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
   .apc { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 18px; background: #fff; padding: 16px; transition: transform .2s, box-shadow .2s; }
   .apc:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(46,36,32,.35); }
-  .ac { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--sea); }
+  .ac { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--sea); }
   .apc > b { font-size: 20px; }
-  .ar { font-size: 13px; color: var(--sub); }
-  .an { margin-top: 8px; font-size: 13.5px; }
+  .ar { font-size: 14px; color: var(--sub); }
+  .an { margin-top: 8px; font-size: 14.5px; }
   .an b { color: var(--sea); }
-  .at { font-size: 12.5px; color: var(--sub); }
+  .at { font-size: 13.5px; color: var(--sub); }
   @media (max-width: 900px) { .apg { grid-template-columns: repeat(2, 1fr); } }
   .cfind { margin-top: 28px; }
   .cfind h2 { margin: 0 0 12px; font-size: 20px; }
-  .cfind h2 small { font-size: 13px; font-weight: 500; color: var(--sub); margin-left: 6px; }
+  .cfind h2 small { font-size: 14px; font-weight: 500; color: var(--sub); margin-left: 6px; }
   .apf { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-  .apf button { font: inherit; font-size: 13.5px; font-weight: 700; padding: 8px 14px; border: 1px solid #cfdde7; background: #fff; color: #173B56; border-radius: 999px !important; cursor: pointer; }
+  .apf button { font: inherit; font-size: 14.5px; font-weight: 700; padding: 8px 14px; border: 1px solid #cfdde7; background: #fff; color: #173B56; border-radius: 999px !important; cursor: pointer; }
   .apf button.on { background: #173B56; color: #fff; border-color: #173B56; }
   #cq { width: 100%; box-sizing: border-box; font: inherit; padding: 12px 14px; border: 1px solid #cfdde7; border-radius: 12px !important; }
   .crows { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
@@ -97,5 +97,5 @@ const cityRows = Object.values(byCity).sort((x, y) => x.ko.localeCompare(y.ko, '
   .crows li[hidden] { display: none; }
   .cn { font-weight: 800; color: #173B56; text-decoration: none; }
   .cap { display: flex; flex-wrap: wrap; gap: 6px; }
-  .cap a { font-size: 12.5px; color: #2684A8; text-decoration: none; border: 1px solid #cfe3ee; padding: 2px 8px; border-radius: 999px !important; }
+  .cap a { font-size: 13.5px; color: #2684A8; text-decoration: none; border: 1px solid #cfe3ee; padding: 2px 8px; border-radius: 999px !important; }
 </style>

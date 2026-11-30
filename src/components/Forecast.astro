@@ -44,19 +44,19 @@ const avg = cl ? cl.m[nowM - 1] : null;
 </script>
 
 <style>
-  .fcast h2 small { font-size: 13px; color: var(--sub); font-weight: 600; }
+  .fcast h2 small { font-size: 14px; color: var(--sub); font-weight: 600; }
   .fdays { display: grid; grid-template-columns: repeat(9, minmax(70px, 1fr)); gap: 6px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
   .fdays :global(.fwait) { grid-column: 1 / -1; margin: 0; color: var(--sub); background: #fff; border: 1px dashed var(--line); border-radius: 12px; padding: 14px; }
   .fdays :global(.fd) { display: flex; flex-direction: column; align-items: center; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 4px; text-align: center; }
-  .fdays :global(.fdt) { font-size: 12.5px; font-weight: 700; }
+  .fdays :global(.fdt) { font-size: 13.5px; font-weight: 700; }
   .fdays :global(.we .fdt) { color: var(--sea); }
   .fdays :global(.fic) { font-size: 24px; line-height: 1.2; }
-  .fdays :global(.fko) { font-size: 11.5px; color: var(--sub); }
-  .fdays :global(.ft) { font-size: 13.5px; }
+  .fdays :global(.fko) { font-size: 13px; color: var(--sub); }
+  .fdays :global(.ft) { font-size: 14.5px; }
   .fdays :global(.hi) { color: #d9603b; }
   .fdays :global(.lo) { color: #2f78c4; }
-  .fdays :global(.fr) { font-size: 11.5px; color: #2f78c4; min-height: 15px; }
-  .fnote { margin: 8px 0 0; font-size: 13px; color: var(--sub); }
-  .fsrc { display: block; font-size: 12px; margin-top: 2px; }
+  .fdays :global(.fr) { font-size: 13px; color: #2f78c4; min-height: 15px; }
+  .fnote { margin: 8px 0 0; font-size: 14px; color: var(--sub); }
+  .fsrc { display: block; font-size: 13px; margin-top: 2px; }
   @media (max-width: 760px) { .fdays { grid-template-columns: repeat(9, 66px); } }
 </style>

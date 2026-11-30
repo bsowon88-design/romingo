@@ -226,7 +226,7 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
   .pcb { display: flex; flex-direction: column; gap: 7px; padding: 12px 14px 14px; }
   .pc .pmain::after { content: ''; position: absolute; inset: 0; }
   .board { background: #0b1a28; border-top: 4px solid var(--sky); padding: 10px 22px 14px; }
-  .bh { display: grid; grid-template-columns: 30px 22px minmax(0, 1fr) 70px 70px 60px; gap: 8px; padding: 6px 8px 8px; border-bottom: 1px solid #28506e; font-size: 11px; font-weight: 800; letter-spacing: .16em; color: #7fb4cf; }
+  .bh { display: grid; grid-template-columns: 30px 22px minmax(0, 1fr) 70px 70px 60px; gap: 8px; padding: 6px 8px 8px; border-bottom: 1px solid #28506e; font-size: 12px; font-weight: 800; letter-spacing: .16em; color: #7fb4cf; }
   .bh span:nth-child(5), .bh span:nth-child(6) { text-align: right; }
   .tl { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 44px; }
   .tl .tr { break-inside: avoid; display: grid; grid-template-columns: 30px 22px minmax(0, 1fr) 54px 54px 48px; align-items: center; gap: 8px; padding: 9px 8px; border-bottom: 1px solid #16324a; font-size: 15px; color: #fff; }
@@ -238,7 +238,7 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
   .tbar { height: 6px; background: #16324a; overflow: hidden; }
   .tbar span { display: block; height: 100%; background: var(--emerald); }
   .tf { font-size: 16px; font-weight: 900; text-align: right; font-variant-numeric: tabular-nums; color: #ffd24a; }
-  .tc { font-size: 12px; font-weight: 800; text-align: right; }
+  .tc { font-size: 13px; font-weight: 800; text-align: right; }
   .tc.up { color: #ff9b7a; } .tc.down { color: #7cc4ff; }
   @media (max-width: 760px) {
     .pod { grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -267,13 +267,13 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
   .pb { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
   .ph { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .ph b { font-size: 17px; }
-  .chg { font-size: 12px; font-weight: 800; padding: 1px 7px; border-radius: 999px; }
+  .chg { font-size: 13px; font-weight: 800; padding: 1px 7px; border-radius: 999px; }
   .chg.up { background: #fde8e3; color: #c0392b; }
   .chg.down { background: #e4eefc; color: #2257b8; }
   .bar { position: relative; height: 18px; background: #f2f6f9; border-radius: 6px; }
   .bar span { display: block; height: 100%; border-radius: 6px; background: #ef6a2a; }
-  .bar em { position: absolute; right: 8px; top: 0; line-height: 18px; font-style: normal; font-size: 12px; font-weight: 800; color: var(--ink); }
-  .pl { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; font-weight: 700; }
+  .bar em { position: absolute; right: 8px; top: 0; line-height: 18px; font-style: normal; font-size: 13px; font-weight: 800; color: var(--ink); }
+  .pl { display: flex; gap: 12px; flex-wrap: wrap; font-size: 14px; font-weight: 700; }
   .pl a { color: var(--sea); text-decoration: none; }
   @media (max-width: 620px) {
     .pi { grid-template-columns: 26px 64px 1fr; gap: 9px; padding: 7px 10px 7px 6px; }
@@ -289,7 +289,7 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
   .stc .sti svg { width: 22px; height: 22px; }
   .s1 .sti { background: linear-gradient(145deg, #4FB4E6, #2684A8); } .s2 .sti { background: linear-gradient(145deg, #8F86F0, #5E55C9); }
   .s3 .sti { background: linear-gradient(145deg, #4CC9A0, #2E9A78); } .s4 .sti { background: linear-gradient(145deg, #5AA2F2, #2F6FCB); }
-  .stc small { position: relative; z-index: 1; font-size: 13px; font-weight: 800; color: #3a4d5c; }
+  .stc small { position: relative; z-index: 1; font-size: 14px; font-weight: 800; color: #3a4d5c; }
   .stc b { position: relative; z-index: 1; font-size: 30px; line-height: 1.15; letter-spacing: -0.04em; color: #173B56; }
   .stc em { position: relative; z-index: 1; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: 14px; font-weight: 800; color: #E8794A; background: rgba(255,255,255,.92); padding: 6px 12px; border-radius: 999px !important; box-shadow: 0 3px 10px rgba(23,59,86,.1); }
   .stc em svg { width: 14px; height: 14px; }
@@ -298,14 +298,14 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
   .stc .stp img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .stc .stp.plane img { object-position: 45% 40%; }
   .stc .stp.ap img { object-position: 70% 50%; }
-  .pfact { margin: 0; font-size: 13px; color: #4a5c6a; }
+  .pfact { margin: 0; font-size: 14px; color: #4a5c6a; }
   .aff { margin: 12px 0 0; font-size: 14px; } .aff a { font-weight: 800; color: #2684A8; text-decoration: none; } .aff small { color: #6b7a86; margin-left: 6px; }
   .rsr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .rs { display: flex; gap: 12px; align-items: center; background: #fff; border: 1px solid #E5EDF3; border-radius: 10px !important; padding: 10px; text-decoration: none; color: #173B56; }
   .rs:hover { border-color: #2684A8; }
   .rsimg { flex: 0 0 96px; height: 68px; background: #eaf4f9; overflow: hidden; border-radius: 8px !important; display: block; }
   .rsimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .rsb { display: flex; flex-direction: column; gap: 2px; } .rsb b { font-size: 18px; } .rsb em { font-style: normal; font-weight: 900; color: #D9534F; font-size: 18px; } .rsb small { color: #6b7a86; font-size: 12.5px; }
+  .rsb { display: flex; flex-direction: column; gap: 2px; } .rsb b { font-size: 18px; } .rsb em { font-style: normal; font-weight: 900; color: #D9534F; font-size: 18px; } .rsb small { color: #6b7a86; font-size: 13.5px; }
   .cb { display: flex; flex-direction: column; gap: 8px; }
   .cr { display: grid; grid-template-columns: 22px 64px minmax(0, 1fr) 62px; align-items: center; gap: 10px; font-size: 14px; }
   .cr b { color: #173B56; } .cr em { font-style: normal; font-weight: 800; text-align: right; color: #173B56; }
@@ -314,7 +314,7 @@ const RG = [['', '전체'], ['jp', '일본'], ['cn', '중국·홍콩'], ['tw', '
   .apt button { font: inherit; font-size: 14px; font-weight: 700; border: 1px solid var(--edge); background: #fff; color: var(--ink); padding: 7px 14px; cursor: pointer; }
   .apt button.on { background: #173B56; border-color: #173B56; color: #fff; }
   .board[hidden] { display: none; }
-  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .stc { padding: 58px 12px 12px 14px; min-height: 0; justify-content: flex-start; } .stc b { font-size: 24px; } .stc em { font-size: 13px; padding: 4px 10px; } .stc .stp { width: 60%; opacity: .55; } .rsr { grid-template-columns: minmax(0, 1fr); } .cr { grid-template-columns: 20px 56px minmax(0, 1fr) 54px; } }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .stc { padding: 58px 12px 12px 14px; min-height: 0; justify-content: flex-start; } .stc b { font-size: 24px; } .stc em { font-size: 14px; padding: 4px 10px; } .stc .stp { width: 60%; opacity: .55; } .rsr { grid-template-columns: minmax(0, 1fr); } .cr { grid-template-columns: 20px 56px minmax(0, 1fr) 54px; } }
   .aplink { font-size: 14px; font-weight: 600; margin: -6px 0 14px; }
   .aplink a { color: var(--sea); text-decoration: none; font-weight: 700; }
 </style>

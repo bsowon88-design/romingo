@@ -195,33 +195,33 @@ const rows = SEASON.map((th) => [th, SEASON_TITLE[th], spread(th)]);
   .khero { margin: 4px 0 8px; }
   .khero h1 { margin: 4px 0 6px; }
   .kq { margin-top: 14px; }
-  h2 small { font-size: 13px; color: var(--sub); font-weight: 600; }
+  h2 small { font-size: 14px; color: var(--sub); font-weight: 600; }
   .wkgrid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
   @media (max-width: 1023px) { .wkgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .wk { display: flex; flex-direction: column; gap: 3px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 9px; text-decoration: none; color: inherit; }
   .wk:hover { border-color: var(--coral); }
   .wk b { font-size: 14.5px; }
-  .wd { display: flex; align-items: center; gap: 5px; font-size: 13px; min-height: 22px; color: var(--sub); }
+  .wd { display: flex; align-items: center; gap: 5px; font-size: 14px; min-height: 22px; color: var(--sub); }
   .wd :global(i) { font-style: normal; font-size: 18px; }
   .wd :global(em) { font-style: normal; font-weight: 700; color: var(--ink); }
-  .wd :global(u) { text-decoration: none; font-size: 11.5px; color: #2f78c4; }
-  .wd[data-i='0']::before { content: '토'; font-size: 11.5px; font-weight: 800; color: var(--sea); }
-  .wd[data-i='1']::before { content: '일'; font-size: 11.5px; font-weight: 800; color: var(--red); }
+  .wd :global(u) { text-decoration: none; font-size: 13px; color: #2f78c4; }
+  .wd[data-i='0']::before { content: '토'; font-size: 13px; font-weight: 800; color: var(--sea); }
+  .wd[data-i='1']::before { content: '일'; font-size: 13px; font-weight: 800; color: var(--red); }
   .wknote { margin-top: 8px; }
   @media (max-width: 760px) {
     .wkgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
     .wk { padding: 7px 5px 6px; gap: 1px; border-radius: 10px; }
-    .wk b { font-size: 13px; }
-    .wd { font-size: 11.5px; gap: 2px; min-height: 19px; letter-spacing: -0.03em; }
+    .wk b { font-size: 14px; }
+    .wd { font-size: 13px; gap: 2px; min-height: 19px; letter-spacing: -0.03em; }
     .wd :global(i) { font-size: 14px; }
     .wd :global(u) { display: none; }
-    .wd[data-i='0']::before, .wd[data-i='1']::before { font-size: 10.5px; }
+    .wd[data-i='0']::before, .wd[data-i='1']::before { font-size: 12px; }
   }
 </style>
 
 <style is:global>
   .khero { text-align: center; padding: 64px 0 28px; margin: 0 0 44px; }
-  .khero .crumb { margin: 0 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .16em; color: #243c4e; }
+  .khero .crumb { margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: .16em; color: #243c4e; }
   .khero .crumb a { color: #243c4e; text-decoration: none; }
   .khero h1 { margin: 0 0 14px; font-size: 56px; line-height: 1.12; letter-spacing: -0.045em; font-weight: 800; color: #0f2233; }
   .khero .lead { margin: 0 auto 22px; max-width: 40em; font-size: 17px; font-weight: 500; color: #243c4e; }
@@ -232,7 +232,7 @@ const rows = SEASON.map((th) => [th, SEASON_TITLE[th], spread(th)]);
   .kregions { gap: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .kreg { aspect-ratio: 4 / 3; }
   .kreg b { font-size: 20px; left: 14px; bottom: 12px; }
-  .kreg small { font-size: 13px; right: 12px; bottom: 13px; }
+  .kreg small { font-size: 14px; right: 12px; bottom: 13px; }
   .kreg:nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
   .kreg:nth-child(1) b { font-size: 30px; left: 20px; bottom: 18px; }
   .kregions.srch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -244,9 +244,9 @@ const rows = SEASON.map((th) => [th, SEASON_TITLE[th], spread(th)]);
   .ksug a { display: flex; justify-content: space-between; padding: 12px 16px; font-size: 16px; font-weight: 700; color: #173B56; text-decoration: none; border-top: 1px solid #EEF3F6; }
   .ksug a:first-child { border-top: 0; }
   .ksug a:hover, .ksug a.on { background: #EAF4F9; }
-  .ksug small { font-size: 13px; font-weight: 600; color: var(--sub); }
+  .ksug small { font-size: 14px; font-weight: 600; color: var(--sub); }
   .kres { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: #173B56; }
-  .kres button { margin-left: 10px; font: inherit; font-size: 13px; font-weight: 700; color: var(--sea); background: none; border: 1px solid var(--line); border-radius: 14px !important; padding: 3px 10px; cursor: pointer; }
+  .kres button { margin-left: 10px; font: inherit; font-size: 14px; font-weight: 700; color: var(--sea); background: none; border: 1px solid var(--line); border-radius: 14px !important; padding: 3px 10px; cursor: pointer; }
   @media (max-width: 1023px) { .kregions { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kreg:nth-child(1) { grid-column: span 2; grid-row: span 2; } }
   @media (max-width: 760px) {
     .khero { padding: 36px 0 18px; margin-bottom: 28px; }

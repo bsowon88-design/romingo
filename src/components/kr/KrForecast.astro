@@ -37,18 +37,18 @@ const { region, title = '' } = Astro.props;
 </script>
 
 <style>
-  .kfc h2 small { font-size: 13px; color: var(--sub); font-weight: 600; }
+  .kfc h2 small { font-size: 14px; color: var(--sub); font-weight: 600; }
   .kdays { display: grid; grid-template-columns: repeat(9, minmax(70px, 1fr)); gap: 6px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
   .kdays :global(.kwait) { grid-column: 1 / -1; margin: 0; color: var(--sub); font-weight: 600; background: linear-gradient(135deg, #fff, #F3F9FD); border: 1px dashed #b9d6e6; border-radius: 16px; padding: 16px 18px; }
   .kdays :global(.kwait)::before { content: "⛅ "; }
   .kdays :global(.kd) { display: flex; flex-direction: column; align-items: center; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 4px; text-align: center; }
-  .kdays :global(.kdt) { font-size: 12.5px; font-weight: 700; }
+  .kdays :global(.kdt) { font-size: 13.5px; font-weight: 700; }
   .kdays :global(.we .kdt) { color: var(--sea); }
   .kdays :global(.kic) { font-size: 24px; line-height: 1.2; }
-  .kdays :global(.kko) { font-size: 11.5px; color: var(--sub); }
-  .kdays :global(.kt) { font-size: 13.5px; }
+  .kdays :global(.kko) { font-size: 13px; color: var(--sub); }
+  .kdays :global(.kt) { font-size: 14.5px; }
   .kdays :global(.hi) { color: #d9603b; }
   .kdays :global(.lo) { color: #2f78c4; }
-  .kdays :global(.kr) { font-size: 11.5px; color: #2f78c4; min-height: 15px; }
-  .ksrc { margin: 8px 0 0; font-size: 12px; color: var(--sub); }
+  .kdays :global(.kr) { font-size: 13px; color: #2f78c4; min-height: 15px; }
+  .ksrc { margin: 8px 0 0; font-size: 13px; color: var(--sub); }
 </style>

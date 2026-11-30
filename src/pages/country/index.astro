@@ -238,12 +238,12 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
   .lvf button.on small { color: #d8f3ef; }
   .dot { width: 10px; height: 10px; display: inline-block; }
   .dot:not([class*='m']) { display: none; }
-  .lvn { font-size: 12.5px; margin: 10px 0 0; }
+  .lvn { font-size: 13.5px; margin: 10px 0 0; }
   .gall { display: inline-flex; gap: 8px; margin-top: 14px; padding: 9px 16px; background: #0f2233; color: #fff; text-decoration: none; font-weight: 800; font-size: 14px; }
   .gall:hover { background: var(--emerald-d); }
   .cw[hidden], .rsec[hidden] { display: none; }
   .vtog { display: inline-flex; margin: 0 0 12px; border: 1px solid var(--edge); border-radius: 999px !important; overflow: hidden; }
-  .vtog button { font: inherit; font-size: 13.5px; font-weight: 700; padding: 7px 15px; background: #fff; border: 0; cursor: pointer; color: var(--ink); }
+  .vtog button { font: inherit; font-size: 14.5px; font-weight: 700; padding: 7px 15px; background: #fff; border: 0; cursor: pointer; color: var(--ink); }
   .vtog button.on { background: #0f2233; color: #fff; }
   :global(body.cl) .rsec .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   :global(body.cl) .rsec :global(.ccard) { flex-direction: row; }
@@ -257,7 +257,7 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
   .favc:hover { background: #fff; }
   .hrow { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
   .cx { flex: 0 0 250px; scroll-snap-align: start; }
-  .wxl { margin: 6px 2px 0; font-size: 12.5px; font-weight: 700; color: #243c4e; }
+  .wxl { margin: 6px 2px 0; font-size: 13.5px; font-weight: 700; color: #243c4e; }
   .n3 { display: flex; flex-wrap: wrap; gap: 8px; }
   .n3 a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; background: #fff; border: 1px solid #dfe7ec; border-radius: 999px !important; text-decoration: none; color: #0f2233; font-size: 14px; }
   .n3 a:hover { border-color: var(--sky); }
@@ -266,7 +266,7 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
   .adj a:hover { border-color: var(--sky); }
   .adj b { flex: none; }
   .adj span { flex: 1; min-width: 0; color: #243c4e; }
-  .adj i { flex: none; font-style: normal; font-size: 12.5px; color: var(--sub); }
+  .adj i { flex: none; font-style: normal; font-size: 13.5px; color: var(--sub); }
   .enf { margin-bottom: 8px; }
   .enf button { border-radius: 999px !important; }
   @media (max-width: 520px) { .adj a { flex-wrap: wrap; } .adj span { flex-basis: 100%; order: 3; } }
@@ -274,7 +274,7 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
   .n3.open a.more { display: inline-flex; }
   .n3more { margin-top: 10px; font: inherit; font-size: 14px; font-weight: 700; padding: 8px 16px; background: #fff; border: 1px solid var(--edge); border-radius: 999px !important; cursor: pointer; }
   .n3 em { font-style: normal; }
-  .n3 span { color: var(--sub); font-size: 12.5px; }
+  .n3 span { color: var(--sub); font-size: 13.5px; }
   .myrow :global(.tbchips) { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
   .myrow :global(.tbchips a) { padding: 8px 14px; background: #fff; border: 1px solid #dfe7ec; border-radius: 999px !important; text-decoration: none; color: #0f2233; font-weight: 700; font-size: 14px; }
   .cmpgo { display: inline-block; margin: 2px 0 14px; padding: 9px 16px; background: #0f2233; color: #fff; text-decoration: none; font-weight: 800; font-size: 14px; border-radius: 999px !important; }
@@ -300,23 +300,23 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
   .cdot.dim { opacity: .22; }
   .cchips { display: grid; gap: 8px; margin-top: 18px; }
   .cgrp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .cgrp .gl { flex: 0 0 150px; font-size: 13px; color: var(--sub); }
-  .cchip { font: inherit; font-size: 13.5px; font-weight: 700; padding: 5px 11px; background: #fff; border: 1px solid #dfe7ec; border-radius: 999px !important; cursor: pointer; color: #173B56; }
+  .cgrp .gl { flex: 0 0 150px; font-size: 14px; color: var(--sub); }
+  .cchip { font: inherit; font-size: 14.5px; font-weight: 700; padding: 5px 11px; background: #fff; border: 1px solid #dfe7ec; border-radius: 999px !important; cursor: pointer; color: #173B56; }
   .cchip:hover { border-color: #2684A8; }
   .cchip.sel { background: #173B56; border-color: #173B56; color: #fff; }
   .cchip.dim { opacity: .35; }
   .cpanel { margin-top: 14px; max-width: 340px; }
-  .cpanel .cphint { margin: 0; font-size: 13px; }
+  .cpanel .cphint { margin: 0; font-size: 14px; }
   .cpc[hidden] { display: none; }
   @media (max-width: 700px) { .cdot .pin { r: 13px; stroke-width: 4px; } .cdot .hit { r: 30px; } .cdot:hover .pin { r: 16px; } .cdot.sel .pin { r: 18px; } .cgrp .gl { flex-basis: 100%; } .cpanel { max-width: none; } .cdot .lab { font-size: 22px; } }
   .cw > :global(a) { height: 100%; }
   .cgrid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
   .rh { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid #0f2233; font-size: 22px; letter-spacing: -0.02em; }
-  .rh small { font-size: 13px; font-weight: 700; color: var(--sub); }
+  .rh small { font-size: 14px; font-weight: 700; color: var(--sub); }
 
   /* ── 매거진 상단 ── */
   .hst { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
-  .hst span { display: inline-flex; align-items: baseline; gap: 7px; padding: 8px 16px; font-size: 13.5px; font-weight: 700; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.38); border-radius: 999px !important; backdrop-filter: blur(6px); text-shadow: none; }
+  .hst span { display: inline-flex; align-items: baseline; gap: 7px; padding: 8px 16px; font-size: 14.5px; font-weight: 700; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.38); border-radius: 999px !important; backdrop-filter: blur(6px); text-shadow: none; }
   .hst b { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
   .csw { display: flex; align-items: center; gap: 12px; width: min(620px, 92%); margin: 22px auto 0; padding: 0 22px; height: 58px; background: #fff; border-radius: 999px !important; box-shadow: 0 14px 34px rgba(8,20,32,.3); color: #173B56; text-shadow: none; }
   .csw:focus-within { outline: 3px solid #E8794A; outline-offset: 2px; }
@@ -325,9 +325,9 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
   :global(main.wrap.panel.blocks) .blk.cmapsec, :global(main.wrap.panel.blocks) .blk.fnote, :global(main.wrap.panel.blocks) .blk.myrow { border-top: 0 !important; }
   .fbar .rchips { margin-bottom: 14px; }
   .fbar .vtog { margin: 0 12px 12px 0; vertical-align: middle; }
-  .fopen { font: inherit; font-size: 13.5px; font-weight: 700; padding: 8px 15px; margin: 0 0 12px; background: #fff; border: 1px solid var(--edge); border-radius: 999px !important; cursor: pointer; color: #173B56; vertical-align: middle; }
+  .fopen { font: inherit; font-size: 14.5px; font-weight: 700; padding: 8px 15px; margin: 0 0 12px; background: #fff; border: 1px solid var(--edge); border-radius: 999px !important; cursor: pointer; color: #173B56; vertical-align: middle; }
   .fopen:hover, .fopen.open { border-color: #2684A8; color: #2684A8; }
-  .fopen i { font-style: normal; font-size: 11px; margin-left: 2px; }
+  .fopen i { font-style: normal; font-size: 12px; margin-left: 2px; }
   .fopt { padding: 14px 0 6px; margin-bottom: 8px; border-top: 1px dashed #dfe7ec; display: grid; gap: 10px; }
   .fopt[hidden] { display: none; }
   .tlinks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 6px 0 0; }
@@ -335,20 +335,20 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
   .tlinks a::after { content: '→'; position: absolute; right: 14px; top: 13px; color: #E8794A; font-weight: 800; }
   .tlinks a:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,34,51,.1); }
   .tlinks b { font-size: 15px; letter-spacing: -.02em; padding-right: 20px; }
-  .tlinks span { font-size: 12.5px; color: var(--sub); font-weight: 600; }
+  .tlinks span { font-size: 13.5px; color: var(--sub); font-weight: 600; }
   @media (max-width: 900px) { .tlinks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
-    .hst { gap: 6px; margin-top: 16px; } .hst span { padding: 6px 11px; font-size: 12px; } .hst b { font-size: 16px; }
+    .hst { gap: 6px; margin-top: 16px; } .hst span { padding: 6px 11px; font-size: 13px; } .hst b { font-size: 16px; }
     .csw { height: 50px; margin-top: 16px; padding: 0 16px; }
     :global(main.wrap.panel.blocks) .blk.fbar { margin-top: 28px; padding: 16px 14px 16px; border-radius: 18px !important; }
-    .tlinks { gap: 8px; } .tlinks a { padding: 12px 12px; } .tlinks b { font-size: 13.5px; padding-right: 14px; } .tlinks a::after { right: 10px; top: 11px; }
+    .tlinks { gap: 8px; } .tlinks a { padding: 12px 12px; } .tlinks b { font-size: 14.5px; padding-right: 14px; } .tlinks a::after { right: 10px; top: 11px; }
   }
   /* 사진 띠를 키우고 아래를 하얗게 지우지 않음(이 페이지만) */
   .cstat { display: flex; justify-content: center; gap: 0; margin-bottom: 18px; }
   .cstat div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 34px; border-left: 1px solid #dfe7ec; }
   .cstat div:first-child { border-left: 0; }
   .cstat b { font-size: 30px; letter-spacing: -0.03em; color: #0f2233; }
-  .cstat span { font-size: 12.5px; color: var(--sub); font-weight: 600; }
+  .cstat span { font-size: 13.5px; color: var(--sub); font-weight: 600; }
   .rchips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   .rchips button { font: inherit; font-size: 14.5px; font-weight: 700; background: #fff; border: 1px solid var(--edge); border-radius: 999px !important; padding: 8px 15px; cursor: pointer; color: var(--ink); }
   .rchips button small { color: var(--sub); font-weight: 700; margin-left: 2px; }
@@ -360,10 +360,10 @@ const cmap = Object.fromEntries(countryCards.map((c) => [c.slug, { ko: c.ko, f: 
     .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .cstat div { padding: 4px 14px; }
     .cstat b { font-size: 24px; }
-    .cstat span { font-size: 11px; text-align: center; }
+    .cstat span { font-size: 12px; text-align: center; }
     .rh { font-size: 19px; }
     .rchips { flex-wrap: nowrap; overflow-x: auto; margin-right: -4px; padding-bottom: 4px; }
-    .rchips button { flex: none; font-size: 13.5px; padding: 7px 12px; }
+    .rchips button { flex: none; font-size: 14.5px; padding: 7px 12px; }
   }
 </style>
 

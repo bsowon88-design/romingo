@@ -208,8 +208,8 @@ const AL = Object.fromEntries(Object.entries(ALARM_KO).map(([k, v]) => [k, [v.la
 <style>
   .fq { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
   .fr { display: flex; align-items: flex-start; gap: 12px; }
-  .fl { flex: 0 0 84px; font-size: 13.5px; font-weight: 800; color: var(--sub); padding-top: 7px; }
-  .fl small { display: block; font-weight: 500; font-size: 11.5px; }
+  .fl { flex: 0 0 84px; font-size: 14.5px; font-weight: 800; color: var(--sub); padding-top: 7px; }
+  .fl small { display: block; font-weight: 500; font-size: 13px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chips button { font: inherit; font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
   .chips button.on { background: var(--sea); border-color: var(--sea); color: #fff; }
@@ -221,7 +221,7 @@ const AL = Object.fromEntries(Object.entries(ALARM_KO).map(([k, v]) => [k, [v.la
   .chips.big { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; width: 100%; }
   .chips.big button { display: flex; flex-direction: column; align-items: center; gap: 4px; border-radius: 14px; padding: 12px 6px 10px; }
   .chips.big i { font-style: normal; font-size: 26px; line-height: 1; }
-  .chips.big span { font-size: 13.5px; font-weight: 700; }
+  .chips.big span { font-size: 14.5px; font-weight: 700; }
   .chips.big button.on { background: #f2f6f9; border: 2px solid var(--sea); color: var(--sea); padding: 11px 5px 9px; }
   .res { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .res :global(.rc) { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 13px 14px; text-decoration: none; color: var(--ink); }
@@ -229,25 +229,25 @@ const AL = Object.fromEntries(Object.entries(ALARM_KO).map(([k, v]) => [k, [v.la
   .res :global(.rt) { display: flex; align-items: center; gap: 7px; }
   .res :global(.rt img) { border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
   .res :global(.rt b) { font-size: 17px; }
-  .res :global(.rt small) { font-size: 12.5px; color: var(--sub); }
-  .res :global(.sc) { margin-left: auto; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+  .res :global(.rt small) { font-size: 13.5px; color: var(--sub); }
+  .res :global(.sc) { margin-left: auto; font-size: 13px; font-weight: 800; border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
   .res :global(.sc.good) { background: #E6F5EC; color: #1d7a4c; }
   .res :global(.sc.ok) { background: #f2f6f9; color: #A8621E; }
   .res :global(.sc.bad) { background: #f2f6f9; color: #8A7B72; }
   .res :global(.ri) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
-  .res :global(.ri li) { display: flex; justify-content: space-between; font-size: 13.5px; }
+  .res :global(.ri li) { display: flex; justify-content: space-between; font-size: 14.5px; }
   .res :global(.ri span) { color: var(--sub); }
   .res :global(.rtags) { display: flex; flex-wrap: wrap; gap: 5px; }
-  .res :global(.tg) { font-size: 12px; font-weight: 600; background: #EEF4FF; color: #2F5FA8; border-radius: 7px; padding: 3px 7px; }
+  .res :global(.tg) { font-size: 13px; font-weight: 600; background: #EEF4FF; color: #2F5FA8; border-radius: 7px; padding: 3px 7px; }
   .res :global(.none) { grid-column: 1 / -1; }
   .more { margin-top: 12px; }
-  .src { font-size: 12.5px; margin-top: 12px; }
+  .src { font-size: 13.5px; margin-top: 12px; }
   @media (max-width: 1000px) { .res { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 760px) {
     .fr { flex-direction: column; gap: 6px; }
     .fl { flex: none; padding-top: 0; }
     .res { grid-template-columns: 1fr; }
-    .chips button { font-size: 13.5px; padding: 6px 11px; }
+    .chips button { font-size: 14.5px; padding: 6px 11px; }
     .chips.big { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 </style>

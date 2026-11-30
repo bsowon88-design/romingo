@@ -218,39 +218,39 @@ const featList = FEAT.map((c) => rateList.find((r) => r.cur === c));
   .rtop { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; margin-top: 8px; align-items: start; }
   .card2 { background: #F7FAFC; border: 1px solid #E5EDF3; border-radius: 8px !important; padding: 24px; }
   .calc h2, .feat h2 { margin: 0 0 14px; font-size: 24px; color: #17364C; }
-  .calc h2 small, .feat h2 small { display: block; margin-top: 4px; font-size: 13.5px; font-weight: 500; color: var(--sub); }
+  .calc h2 small, .feat h2 small { display: block; margin-top: 4px; font-size: 14.5px; font-weight: 500; color: var(--sub); }
   .crow { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
-  .crow label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--sub); flex: 1; }
+  .crow label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; color: var(--sub); flex: 1; }
   .crow input, .crow select { font: inherit; font-size: 18px; padding: 12px 14px; border: 1px solid #cfdbe2; border-radius: 8px !important; background: #fff; min-width: 0; width: 100%; font-variant-numeric: tabular-nums; }
   .arrow { font-size: 22px; padding-bottom: 12px; color: #2684A8; }
   .resbox { margin: 16px 0 12px; padding: 18px 20px; background: #FDF1E9; border-radius: 8px !important; }
-  .resbox small { font-size: 13px; color: #8a5a44; font-weight: 600; }
+  .resbox small { font-size: 14px; color: #8a5a44; font-weight: 600; }
   .res { font-size: 36px; letter-spacing: -0.04em; font-weight: 800; color: #E8794A; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
   .qamt { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .qamt button { font: inherit; font-size: 14.5px; font-weight: 700; padding: 9px 16px; border: 1px solid #cfdbe2; background: #fff; color: #17364C; border-radius: 8px !important; cursor: pointer; }
   .qamt button.on { background: #17364C; color: #fff; border-color: #17364C; }
   .rev { padding-top: 14px; border-top: 1px solid #E5EDF3; }
   .res2 { flex: 1; font-size: 19px; font-weight: 800; color: #1F8A70; margin: 0 0 12px; }
-  .fnote { margin: 10px 2px 0; font-size: 12.5px; color: var(--sub); }
+  .fnote { margin: 10px 2px 0; font-size: 13.5px; color: var(--sub); }
   .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .fc { text-align: left; font: inherit; display: flex; flex-direction: column; gap: 6px; padding: 16px; background: #fff; border: 1px solid #E5EDF3; border-radius: 8px !important; cursor: pointer; color: #17364C; }
   .fc:hover { border-color: #2684A8; }
   .fh { display: flex; align-items: center; gap: 6px; font-size: 15px; } .fh small { color: var(--sub); font-weight: 600; }
   .fv { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
   .fm { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .fs { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; } .fs small { font-size: 10.5px; color: var(--sub); }
+  .fs { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; } .fs small { font-size: 12px; color: var(--sub); }
   .fm svg { width: 96px; height: 31px; overflow: visible; } .fm svg .ln { stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .fm svg.up .ln { stroke: #D9534F; } .fm svg.dn .ln { stroke: #2F78C4; } .fm svg.up .ar { fill: rgba(217,83,79,.10); } .fm svg.dn .ar { fill: rgba(47,120,196,.10); }
   .fm svg.up circle { fill: #D9534F; } .fm svg.dn circle { fill: #2F78C4; }
-  em.up { color: #D9534F; font-style: normal; font-weight: 700; font-size: 13.5px; } em.dn { color: #2F78C4; font-style: normal; font-weight: 700; font-size: 13.5px; }
+  em.up { color: #D9534F; font-style: normal; font-weight: 700; font-size: 14.5px; } em.dn { color: #2F78C4; font-style: normal; font-weight: 700; font-size: 14.5px; }
   .ch-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .ch-h h2 { margin: 0; color: #17364C; } .ch-h h2 small { font-size: 14px; color: var(--sub); font-weight: 600; }
-  .ch-n { font-size: 13px; margin: 6px 0 12px; }
+  .ch-n { font-size: 14px; margin: 6px 0 12px; }
   .ch-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .ch-g :global(.ch-r) { display: flex; flex-direction: column; align-items: center; gap: 4px; background: #fff; border: 1px solid #E5EDF3; border-radius: 8px !important; padding: 16px 8px; text-align: center; }
   .ch-g :global(.ch-r span) { font-size: 14px; color: var(--sub); font-weight: 600; }
   .ch-g :global(.ch-r b) { font-size: 22px; color: #E8794A; font-variant-numeric: tabular-nums; }
-  .ch-trend { font-size: 13.5px; font-weight: 600; margin: 12px 0 0; }
+  .ch-trend { font-size: 14.5px; font-weight: 600; margin: 12px 0 0; }
   .rh { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
   .rh h2 { margin: 0; color: #17364C; }
   .rh input { flex: 0 1 380px; padding: 12px 14px; font: inherit; font-size: 15px; border: 1px solid #cfdbe2; border-radius: 8px !important; }
@@ -258,7 +258,7 @@ const featList = FEAT.map((c) => rateList.find((r) => r.cur === c));
   .rc { font: inherit; text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: #fff; border: 1px solid #E5EDF3; border-radius: 8px !important; cursor: pointer; color: #17364C; }
   .rc:hover { border-color: #2684A8; background: #F7FAFC; }
   .rc b { font-size: 22px; letter-spacing: -0.03em; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .rcm { display: flex; justify-content: space-between; font-size: 12.5px; }
+  .rcm { display: flex; justify-content: space-between; font-size: 13.5px; }
   .nm { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; } .nm small { color: var(--sub); font-weight: 500; }
   .tgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .tp { padding: 20px; border-radius: 8px !important; background: #F7FAFC; border: 1px solid #E5EDF3; }

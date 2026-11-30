@@ -91,17 +91,17 @@ const top = cities.map((o) => o.list[0]).filter((v) => v && !seen.has(v.id) && s
   .vc-img { display: block; position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0f2233; }
   .vc-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
   .vc:hover .vc-img img { transform: scale(1.05); }
-  .vc-n { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.75); color: #fff; font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+  .vc-n { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.75); color: #fff; font-size: 13px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
   .vc-t { display: flex; align-items: center; gap: 6px; font-size: 15.5px; }
-  .vc-t small { color: var(--sub); font-size: 12.5px; }
+  .vc-t small { color: var(--sub); font-size: 13.5px; }
   .vsum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 8px 0 6px; }
   .vt { display: flex; flex-direction: column; gap: 4px; padding: 18px; background: linear-gradient(135deg, #fff, #F3F9FD); border: 1px solid #cfe3ee; border-radius: 18px !important; box-shadow: 0 6px 16px rgba(23,59,86,.06); min-width: 0; }
   .vi { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px !important; background: #E4F1FA; font-size: 19px; flex: none; }
   .vt .vi { margin-bottom: 6px; }
-  .vl { font-size: 13px; font-weight: 700; color: var(--sub); }
+  .vl { font-size: 14px; font-weight: 700; color: var(--sub); }
   .vn { font-size: 30px; line-height: 1.1; font-weight: 800; color: #173B56; letter-spacing: -0.02em; }
   .vn small { font-size: 15px; font-weight: 700; margin-left: 2px; color: var(--sub); }
-  .vs { font-size: 12.5px; color: var(--sub); }
+  .vs { font-size: 13.5px; color: var(--sub); }
   .vtool { display: flex; flex-direction: column; gap: 12px; padding: 16px; margin: 4px 0 16px; background: linear-gradient(135deg, #fff, #F3F9FD); border: 1px solid #cfe3ee; border-radius: 18px !important; }
   .vtool .vfind { margin: 0 !important; width: 100%; max-width: 420px; height: 46px; padding: 0 18px; border: 1px solid #cfe3ee !important; border-radius: 999px !important; background: #fff; font: inherit; font-size: 15px; box-sizing: border-box; }
   .vtool .vchips { margin: 0; }
@@ -109,7 +109,7 @@ const top = cities.map((o) => o.list[0]).filter((v) => v && !seen.has(v.id) && s
   .vc:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(23,59,86,.1); }
   .vc-t { padding: 2px 4px 2px; }
   .vsrc { display: flex; gap: 14px; align-items: center; margin: 32px 0 8px; padding: 14px 18px; background: linear-gradient(135deg, #fff, #F3F9FD); border: 1px solid #cfe3ee; border-radius: 16px !important; }
-  .vsrc p { margin: 0; font-size: 13px; color: var(--sub); line-height: 1.6; }
+  .vsrc p { margin: 0; font-size: 14px; color: var(--sub); line-height: 1.6; }
   @media (max-width: 640px) {
     .vsum { gap: 8px; } .vt { padding: 12px; } .vn { font-size: 22px; } .vt .vi { width: 32px; height: 32px; font-size: 16px; } .vs { display: none; }
     .vtool { padding: 12px; } .vtool .vchips { margin: 0 -12px; padding: 0 12px; }
@@ -122,7 +122,7 @@ const top = cities.map((o) => o.list[0]).filter((v) => v && !seen.has(v.id) && s
 
 <style is:global>
   .vhero { text-align: center; padding: 64px 0 28px; margin: 0 0 44px; min-height: 0 !important; justify-content: flex-start !important; }
-  .vhero .crumb { margin: 0 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .16em; color: rgba(255,255,255,.92); text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+  .vhero .crumb { margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: .16em; color: rgba(255,255,255,.92); text-shadow: 0 1px 6px rgba(0,0,0,.45); }
   .vhero .crumb a { color: rgba(255,255,255,.92); text-decoration: none; }
   .vhero h1 { margin: 0 0 14px; font-size: 56px; line-height: 1.12; letter-spacing: -0.045em; font-weight: 800; color: #fff; font-size: 56px !important; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
   .vhero .lead { margin: 0 auto !important; max-width: 40em !important; font-size: 17px; font-weight: 500; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.5); }

@@ -129,15 +129,15 @@ const day = (d) => +d.slice(8, 10);
   .hsum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 8px 0 18px; }
   .ht { display: flex; flex-direction: column; gap: 4px; padding: 18px; background: linear-gradient(135deg, #fff, var(--sky)); border: 1px solid var(--skyl); border-radius: 18px !important; box-shadow: 0 6px 16px rgba(23,59,86,.06); min-width: 0; }
   .ht .hi { margin-bottom: 6px; }
-  .hl { font-size: 13px; font-weight: 700; color: var(--sub); }
+  .hl { font-size: 14px; font-weight: 700; color: var(--sub); }
   .hn { font-size: 30px; line-height: 1.1; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
   .hn small { font-size: 15px; font-weight: 700; margin: 0 3px 0 2px; color: var(--sub); }
-  .hs { font-size: 12.5px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hs { font-size: 13.5px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ht.hot { background: linear-gradient(135deg, #fff, #FDF1EC); border-color: #f2cdbd; }
   .ht.hot .hi { background: #FBE3D8; }
   .ht.hot .hn { color: var(--sea); }
 
-  .hlegend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 4px; padding: 0; font-size: 12.5px; color: var(--sub); }
+  .hlegend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 4px; padding: 0; font-size: 13.5px; color: var(--sub); }
   .hlegend li { display: inline-flex; align-items: center; gap: 6px; }
   .c { width: 12px; height: 12px; border-radius: 4px !important; display: inline-block; }
   .c.hd { background: #FBE3D8; border: 1px solid #e9a487; } .c.we { background: #E4F1FA; border: 1px solid #a9cde2; } .c.lf { background: var(--sea); }
@@ -146,30 +146,30 @@ const day = (d) => +d.slice(8, 10);
   .lp { padding: 20px; background: linear-gradient(160deg, #fff 30%, var(--sky)); border: 1px solid var(--skyl); border-radius: 20px !important; box-shadow: 0 8px 20px rgba(23,59,86,.06); }
   .lph { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
   .cal { width: 54px; flex: none; border-radius: 14px !important; overflow: hidden; text-align: center; background: #fff; border: 1px solid #f2cdbd; box-shadow: 0 3px 8px rgba(200,94,48,.12); }
-  .cal small { display: block; background: var(--sea); color: #fff; font-size: 11.5px; font-weight: 800; padding: 3px 0; }
+  .cal small { display: block; background: var(--sea); color: #fff; font-size: 13px; font-weight: 800; padding: 3px 0; }
   .cal b { display: block; font-size: 22px; line-height: 1.5; color: var(--ink); }
   .lph h2 { margin: 0; font-size: 19px; line-height: 1.35; }
-  .lph p { margin: 2px 0 0; font-size: 13px; color: var(--sub); font-weight: 600; }
+  .lph p { margin: 2px 0 0; font-size: 14px; color: var(--sub); font-weight: 600; }
   .opts { display: flex; flex-direction: column; gap: 10px; }
   .op { padding: 14px; background: rgba(255,255,255,.85); border: 1px solid #e1edf4; border-radius: 14px !important; }
   .oh { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .lvb { font-size: 12.5px; font-weight: 800; color: #fff; background: var(--sea); border-radius: 999px !important; padding: 3px 10px; }
+  .lvb { font-size: 13.5px; font-weight: 800; color: #fff; background: var(--sea); border-radius: 999px !important; padding: 3px 10px; }
   .lvb.z { background: #1d9a5b; }
   .oh b { font-size: 17px; }
-  .od { font-size: 13.5px; color: var(--sub); }
+  .od { font-size: 14.5px; color: var(--sub); }
   .strip { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 0; padding: 0; }
-  .strip li { width: 34px; padding: 3px 0 4px; text-align: center; font-size: 13.5px; font-weight: 800; line-height: 1.15; border-radius: 9px !important; color: var(--navy); background: #E4F1FA; }
-  .strip li small { display: block; font-size: 10px; font-weight: 700; opacity: .75; }
+  .strip li { width: 34px; padding: 3px 0 4px; text-align: center; font-size: 14.5px; font-weight: 800; line-height: 1.15; border-radius: 9px !important; color: var(--navy); background: #E4F1FA; }
+  .strip li small { display: block; font-size: 12px; font-weight: 700; opacity: .75; }
   .strip li.hd { background: #FBE3D8; color: #B23A1E; }
   .strip li.lf { background: var(--sea); color: #fff; }
-  .ol { margin: 8px 0 0; font-size: 13px; color: var(--sea); font-weight: 700; }
+  .ol { margin: 8px 0 0; font-size: 14px; color: var(--sea); font-weight: 700; }
   .picks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
-  .pl { font-size: 12.5px; color: var(--sub); font-weight: 700; margin-right: 2px; }
-  .picks a { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; font-size: 13.5px; font-weight: 700; color: var(--ink); border: 1px solid var(--skyl); border-radius: 999px !important; padding: 5px 11px; background: #fff; transition: border-color .15s, transform .15s; }
+  .pl { font-size: 13.5px; color: var(--sub); font-weight: 700; margin-right: 2px; }
+  .picks a { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; font-size: 14.5px; font-weight: 700; color: var(--ink); border: 1px solid var(--skyl); border-radius: 999px !important; padding: 5px 11px; background: #fff; transition: border-color .15s, transform .15s; }
   .picks a:hover { border-color: var(--coral); transform: translateY(-1px); }
-  .picks em { font-style: normal; font-size: 11px; font-weight: 700; color: #b5651d; background: #FDF1EC; border-radius: 6px !important; padding: 1px 5px; }
+  .picks em { font-style: normal; font-size: 12px; font-weight: 700; color: #b5651d; background: #FDF1EC; border-radius: 6px !important; padding: 1px 5px; }
   .hsrc { display: flex; gap: 14px; align-items: flex-start; margin: 32px 0 8px; padding: 18px 20px; background: linear-gradient(135deg, #fff, var(--sky)); border: 1px solid var(--skyl); border-radius: 16px !important; }
-  .hsrc p { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--sub); }
+  .hsrc p { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--sub); }
   @media (max-width: 900px) { .lv { grid-template-columns: 1fr; } .hsum { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 760px) {
     .hsum { gap: 10px; }
@@ -178,6 +178,6 @@ const day = (d) => +d.slice(8, 10);
     .ht .hi { width: 34px; height: 34px; font-size: 17px; }
     .lp { padding: 16px 14px; }
     .op { padding: 12px; }
-    .strip li { width: 31px; font-size: 13px; }
+    .strip li { width: 31px; font-size: 14px; }
   }
 </style>

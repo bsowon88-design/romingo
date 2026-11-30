@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageBanner from '../../components/PageBanner.astro';
 import Flag from '../../components/Flag.astro';
 import YtCards from '../../components/YtCards.astro';
 import { CITIES } from '../../data/cities.js';
@@ -17,11 +18,11 @@ const seen = new Set();
 const top = cities.map((o) => o.list[0]).filter((v) => v && !seen.has(v.id) && seen.add(v.id)).sort((a, b) => b.views - a.views).slice(0, 8);
 ---
 <Base band="p-alley" title="여행 영상 - 한국 여행 유튜버가 다녀온 해외 도시 영상 모음" desc="도쿄, 오사카, 다낭, 방콕, 파리 등 해외 도시별로 한국 여행 유튜버의 최신 여행 영상을 모았습니다. 가기 전에 영상으로 미리 둘러보세요.">
-  <section class="vhero">
+  <PageBanner name="hero">
     <p class="crumb"><a href="/">홈</a> › 여행 영상</p>
     <h1>여행 영상</h1>
     <p class="lead">한국 여행 유튜버의 도시별 여행 영상. 가기 전에 분위기를 미리 보고, 일정은 가이드에서 챙기세요.</p>
-  </section>
+  </PageBanner>
 
   {cities.length === 0 ? (
     <p class="empty">영상 수집 중 · 하루 안에 도시별 영상이 표시됩니다.</p>

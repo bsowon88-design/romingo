@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageBanner from '../../components/PageBanner.astro';
 import Flag from '../../components/Flag.astro';
 import { GUIDES } from '../../data/guides.js';
 import { cityBySlug } from '../../data/cities.js';
@@ -15,11 +16,11 @@ const list = GUIDES.map((g) => ({ g, x: cityBySlug[g.city] })).filter((o) => o.x
 const regs = REGIONS.map(([k, l]) => [k, l, list.filter((o) => o.co.region === k).length]).filter((r) => r[2] > 0);
 ---
 <Base band="p-kyoto" title="해외 도시 여행가이드 - 숙소 위치·공항 이동·추천 일정" desc="오사카, 다낭, 방콕, 파리, 하와이 등 87개 해외 도시의 숙소 잡기 좋은 곳, 공항에서 시내 가는 법, 추천 일정, 주의할 점을 정리했습니다.">
-  <section class="vhero">
+  <PageBanner name="hero">
     <p class="crumb"><a href="/">홈</a> › 여행가이드</p>
     <h1>도시 여행가이드</h1>
     <p class="lead">{list.length}개 도시의 숙소 위치 · 공항 이동 · 추천 일정 · 주의할 점</p>
-  </section>
+  </PageBanner>
   <input class="fsearch left" type="search" data-fsearch="#glist .gc" placeholder="도시 이름으로 찾기 (예: 오사카, 다낭)" autocomplete="off" aria-label="도시 검색" />
   <div class="gfil" id="gfil">
     <button type="button" class="on" data-r="">전체 <small>{list.length}</small></button>

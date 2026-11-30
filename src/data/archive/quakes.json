@@ -1,5 +1,29 @@
 [
  {
+  "id": "us6000uei0",
+  "mag": 5,
+  "place": "275 km ESE of Attu Station, Alaska",
+  "time": 1796043600599,
+  "lat": 52.2,
+  "lon": 177.1,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei0"
+ },
+ {
+  "id": "aka2026xsbbta",
+  "mag": 5.1,
+  "place": "283 km SE of Attu Station, Alaska",
+  "time": 1796043199355,
+  "lat": 51.4,
+  "lon": 176.6,
+  "depth": 36,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsbbta"
+ },
+ {
   "id": "us6000uehk",
   "mag": 5.3,
   "place": "northern Mid-Atlantic Ridge",

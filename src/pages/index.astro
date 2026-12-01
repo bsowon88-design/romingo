@@ -32,8 +32,8 @@ const isoSlug = {};
 for (const c of COUNTRIES) for (const i of c.iso2) if (!isoSlug[i]) isoSlug[i] = c.slug;
 // 국내 축제 — 이번 주말 것 먼저, 없으면 지금·곧 열리는 것
 // 해외|국내 바로가기 — 메뉴 순서는 11/17~12/1 방문 기록(Cloudflare) 많은 순
-const hubCities = popTop.map((r) => (r.city ? cityBySlug[r.city] : null)).filter((c) => c && cityPhoto(c.slug)).slice(0, 8).map((c) => ({ c, ph: cityPhoto(c.slug) }));
-const hubRegions = KR_REGIONS.map((r) => ({ r, img: r.slug === 'seoul' ? '/bg/k-seoul.webp' : (placesOfRegion(r.slug).sort((a, b) => b.sc - a.sc)[0]?.img ? imgUrl(placesOfRegion(r.slug).sort((a, b) => b.sc - a.sc)[0].img) : '') }));
+const hubCities = popTop.map((r) => ({ r, c: r.city ? cityBySlug[r.city] : null })).filter(({ c }) => c && cityPhoto(c.slug)).slice(0, 8).map(({ r, c }) => ({ c, f: r.flights, ph: cityPhoto(c.slug) }));
+const hubRegions = KR_REGIONS.map((r) => ({ r, n: placesOfRegion(r.slug).length, img: r.slug === 'seoul' ? '/bg/k-seoul.webp' : (placesOfRegion(r.slug).sort((a, b) => b.sc - a.sc)[0]?.img ? imgUrl(placesOfRegion(r.slug).sort((a, b) => b.sc - a.sc)[0].img) : '') }));
 const IC = {
   pop: '<path d="M3 20h18"/><rect x="5" y="11" width="3" height="7"/><rect x="10.5" y="7" width="3" height="11"/><rect x="16" y="13" width="3" height="5"/>',
   guide: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>',
@@ -157,7 +157,7 @@ const QUICK = [
       <div class="hubr">
         <p class="hubh">이번 주 많이 떠나는 도시 <a href="/popular/">전체 →</a></p>
         <div class="hubc">
-          {hubCities.map(({ c, ph }) => <a href={guideByCity[c.slug] ? `/guide/${c.slug}/` : `/weather/${c.slug}/`}><span class="cir"><img src={ph.src(200, 200)} alt="" loading="lazy" decoding="async" width="100" height="100" style={`background:${ph.color}`} /></span><b>{c.ko}</b></a>)}
+          {hubCities.map(({ c, f, ph }) => <a href={guideByCity[c.slug] ? `/guide/${c.slug}/` : `/weather/${c.slug}/`}><span class="cir"><img src={ph.src(200, 200)} alt="" loading="lazy" decoding="async" width="100" height="100" style={`background:${ph.color}`} /></span><b>{c.ko}</b>{f && <small>출발 {f}편</small>}</a>)}
         </div>
       </div>
     </div>
@@ -168,7 +168,7 @@ const QUICK = [
       <div class="hubr">
         <p class="hubh">지역별 국내여행 <a href="/domestic/">국내여행 전체 →</a></p>
         <div class="hubc">
-          {hubRegions.map(({ r, img }) => <a href={`/domestic/${r.slug}/`}><span class="cir">{img ? <img src={img} alt="" loading="lazy" decoding="async" width="100" height="100" /> : <em>{r.ko.slice(0, 1)}</em>}</span><b>{r.ko}</b></a>)}
+          {hubRegions.map(({ r, n, img }) => <a href={`/domestic/${r.slug}/`}><span class="cir">{img ? <img src={img} alt="" loading="lazy" decoding="async" width="100" height="100" /> : <em>{r.ko.slice(0, 1)}</em>}</span><b>{r.ko}</b>{n > 0 && <small>가볼 곳 {n}곳</small>}</a>)}
         </div>
         <p class="hubsrc">사진: 한국관광공사 (공공누리)</p>
       </div>
@@ -830,6 +830,22 @@ const QUICK = [
     .m3 .mtx small, .m4 .mtx small { display: none; }
     .mc :global(.pcredit), .mcr { font-size: 10.5px; left: 10px; text-align: right; }
     .mli img { width: 76px; height: 54px; }
+  }
+
+  /* 12/1 동그라미 크게 · 간격 넓게 (TravelDojo 대륙 동그라미 크기) */
+  .hubr { margin-top: 22px; padding-top: 24px; }
+  .hubh { margin-bottom: 22px; font-size: 18px; }
+  .hubc { gap: 30px; padding: 6px 12px 16px; }
+  .hubp[data-p="ov"] .hubc { justify-content: space-between; }
+  .hubc a { width: 124px; gap: 6px; }
+  .hubc .cir { width: 116px; height: 116px; border-width: 4px; box-shadow: 0 0 0 1px #d8e5ee, 0 10px 24px rgba(23,59,86,.14); margin-bottom: 8px; }
+  .hubc b { font-size: 16px; font-weight: 800; color: #0f2233; }
+  .hubc small { font-size: 13.5px; color: #5b6f7e; white-space: nowrap; }
+  @media (max-width: 760px) {
+    .hubr { margin-top: 16px; padding-top: 18px; } .hubh { margin-bottom: 14px; font-size: 16.5px; }
+    .hubc { gap: 16px; } .hubp[data-p="ov"] .hubc { justify-content: flex-start; }
+    .hubc a { width: 88px; } .hubc .cir { width: 84px; height: 84px; border-width: 3px; margin-bottom: 4px; }
+    .hubc b { font-size: 14.5px; } .hubc small { font-size: 12.5px; }
   }
 </style>
 

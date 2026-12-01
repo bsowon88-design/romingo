@@ -1596,11 +1596,23 @@
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tx8s"
  },
  {
+  "id": "us7000tx8i",
+  "mag": 5,
+  "place": "north of Franz Josef Land",
+  "time": 1794276002841,
+  "lat": 86.6,
+  "lon": 69.6,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tx8i"
+ },
+ {
   "id": "us7000tx8d",
-  "mag": 5.4,
+  "mag": 5.3,
   "place": "Pulau Pulau Tanimbar, Indonesia",
-  "time": 1794275604195,
-  "lat": -7.9,
+  "time": 1794275604493,
+  "lat": -7.8,
   "lon": 130.3,
   "depth": 10,
   "tsunami": 0,

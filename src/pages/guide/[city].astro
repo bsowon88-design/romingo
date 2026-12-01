@@ -95,7 +95,7 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
     <h1>{city.ko} <small>여행가이드</small></h1>
     <p class="gintro">{g.intro}</p>
     <p class="gbadge">
-      {popRank && <a href="/popular/"><i class="gdots" aria-hidden="true">{Array.from({ length: popRank.n <= 3 ? 3 : popRank.n <= 10 ? 2 : 1 }, () => <i></i>)}</i><b>이번 주 출발 항공편 {popRank.n}위</b><small>{popRank.f}편</small></a>}
+      {popRank && <a href="/popular/"><i class="gdots" aria-hidden="true" set:html={'<i></i>'.repeat(popRank.n <= 3 ? 3 : popRank.n <= 10 ? 2 : 1)} /><b>이번 주 출발 항공편 {popRank.n}위</b><small>{popRank.f}편</small></a>}
       {best.length > 0 && <a href={`/weather/${city.slug}/`}><b>좋은 달</b><small>{best.map((m) => `${m}월`).join('·')}</small></a>}
       {en && <a href={`/country/${co.slug}/info/`}><b>입국</b><small>{en.kind === 'auth' ? '사전 허가 · ' : ''}{en.stay}</small></a>}
       {spots.length > 0 && <a href="#spots"><b>관광지</b><small>{spots.length}곳</small></a>}

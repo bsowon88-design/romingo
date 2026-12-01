@@ -18,7 +18,7 @@ import RateBoard from '../components/RateBoard.astro';
 import BestNow from '../components/BestNow.astro';
 import FestCard from '../components/kr/FestCard.astro';
 import '../components/kr/kr.css';
-import { festWeekend, festNow, festSoon } from '../data/domestic.js';
+import { festWeekend, festNow, festSoon, KR_REGIONS, placesOfRegion, imgUrl } from '../data/domestic.js';
 
 // 인기 여행지 (처음에 보이는 카드)
 const POP = ['japan', 'vietnam', 'thailand', 'taiwan', 'china', 'philippines', 'singapore', 'france'];
@@ -31,6 +31,31 @@ const popTop = popularCities(8).list;
 const isoSlug = {};
 for (const c of COUNTRIES) for (const i of c.iso2) if (!isoSlug[i]) isoSlug[i] = c.slug;
 // 국내 축제 — 이번 주말 것 먼저, 없으면 지금·곧 열리는 것
+// 해외|국내 바로가기 — 메뉴 순서는 11/17~12/1 방문 기록(Cloudflare) 많은 순
+const hubCities = popTop.map((r) => (r.city ? cityBySlug[r.city] : null)).filter((c) => c && cityPhoto(c.slug)).slice(0, 8).map((c) => ({ c, ph: cityPhoto(c.slug) }));
+const hubRegions = KR_REGIONS.map((r) => ({ r, img: r.slug === 'seoul' ? '/bg/k-seoul.webp' : (placesOfRegion(r.slug).sort((a, b) => b.sc - a.sc)[0]?.img ? imgUrl(placesOfRegion(r.slug).sort((a, b) => b.sc - a.sc)[0].img) : '') }));
+const IC = {
+  pop: '<path d="M3 20h18"/><rect x="5" y="11" width="3" height="7"/><rect x="10.5" y="7" width="3" height="11"/><rect x="16" y="13" width="3" height="5"/>',
+  guide: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>',
+  find: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  rate: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+  my: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  wx: '<path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1A4.5 4.5 0 0 1 17 18z"/>',
+  safe: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  video: '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M10.5 9.8v5.4l4.5-2.7z"/>',
+  kr: '<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',
+  fest: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
+  map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+};
+const HUB_OV = [
+  ['pop', '인기 도시', '/popular/'], ['guide', '여행가이드', '/guide/'], ['find', '여행지 찾기', '/find/'], ['rate', '환율', '/rates/'],
+  ['my', '나의 여행', '/my/'], ['video', '여행 영상', '/videos/'], ['wx', '월별 날씨', '/weather/'], ['safe', '안전 정보', '/safety/'],
+];
+const HUB_KR = [
+  ['kr', '국내여행', '/domestic/'], ['fest', '축제 달력', '/domestic/festival/'], ['map', '지역별 여행', '/domestic/#regions'], ['sun', '주말 날씨', '/domestic/#weekend-wx'],
+  ['my', '나의 여행', '/my/'], ['find', '여행지 찾기', '/find/'],
+];
 const krFest = [...festWeekend(), ...festNow(), ...festSoon(30)].filter((f, i, a) => a.findIndex((x) => x.id === f.id) === i).slice(0, 4);
 const guides = GUIDES.map((g) => CITIES.find((x) => x.slug === g.city)).filter(Boolean);
 // 휴대폰: 인기 12곳 + '전체 보기'를 누르면 지역 탭으로 정리된 목록
@@ -118,13 +143,35 @@ const QUICK = [
       <i class="al-go">→</i>
     </a>
   ); })()}
-  <nav class="qstrip" aria-label="빠른 도구">
-    <a href="/rates/"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><i class="qd"></i><span><b>오늘의 환율</b><small>환율 계산기</small></span></a>
-    <a href="/my/"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><i class="qd"></i><span><b>여행 D-day</b><small>나의 여행</small></span></a>
-    <a href="/weather/"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1A4.5 4.5 0 0 1 17 18z"/></svg><i class="qd"></i><span><b>월별 날씨</b><small>도시별 12개월</small></span></a>
-    <a href="/safety/"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><i class="qd"></i><span><b>안전 정보</b><small>여행경보·재난</small></span></a>
-    <a href="/find/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><i class="qd"></i><span><b>여행지 찾기</b><small>조건으로 찾기</small></span></a>
-  </nav>
+  <section class="hub" aria-label="바로가기">
+    <div class="hubtg" role="tablist" aria-label="해외·국내 고르기">
+      <button type="button" role="tab" aria-selected="true" data-p="ov" class="on">해외</button>
+      <button type="button" role="tab" aria-selected="false" data-p="kr">국내</button>
+    </div>
+    <div class="hubp" data-p="ov">
+      <nav class="hubi" aria-label="해외여행 바로가기">
+        {HUB_OV.map(([k, l, h]) => <a href={h}><i class={`hk-${k}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={IC[k]} /></i><span>{l}</span></a>)}
+      </nav>
+      <div class="hubr">
+        <p class="hubh">이번 주 많이 떠나는 도시 <a href="/popular/">전체 →</a></p>
+        <div class="hubc">
+          {hubCities.map(({ c, ph }) => <a href={guideByCity[c.slug] ? `/guide/${c.slug}/` : `/weather/${c.slug}/`}><span class="cir"><img src={ph.src(200, 200)} alt="" loading="lazy" decoding="async" width="100" height="100" style={`background:${ph.color}`} /></span><b>{c.ko}</b></a>)}
+        </div>
+      </div>
+    </div>
+    <div class="hubp" data-p="kr" hidden>
+      <nav class="hubi" aria-label="국내여행 바로가기">
+        {HUB_KR.map(([k, l, h]) => <a href={h}><i class={`hk-${k}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={IC[k]} /></i><span>{l}</span></a>)}
+      </nav>
+      <div class="hubr">
+        <p class="hubh">지역별 국내여행 <a href="/domestic/">국내여행 전체 →</a></p>
+        <div class="hubc">
+          {hubRegions.map(({ r, img }) => <a href={`/domestic/${r.slug}/`}><span class="cir">{img ? <img src={img} alt="" loading="lazy" decoding="async" width="100" height="100" /> : <em>{r.ko.slice(0, 1)}</em>}</span><b>{r.ko}</b></a>)}
+        </div>
+        <p class="hubsrc">사진: 한국관광공사 (공공누리)</p>
+      </div>
+    </div>
+  </section>
 
 
   <a class="mytrip" id="mytrip" href="/my/" hidden></a>
@@ -303,6 +350,21 @@ const QUICK = [
       el.innerHTML = '<span class="mti"><svg viewBox="0 0 24 24"><path d="M21 15.5v-1.7l-8-5V4.5a1.5 1.5 0 0 0-3 0v4.3l-8 5v1.7l8-2.2v4.2l-2 1.5V21l3.5-1 3.5 1v-1.8l-2-1.5v-4.2z"/></svg></span><i class="qd"></i><span class="mtk">나의 다음 여행</span><b>' + (CITY_KO[nx.city] || nx.city) + '</b><em>' + lb + '</em><i class="qd"></i><span class="mtg">날씨·안전·준비물 보기 →</span>';
       el.hidden = false;
     } catch (e) {}
+  })();
+</script>
+<script>
+  (() => {
+    const box = document.querySelector('.hub'); if (!box) return;
+    const set = (p) => {
+      box.querySelectorAll<HTMLButtonElement>('.hubtg button').forEach((b) => { const on = b.dataset.p === p; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
+      box.querySelectorAll<HTMLElement>('.hubp').forEach((x) => { x.hidden = x.dataset.p !== p; });
+    };
+    let saved = null; try { saved = localStorage.getItem('tb-hub'); } catch (e) {}
+    if (saved === 'kr') set('kr');
+    box.querySelector('.hubtg')?.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+      set(b.dataset.p || 'ov'); try { localStorage.setItem('tb-hub', b.dataset.p || 'ov'); } catch (e) {}
+    });
   })();
 </script>
 </Base>
@@ -569,16 +631,46 @@ const QUICK = [
   .sbox .btn { background: #fff !important; color: #173B56 !important; border: 0 !important; }
   .sbox .btn.ghost { background: transparent !important; color: #fff !important; border: 1px solid rgba(255,255,255,.6) !important; }
   @media (max-width: 760px) { .gcols { grid-template-columns: 1fr !important; } }
-  .qstrip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 22px 0 0; position: relative; z-index: 2; }
-  .qstrip a { display: flex; align-items: center; gap: 16px; padding: 22px 22px; background: linear-gradient(135deg, #fff 55%, #DCEEF9 100%); border: 1px solid #e3ecf2; border-radius: 16px !important; text-decoration: none; color: #173B56; box-shadow: 0 6px 18px rgba(23,59,86,.08); transition: box-shadow .18s; }
-  .qstrip a:nth-child(2) { background: linear-gradient(135deg, #fff 55%, #FCE3D2 100%); } .qstrip a:nth-child(3) { background: linear-gradient(135deg, #fff 55%, #DCE8F8 100%); } .qstrip a:nth-child(4) { background: linear-gradient(135deg, #fff 55%, #D9F1E4 100%); } .qstrip a:nth-child(5) { background: linear-gradient(135deg, #fff 55%, #E8E0F7 100%); }
-  .qstrip svg { width: 32px; height: 32px; flex: none; fill: none; stroke: #2684A8; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .qstrip a:nth-child(2) svg { stroke: #E8794A; } .qstrip a:nth-child(4) svg { stroke: #1F8A70; } .qstrip a:nth-child(5) svg { stroke: #7A5CB8; }
-  .qstrip .qd { width: 1px; height: 38px; background: #d3dfe7; flex: none; }
-  .qstrip span { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .qstrip b { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; } .qstrip small { font-size: 14.5px; color: #4b6070; }
-  .qstrip a:hover { box-shadow: 0 10px 24px rgba(23,59,86,.15) !important; }
-  @media (max-width: 1180px) { .qstrip a { padding: 18px 16px; gap: 12px; } .qstrip b { font-size: 17px; } .qstrip svg { width: 28px; height: 28px; } }
-  @media (max-width: 960px) { .qstrip { grid-template-columns: repeat(2, 1fr); } .qstrip a:nth-child(5) { grid-column: 1 / -1; } }
+  /* 12/1 해외|국내 바로가기 (시안 적용) */
+  .hub { position: relative; z-index: 2; margin: 22px 0 0; padding: 18px 22px 20px; background: #fff; border: 1px solid #e3ecf2; border-radius: 22px !important; box-shadow: 0 10px 28px rgba(23,59,86,.08); }
+  .hubtg { display: inline-flex; gap: 4px; padding: 4px; background: #EEF4F8; border-radius: 999px !important; }
+  .hubtg button { font: inherit; font-size: 15px; font-weight: 800; padding: 8px 22px; border: 0; border-radius: 999px !important; background: transparent; color: #4b6070; cursor: pointer; min-height: 40px; }
+  .hubtg button.on { background: #173B56; color: #fff; box-shadow: 0 3px 8px rgba(23,59,86,.25); }
+  .hubi { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
+  .hubp[data-p="kr"] .hubi { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .hubi a { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 4px; text-decoration: none; color: #173B56; border-radius: 14px !important; transition: background .15s; }
+  .hubi a:hover { background: #F3F9FD; }
+  .hubi i { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 18px !important; background: #E4F1FA; }
+  .hubi svg { width: 26px; height: 26px; fill: none; stroke: #2684A8; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .hubi .hk-guide, .hubi .hk-fest { background: #FBE3D8; } .hubi .hk-guide svg, .hubi .hk-fest svg { stroke: #D2602B; }
+  .hubi .hk-find, .hubi .hk-map { background: #E8E0F7; } .hubi .hk-find svg, .hubi .hk-map svg { stroke: #7A5CB8; }
+  .hubi .hk-rate, .hubi .hk-sun { background: #FFF1CF; } .hubi .hk-rate svg, .hubi .hk-sun svg { stroke: #B7791F; }
+  .hubi .hk-safe, .hubi .hk-kr { background: #D9F1E4; } .hubi .hk-safe svg, .hubi .hk-kr svg { stroke: #1F8A70; }
+  .hubi span { font-size: 14.5px; font-weight: 700; text-align: center; line-height: 1.3; word-break: keep-all; }
+  .hubr { margin-top: 14px; padding-top: 16px; border-top: 1px solid #edf2f6; }
+  .hubh { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; font-size: 16px; font-weight: 800; color: #173B56; }
+  .hubh a { margin-left: auto; font-size: 14px; font-weight: 700; color: var(--sea); text-decoration: none; }
+  .hubc { display: flex; gap: 14px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; }
+  .hubc a { flex: none; width: 84px; display: flex; flex-direction: column; align-items: center; gap: 7px; text-decoration: none; color: var(--ink); }
+  .hubc .cir { width: 72px; height: 72px; border-radius: 50% !important; overflow: hidden; background: #dfe9ef; border: 3px solid #fff; box-shadow: 0 0 0 1px #d8e5ee, 0 6px 14px rgba(23,59,86,.12); display: grid; place-items: center; transition: transform .15s; }
+  .hubc .cir img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hubc .cir em { font-style: normal; font-weight: 800; font-size: 22px; color: #173B56; }
+  .hubc a:hover .cir { transform: scale(1.06); }
+  .hubc b { font-size: 14px; font-weight: 700; text-align: center; white-space: nowrap; }
+  .hubsrc { margin: 4px 0 0; font-size: 12px; color: var(--sub); }
+  @media (max-width: 960px) { .hubi { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 10px; } .hubp[data-p="kr"] .hubi { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .hub { margin-top: 16px; padding: 14px 12px 16px; border-radius: 18px !important; }
+    .hubtg { display: flex; } .hubtg button { flex: 1; }
+    .hubi { gap: 2px; row-gap: 8px; margin-top: 12px; }
+    .hubi i { width: 48px; height: 48px; border-radius: 16px !important; }
+    .hubi svg { width: 23px; height: 23px; }
+    .hubi span { font-size: 13.5px; }
+    .hubc { gap: 10px; margin: 0 -12px; padding: 2px 12px 6px; scrollbar-width: none; }
+    .hubc a { width: 70px; }
+    .hubc .cir { width: 62px; height: 62px; }
+    .hubc b { font-size: 13.5px; }
+  }
   .gidx { margin-top: 8px; }
   .sh2 { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--edge); margin: 44px 0 6px; }
   .sh2 h2 { margin: 0 !important; padding-bottom: 8px !important; border-bottom: 0 !important; }

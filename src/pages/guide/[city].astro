@@ -40,6 +40,26 @@ const sph = (i) => (secPh.length ? secPh[(i + 1) % secPh.length] : null);
 const best = HAS_CLIMATE(city.slug) ? bestMonths(city.slug) : [];
 const nowM = +new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date());
 import { AIRPORT_EXTRA } from '../../data/airportExtra.js';
+// 공항 이동 — 문장에서 이동 수단과 걸리는 시간을 그대로 뽑아 아이콘·배지로 보여 줌(숫자를 새로 만들지 않음)
+const AMODE = [
+  ['rail', '열차·지하철', /열차|철도|전철|라이너|익스프레스|MRT|지하철|메트로|모노레일|BTS|게이큐|트램|KTX|기차|레일/],
+  ['bus', '버스', /버스|리무진/],
+  ['taxi', '택시', /택시/],
+  ['app', '차량 호출 앱', /그랩|볼트|우버|차량 호출|디디|카카오T|리프트/],
+  ['boat', '배', /페리|선박|배로|보트/],
+  ['car', '렌터카', /렌터카|렌트/],
+];
+const AICON = {
+  rail: '<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9.5" cy="14" r=".8"/><circle cx="14.5" cy="14" r=".8"/>',
+  bus: '<rect x="4" y="4" width="16" height="13" rx="2.5"/><path d="M4 11h16M7 20v-3M17 20v-3"/>',
+  taxi: '<path d="M5 16V12l2-5h10l2 5v4z"/><path d="M5 12h14M9 4h6M7 19v-3M17 19v-3"/>',
+  app: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  boat: '<path d="M3 17c2 2 4 2 6 0s4-2 6 0 4 2 6 0M5 14l1-5h12l1 5M12 4v5"/>',
+  car: '<path d="M5 16v-3l2-5h10l2 5v3z"/><circle cx="8" cy="16.5" r="1.5"/><circle cx="16" cy="16.5" r="1.5"/>',
+};
+const TIME_RE = /(?:약\s*)?\d+(?:~\d+)?\s*(?:시간(?:\s*\d+분)?|분)(?:\s*(?:안팎|정도|이내|내외))?/g;
+const airRow = (t) => ({ t, modes: AMODE.filter(([, , re]) => re.test(t)).map(([k, l]) => [k, l]), times: [...new Set(t.match(TIME_RE) || [])].slice(0, 3) });
+
 const AX = AIRPORT_EXTRA[city.slug] || {};
 
 // 핵심 사실(보이는 문장과 검색용 구조화 데이터를 같은 배열에서 만듦)
@@ -143,7 +163,31 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
   </div></section>
 
   <section class="gsec rev"><div class="gl"><h2 id="airport">공항에서 시내 가기</h2>{sph(1) && <figure class="gfig"><img src={sph(1).src(720, 540)} srcset={sph(1).srcset(720, 540)} alt={sph(1).alt || city.ko} loading="lazy" style={`background:${sph(1).color}`} /><PhotoCredit p={sph(1)} /></figure>}</div><div class="gr">
-  <ul class="card list">{[...g.airport.filter((x) => !(AX.drop || []).some((d) => x.includes(d))), ...(AX.add || [])].map((x) => <li>{x}</li>)}</ul>
+  {(() => {
+    const rows = [...g.airport.filter((x) => !(AX.drop || []).some((d) => x.includes(d))), ...(AX.add || [])].map(airRow);
+    const all = AMODE.filter(([k]) => rows.some((r) => r.modes.some(([m]) => m === k)));
+    return (
+      <div class="air">
+        {all.length > 0 && (
+          <div class="airm" aria-label="이용할 수 있는 이동 수단">
+            <span class="airml">이동 수단</span>
+            {all.map(([k, l]) => <span class={`am am-${k}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={AICON[k]} />{l}</span>)}
+          </div>
+        )}
+        <ul class="airl">
+          {rows.map((r) => (
+            <li>
+              <span class="aic">{r.modes.length ? r.modes.slice(0, 2).map(([k]) => <i class={`am-${k}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={AICON[k]} /></i>) : <i class="am-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg></i>}</span>
+              <span class="atx">
+                {r.times.length > 0 && <span class="atm">{r.times.map((x) => <em>{x}</em>)}</span>}
+                <span>{r.t}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  })()}
   {AX.night && <div class="card night"><b>밤늦게 도착한다면</b><ul class="list">{AX.night.map((x) => <li>{x}</li>)}</ul></div>}
   <a class="agoda" href={ttangSearch(city.ko)} target="_blank" rel="sponsored nofollow noopener">
     <b>땡처리닷컴에서 {city.ko} 특가 항공·패키지 보기</b><small>출발이 가까운 마감 특가</small><em>광고</em><i>↗</i>
@@ -195,6 +239,28 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
   .gsec.rev .gl { order: 2; }
   @media (min-width: 621px) { .quick .q:first-child { grid-column: span 2; } .quick .q:first-child b { font-size: 20px; } }
   @media (max-width: 860px) { .gsec.rev { grid-template-columns: 1fr; } .gsec.rev .gl { order: 0; } .gsec { grid-template-columns: 1fr; gap: 18px; margin-top: 48px; } .gsec .gl { position: static; } .gsec h2 { font-size: 26px; } }
+  /* 12/1 공항 이동 한눈에 */
+  .air { display: flex; flex-direction: column; gap: 10px; }
+  .airm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; background: linear-gradient(135deg, #fff, #F3F9FD); border: 1px solid #cfe3ee; border-radius: 16px; }
+  .airml { font-size: 13px; font-weight: 800; color: #173B56; margin-right: 2px; }
+  .am { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 8px; font-size: 14px; font-weight: 700; color: #173B56; background: #fff; border: 1px solid #d8e6ef; border-radius: 999px; }
+  .am svg, .aic svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .airl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .airl li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: #fff; border: 1px solid #e1edf4; border-radius: 16px; box-shadow: 0 4px 12px rgba(23,59,86,.04); }
+  .aic { display: flex; flex-direction: column; gap: 6px; flex: none; }
+  .aic i { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; }
+  .aic svg { width: 21px; height: 21px; }
+  .am-rail { color: #2684A8; } .aic .am-rail { background: #E4F1FA; }
+  .am-bus { color: #1F8A70; } .aic .am-bus { background: #D9F1E4; }
+  .am-taxi { color: #B7791F; } .aic .am-taxi { background: #FFF1CF; }
+  .am-app { color: #7A5CB8; } .aic .am-app { background: #E8E0F7; }
+  .am-boat { color: #2563A8; } .aic .am-boat { background: #DCE8F8; }
+  .am-car { color: #D2602B; } .aic .am-car { background: #FBE3D8; }
+  .am-tip { color: #6a8394; } .aic .am-tip { background: #EEF2F5; }
+  .atx { display: flex; flex-direction: column; gap: 6px; min-width: 0; line-height: 1.65; }
+  .atm { display: flex; flex-wrap: wrap; gap: 6px; }
+  .atm em { font-style: normal; font-size: 14px; font-weight: 800; color: #C85E30; background: #FDF1EC; border: 1px solid #f3d6c6; border-radius: 8px; padding: 2px 9px; }
+  @media (max-width: 760px) { .airl li { padding: 12px 13px; gap: 10px; } .aic i { width: 34px; height: 34px; } .am { font-size: 13.5px; } }
   .ghero { margin-top: 10px; padding: 28px 26px; border-radius: 18px !important; color: #fff; background: linear-gradient(135deg, var(--c1), var(--c2)); min-height: 240px; display: flex; flex-direction: column; justify-content: flex-end; }
   .ghero.photo { min-height: 330px; }
   .ghero.hasbg.photo::after { background: linear-gradient(180deg, rgba(8,20,32,.05) 0%, rgba(8,20,32,.2) 45%, rgba(8,20,32,.78) 100%); }

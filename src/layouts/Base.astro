@@ -150,6 +150,7 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
         ))}
       </nav>
       <div class="tact">
+        <button class="sbtn ssrch" type="button" data-open-search aria-label="검색"><Icon name="search" size={18} /><span>검색</span></button>
         <button class="ibtn" id="favopen" aria-label="찜한 곳·최근 본 곳" aria-expanded="false"><Icon name="heart" size={20} /></button>
         <a class:list={['sbtn', 'mytrip', { on: path.startsWith('/my/') }]} href="/my/" aria-label="나의 여행"><Icon name="luggage" size={18} /><span>나의 여행</span></a>
         <button class="sbtn" id="share" aria-label="공유하기"><Icon name="share" size={18} /><span>공유하기</span></button>
@@ -989,5 +990,30 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
     .tsin a { flex: none; display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; }
     .tsin b { color: #173B56; }
     .tsin .up { color: #D9534F; font-weight: 700; } .tsin .dn { color: #2684A8; font-weight: 700; }
+  }
+  /* 12/1 헤더 한 줄 — japan-guide 방식: 로고 왼쪽 · 메뉴 가운데 · 검색·버튼 오른쪽 */
+  .ssrch { display: none; }
+  @media (min-width: 1024px) {
+    .top-in { display: flex !important; align-items: center; gap: 24px; height: 74px; max-width: 1320px; padding: 0 32px !important; }
+    .logo { padding: 0 !important; flex: none; font-size: 24px; }
+    .top nav.gnav { flex: 1; justify-content: center; height: 74px; border-top: 0 !important; margin: 0 !important; gap: 0; }
+    .gnav .ng > a { padding: 0 18px; font-size: 16px; }
+    .gnav .ng > a.on::after { left: 18px; right: 18px; bottom: 14px; }
+    .tact { flex: none; gap: 4px; }
+    .ssrch { display: inline-flex; }
+    /* 홈: 안내 줄과 메뉴가 사진 위에 투명하게 얹힘 */
+    body.home.photo .tstrip { position: absolute; top: 0; left: 0; right: 0; z-index: 12; background: transparent; border: 0; color: rgba(255,255,255,.85); }
+    body.home.photo .tsin { border-bottom: 1px solid rgba(255,255,255,.18); }
+    body.home.photo .tsd, body.home.photo .tsin a, body.home.photo .tsin b { color: #fff; }
+    body.home.photo .tsin .dn { color: #bfe6f7; } body.home.photo .tsin .up { color: #ffc4b8; }
+    body.home.photo .top { position: absolute; top: 37px; left: 0; right: 0; z-index: 11; background: transparent; border: 0; }
+    body.home.photo .logo-txt, body.home.photo .gnav .ng > a, body.home.photo .tact .sbtn, body.home.photo .tact .ibtn { color: #fff !important; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+    body.home.photo .gnav .car { color: rgba(255,255,255,.8); }
+    body.home.photo .gnav .ng > a.hot { color: #FFB892 !important; }
+    body.home.photo .gnav .ng > a:hover, body.home.photo .tact .sbtn:hover { color: #FFD9C4 !important; }
+    body.home.photo .tact .sbtn.mytrip { border: 1.5px solid rgba(255,255,255,.75) !important; border-radius: 999px !important; padding: 7px 16px !important; }
+    body.home.photo::before { height: 860px; background: linear-gradient(to bottom, rgba(8,20,32,.55) 0, rgba(8,20,32,0) 200px), linear-gradient(90deg, rgba(8,20,32,.62) 0%, rgba(8,20,32,.38) 32%, rgba(8,20,32,0) 58%), linear-gradient(to bottom, rgba(8,20,32,.10) 40%, rgba(8,20,32,.55) 100%), #cfe3ee url('/bg/hero-winter-pc.webp') center / cover no-repeat; }
+    body.home.photo main.wrap { padding-top: 112px; }
+    body.home.photo .hero { min-height: 600px; }
   }
 </style>

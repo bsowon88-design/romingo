@@ -69,6 +69,7 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
   <section class:list={['ghero', 'hasbg', { photo: ph }]} style={`--c1:${co.color[0]};--c2:${co.color[1]}`}>
     {ph && <img class="bgimg" src={ph.src(1200, 460)} srcset={ph.srcset(1200, 460)} alt={ph.alt || city.ko} style={`background:${ph.color}`} />}
     {ph && <PhotoCredit p={ph} />}
+    <div class="tplate gtx">
     <a class="eyebrow" href={`/country/${co.slug}/`}><Flag iso={flagOf(co)} size={22} /> {co.ko}</a>
     <h1>{city.ko} <small>여행가이드</small></h1>
     <p class="gintro">{g.intro}</p>
@@ -77,6 +78,7 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
       {best.length > 0 && <span>좋은 달 {best.map((m) => `${m}월`).join('·')}</span>}
       {spots.length > 0 && <span>관광지 {spots.length}곳</span>}
     </p>
+    </div>
   </section>
 
   <nav class="toc">
@@ -197,6 +199,8 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
   .ghero.photo { min-height: 330px; }
   .ghero.hasbg.photo::after { background: linear-gradient(180deg, rgba(8,20,32,.05) 0%, rgba(8,20,32,.2) 45%, rgba(8,20,32,.78) 100%); }
   .ghero .bgimg { color: transparent; font-size: 0; }
+  .gtx { display: flex; flex-direction: column; max-width: 760px; }
+  .gtx .gpills { margin-bottom: 0; }
   .ghero .eyebrow { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin: 0 0 6px; padding: 4px 12px 4px 6px; font-weight: 700; font-size: 14px; color: #fff; text-decoration: none; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.32); backdrop-filter: blur(6px); border-radius: 999px !important; }
   .ghero h1 { margin: 2px 0 8px; font-size: 42px; line-height: 1.1; letter-spacing: -0.03em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
   .ghero h1 small { font-size: 20px; font-weight: 600; opacity: .92; letter-spacing: -0.01em; }
@@ -244,5 +248,5 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
   .plan li { display: flex; gap: 14px; align-items: baseline; }
   .plan b { color: var(--sea); min-width: 46px; }
   h2 { scroll-margin-top: 70px; }
-  @media (max-width: 760px) { h2 { scroll-margin-top: 140px; } }
+  @media (max-width: 760px) { h2 { scroll-margin-top: 140px; } .ghero.photo .gtx { margin-top: 46px; } }
 </style>

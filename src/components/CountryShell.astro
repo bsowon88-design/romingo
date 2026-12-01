@@ -25,7 +25,7 @@ const label = tabs.find((t) => t[0] === tab)?.[1];
   <section class:list={['chero', 'hasbg', { photo: ph }]} style={`--c1:${c.color[0]};--c2:${c.color[1]}`}>
     {ph && <img class="bgimg" src={ph.src(1400, 560)} srcset={ph.srcset(1400, 560)} alt={ph.alt || c.ko} style={`background:${ph.color}`} />}
     {ph && <PhotoCredit p={ph} />}
-    <div class="hmain">
+    <div class="hmain tplate">
       <span class="hflag"><Flag iso={flagOf(c)} size={56} alt={`${c.ko} 국기`} /></span>
       <div>
         <h1>{c.ko}{tab ? <small> {label}</small> : <small> 여행 정보</small>}</h1>

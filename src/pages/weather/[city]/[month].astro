@@ -52,7 +52,7 @@ const desc = `${city.ko} ${m}월 평균 최고 ${t1(d.hi)}, 최저 ${t1(d.lo)}, 
   <section class:list={['whero', sl.cls, 'hasbg', { photo: ph }]}>
     {ph && <img class="bgimg" src={ph.src(1200, 380)} srcset={ph.srcset(1200, 380)} alt={ph.alt || city.ko} style={`background:${ph.color}`} />}
     {ph && <PhotoCredit p={ph} />}
-    <div>
+    <div class="tplate">
       <p class="eyebrow"><Flag iso={flagOf(co)} /> {co.ko}</p>
       <h1>{city.ko} {m}월 날씨</h1>
       <p class="sum">{cw.icon} 평균 {t1(d.lo)} ~ {t1(d.hi)} · {rn.label}</p>

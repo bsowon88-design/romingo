@@ -569,6 +569,10 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   .ires[hidden] { display: none; }
   .hasbg { position: relative; overflow: hidden; isolation: isolate; }
   .hasbg > .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  /* 12/1 사진 배너 위 제목 — 밝은 사진에서도 흰 글자가 읽히도록 어두운 반투명 판 */
+  .hasbg.photo .tplate { width: fit-content; max-width: 100%; box-sizing: border-box; padding: 14px 20px 14px; background: rgba(15,34,51,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.18); border-radius: 18px; box-shadow: 0 10px 28px rgba(8,20,32,.25); }
+  .hasbg.photo .tplate h1 { text-shadow: none !important; }
+  @media (max-width: 760px) { .hasbg.photo .tplate { width: auto; padding: 12px 14px; border-radius: 16px; } }
   .hasbg.photo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.55) 100%); }
   .flag { display: inline-block; vertical-align: -2px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); object-fit: cover; }
   .logo small, .sbtn span { white-space: nowrap; }

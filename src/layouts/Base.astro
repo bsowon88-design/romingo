@@ -831,7 +831,7 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
     body.home::before { height: 640px; }
   }
   /* 홈 맨 위 큰 사진(겨울) — 사진 파일이 있을 때만 켜짐 */
-  body.home.photo::before { height: 780px; background: linear-gradient(to bottom, rgba(8,20,32,.30) 0%, rgba(8,20,32,.10) 40%, rgba(8,20,32,.55) 100%), #cfe3ee url('/bg/hero-winter-pc.webp') center / cover no-repeat; }
+  body.home.photo::before { height: 780px; background: linear-gradient(90deg, rgba(8,20,32,.62) 0%, rgba(8,20,32,.38) 32%, rgba(8,20,32,0) 58%), linear-gradient(to bottom, rgba(8,20,32,.30) 0%, rgba(8,20,32,.10) 40%, rgba(8,20,32,.55) 100%), #cfe3ee url('/bg/hero-winter-pc.webp') center / cover no-repeat; }
   body.home.photo .hero { min-height: 560px; align-items: end; grid-template-columns: 1fr; padding-bottom: 56px; }
   body.home.photo .hero-r { display: none; }
   body.home.photo .hero h1, body.home.photo .hero h1 em { color: #fff; }
@@ -840,7 +840,7 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
   body.home.photo .hero a, body.home.photo .hero p, body.home.photo .hero span, body.home.photo .hero small, body.home.photo .hero label { color: #fff; }
   body.home.photo .hero .isearch input, body.home.photo .hero .search input { color: #0f2233; }
   body.home.photo .hero .search .sb, body.home.photo .hero button { color: #fff; }
-  @media (max-width: 760px) { body.home.photo::before { height: 560px; background-position: 70% center;} body.home.photo .hero { min-height: 0; padding-top: 96px; padding-bottom: 36px; } body.home.photom::before { background-image: linear-gradient(to bottom, rgba(8,20,32,.30) 0%, rgba(8,20,32,.10) 40%, rgba(8,20,32,.55) 100%), url('/bg/hero-winter-m.webp'); } }
+  @media (max-width: 760px) { body.home.photo::before { height: 560px; background-position: 70% center;} body.home.photo .hero { min-height: 0; padding-top: 96px; padding-bottom: 36px; } body.home.photom::before { background-image: linear-gradient(to bottom, rgba(8,20,32,.38) 0%, rgba(8,20,32,.30) 45%, rgba(8,20,32,.62) 100%), url('/bg/hero-winter-m.webp'); } }
   body.home.photo .hero-l *:not(input):not(em):not(.sbtn) { color: #fff; }
   body.home.photo .hero-l input { color: #0f2233; }
   /* 홈 큰 사진 위 검색 결과 목록은 흰 바탕이라 글씨를 어둡게 */

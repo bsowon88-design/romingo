@@ -1016,4 +1016,18 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
     body.home.photo main.wrap { padding-top: 112px; }
     body.home.photo .hero { min-height: 600px; }
   }
+  /* 12/1 검색칸 통일 — 흰 알약 + 왼쪽 돋보기 + 둥근 버튼 */
+  input[type="search"]:not(#sq):not(.search input):not(.csw input) { box-sizing: border-box; height: 52px; padding: 0 22px 0 50px !important; border: 1.5px solid #d3e2ec !important; border-radius: 999px !important; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236b7f8e' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 20px center / 20px 20px !important; box-shadow: 0 6px 18px rgba(15,40,60,.08); font: inherit; font-size: 16px; font-weight: 500; color: #0f2233; outline: none; }
+  input[type="search"]:not(#sq):not(.search input):not(.csw input):focus { border-color: #2684A8 !important; box-shadow: 0 0 0 4px rgba(38,132,168,.15); }
+  input[type="search"]::-webkit-search-cancel-button { cursor: pointer; }
+  body.bdark .pbn .fsearch:not(.left) { height: 58px; border: 0 !important; box-shadow: 0 14px 34px rgba(8,20,32,.3); }
+  .search { align-items: center !important; height: 60px; padding: 6px 6px 6px 50px !important; border: 0 !important; border-radius: 999px !important; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236b7f8e' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 20px center / 20px 20px !important; box-shadow: 0 14px 34px rgba(8,20,32,.25); box-sizing: border-box; }
+  .search input { padding: 0 12px 0 0 !important; height: 100%; }
+  .search button { align-self: stretch; border-radius: 999px !important; padding: 0 28px !important; }
+  .search:focus-within { outline: 3px solid #E8794A !important; outline-offset: 2px; }
+  @media (max-width: 760px) {
+    input[type="search"]:not(#sq):not(.search input):not(.csw input) { height: 48px; font-size: 15px; padding-left: 46px !important; background-position: 17px center !important; }
+    .search { height: 54px; padding-left: 44px !important; background-position: 16px center !important; }
+    .search button { padding: 0 18px !important; }
+  }
 </style>

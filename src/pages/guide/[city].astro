@@ -23,6 +23,7 @@ import { entryOf, ENTRY_CHECKED, KIND_KO } from '../../data/entry.js';
 import { tzDiff, tzDiffText } from '../../data/countries.js';
 import { SITE_URL } from '../../site.js';
 import { HAS_CLIMATE, bestMonths } from '../../data/weather.js';
+import { popularCities } from '../../data/popular.js';
 
 export function getStaticPaths() {
   return GUIDES.filter((g) => cityBySlug[g.city]).map((g) => ({ params: { city: g.city }, props: { g } }));
@@ -38,6 +39,9 @@ const spotItems = spots.map((sp) => ({ ph: sp.ph, title: sp.name, sub: sp.desc }
 const secPh = [...spots.map((x) => x.ph).filter(Boolean), ...(ph ? [ph] : [])];
 const sph = (i) => (secPh.length ? secPh[(i + 1) % secPh.length] : null);
 const best = HAS_CLIMATE(city.slug) ? bestMonths(city.slug) : [];
+const popList = popularCities(60).list;
+const popIdx = popList.findIndex((r) => r.city === city.slug);
+const popRank = popIdx >= 0 && popIdx < 30 ? { n: popIdx + 1, f: popList[popIdx].flights } : null;
 const nowM = +new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date());
 import { AIRPORT_EXTRA } from '../../data/airportExtra.js';
 // 공항 이동 — 문장에서 이동 수단과 걸리는 시간을 그대로 뽑아 아이콘·배지로 보여 줌(숫자를 새로 만들지 않음)
@@ -84,21 +88,22 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
 ---
 <Base title={title} desc={`${city.ko} 자유여행 준비: ${g.intro}`}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
-  <p class="crumb"><a href="/">홈</a> › <a href={`/country/${co.slug}/`}>{co.ko}</a> › {city.ko} 여행가이드</p>
 
-  <section class:list={['ghero', 'hasbg', { photo: ph }]} style={`--c1:${co.color[0]};--c2:${co.color[1]}`}>
-    {ph && <img class="bgimg" src={ph.src(1200, 460)} srcset={ph.srcset(1200, 460)} alt={ph.alt || city.ko} style={`background:${ph.color}`} />}
-    {ph && <PhotoCredit p={ph} />}
-    <div class="tplate gtx">
-    <a class="eyebrow" href={`/country/${co.slug}/`}><Flag iso={flagOf(co)} size={22} /> {co.ko}</a>
+  <section class="ghead">
+    <p class="crumb gcrumb"><a href="/">홈</a> › <a href={`/country/${co.slug}/`}>{co.ko}</a> › {city.ko} 여행가이드</p>
+    <a class="geyebrow" href={`/country/${co.slug}/`}><Flag iso={flagOf(co)} size={20} /> {co.ko}</a>
     <h1>{city.ko} <small>여행가이드</small></h1>
     <p class="gintro">{g.intro}</p>
-    <p class="gpills">
-      {en && <span>{en.kind === 'auth' ? '사전 허가 · ' : ''}{en.stay}</span>}
-      {best.length > 0 && <span>좋은 달 {best.map((m) => `${m}월`).join('·')}</span>}
-      {spots.length > 0 && <span>관광지 {spots.length}곳</span>}
+    <p class="gbadge">
+      {popRank && <a href="/popular/"><i class="gdots" aria-hidden="true">{Array.from({ length: popRank.n <= 3 ? 3 : popRank.n <= 10 ? 2 : 1 }, () => <i></i>)}</i><b>이번 주 출발 항공편 {popRank.n}위</b><small>{popRank.f}편</small></a>}
+      {best.length > 0 && <a href={`/weather/${city.slug}/`}><b>좋은 달</b><small>{best.map((m) => `${m}월`).join('·')}</small></a>}
+      {en && <a href={`/country/${co.slug}/info/`}><b>입국</b><small>{en.kind === 'auth' ? '사전 허가 · ' : ''}{en.stay}</small></a>}
+      {spots.length > 0 && <a href="#spots"><b>관광지</b><small>{spots.length}곳</small></a>}
     </p>
-    </div>
+  </section>
+  <section class:list={['ghero', 'hasbg', { photo: ph }]} style={`--c1:${co.color[0]};--c2:${co.color[1]}`}>
+    {ph && <img class="bgimg" src={ph.src(1600, 560)} srcset={ph.srcset(1600, 560)} alt={ph.alt || city.ko} style={`background:${ph.color}`} />}
+    {ph && <PhotoCredit p={ph} />}
   </section>
 
   <nav class="toc">
@@ -130,11 +135,16 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
   {spots.length > 0 && (
     <>
       <h2 id="spots">{city.ko} 인기 관광지</h2>
-      {spotItems.some((x) => x.ph) ? (
-        <PhotoSlider items={spotItems} label={`${city.ko} 인기 관광지`} />
-      ) : (
-        <div class="spotlist">{spots.map((sp) => <div class="card"><b>{sp.name}</b><p>{sp.desc}</p></div>)}</div>
-      )}
+      <div class="spg">
+        {spots.map((sp, i) => (
+          <div class="spc">
+            <span class="spi">{sp.ph ? <img src={sp.ph.src(560, 360)} alt={sp.ph.alt || sp.name} loading="lazy" decoding="async" style={`background:${sp.ph.color}`} /> : <span class="spno"></span>}{sp.ph && <PhotoCredit p={sp.ph} link={false} />}</span>
+            <span class="spn">{i + 1}</span>
+            <b>{sp.name}</b>
+            <p>{sp.desc}</p>
+          </div>
+        ))}
+      </div>
       <KlookChips title={`${city.ko} 관광지 입장권·투어 찾기`} items={[[`${city.ko} 전체`, city.ko], ...spots.map((sp) => [sp.name, sp.name])]} />
     </>
   )}
@@ -314,5 +324,42 @@ const title = `${city.ko} 여행가이드 - 숙소 위치·공항 이동·추천
   .plan li { display: flex; gap: 14px; align-items: baseline; }
   .plan b { color: var(--sea); min-width: 46px; }
   h2 { scroll-margin-top: 70px; }
-  @media (max-width: 760px) { h2 { scroll-margin-top: 140px; } .ghero.photo .gtx { margin-top: 46px; } }
+  @media (max-width: 760px) { h2 { scroll-margin-top: 140px; } }
+
+  /* 12/1 japan-guide 방식 제목판 + 가로 사진 + 번호 관광지 카드 */
+  .ghead { position: relative; margin: 0 calc(50% - 50vw); padding: 34px calc(50vw - 50%) 28px; background: #fff; }
+  .gcrumb { margin: 0 0 14px !important; font-size: 14px; letter-spacing: 0 !important; text-align: left !important; color: #7a8b97; }
+  .gcrumb a { color: #5b6f7e; }
+  .geyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #5b6f7e; text-decoration: none; }
+  .ghead h1 { margin: 8px 0 6px; font-size: 52px; line-height: 1.08; letter-spacing: -.03em; color: #0f2233; }
+  .ghead h1 small { font-size: 22px; font-weight: 600; color: #5b6f7e; letter-spacing: -.01em; }
+  .ghead .gintro { margin: 0; max-width: 46em; font-size: 18px; line-height: 1.6; color: #4a5c6a; }
+  .gbadge { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 20px 0 0; }
+  .gbadge a { display: inline-flex; align-items: center; gap: 8px; color: #0f2233; text-decoration: none; font-size: 15.5px; }
+  .gbadge a b { font-weight: 800; } .gbadge a small { font-size: 15px; color: #5b6f7e; }
+  .gbadge a:hover b { color: #2684A8; }
+  .gdots { display: inline-flex; gap: 2px; font-style: normal; } .gdots i { width: 11px; height: 11px; border-radius: 50%; background: #E8794A; display: block; }
+  section.ghero { margin: 0 calc(50% - 50vw); padding: 0; min-height: 0 !important; height: 520px; border-radius: 0 !important; display: block; }
+  section.ghero.hasbg.photo::after { background: none; }
+  section.ghero :global(.favbtn) { top: -22px; right: max(24px, calc(50vw - 640px)); background: #fff; color: #0f2233; border: 0; box-shadow: 0 6px 18px rgba(15,40,60,.18); padding: 11px 20px; font-weight: 800; }
+  section.ghero :global(.favbtn.on) { background: #E8794A; color: #fff; }
+  section.ghero { overflow: visible; }
+  section.ghero > .bgimg { overflow: hidden; }
+  .spg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 14px 0 8px; }
+  .spc { position: relative; background: #fff; border: 1px solid #e3ecf2; border-radius: 12px !important; overflow: hidden; box-shadow: 0 6px 18px rgba(23,59,86,.06); padding-bottom: 16px; }
+  .spi { position: relative; display: block; aspect-ratio: 16 / 10; background: #d9e4ea; }
+  .spi img, .spno { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .spi :global(.pcredit) { top: 8px; bottom: auto; font-size: 11px; }
+  .spn { position: relative; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; margin: -17px 0 0 16px; border-radius: 50%; background: #fff; color: #E8794A; font-weight: 800; font-size: 16px; box-shadow: 0 2px 8px rgba(15,40,60,.15); }
+  .spc b { display: block; margin: 8px 16px 4px; font-size: 18px; color: #0f2233; }
+  .spc p { margin: 0 16px; font-size: 15px; line-height: 1.55; color: #5b6f7e; }
+  @media (max-width: 900px) { .spg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .ghead { padding: 18px calc(50vw - 50%) 18px; } .ghead h1 { font-size: 36px; } .ghead h1 small { font-size: 17px; } .ghead .gintro { font-size: 16px; }
+    .gbadge { gap: 8px 18px; } .gbadge a { font-size: 14.5px; }
+    section.ghero { height: 260px; }
+    section.ghero :global(.favbtn) { top: 12px; bottom: auto; right: 12px; padding: 8px 14px; }
+    .spg { gap: 10px; } .spc b { font-size: 16px; margin: 6px 12px 3px; } .spc p { margin: 0 12px; font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .spn { width: 30px; height: 30px; margin: -15px 0 0 12px; font-size: 14px; }
+  }
 </style>

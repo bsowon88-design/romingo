@@ -432,7 +432,7 @@ const isOn = (href) => (href === '/' ? path === '/' : path.startsWith(href) || (
     function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
     var m = location.pathname.match(/^\/guide\/([a-z0-9-]+)\/$/);
     if (m) {
-      var h = document.querySelector('.ghero h1');
+      var h = document.querySelector('.ghead h1, .ghero h1');
       var name = h ? h.textContent.replace(/\s*여행가이드\s*$/, '') : m[1];
       var r = get('tb-recent').filter(function (x) { return x.s !== m[1]; });
       r.unshift({ s: m[1], n: name }); put('tb-recent', r.slice(0, 12));

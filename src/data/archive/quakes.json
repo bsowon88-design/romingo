@@ -1,5 +1,29 @@
 [
  {
+  "id": "us6000uf01",
+  "mag": 5.1,
+  "place": "264 km WSW of Adak, Alaska",
+  "time": 1796192916720,
+  "lat": 51,
+  "lon": 179.8,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf01"
+ },
+ {
+  "id": "us6000uezw",
+  "mag": 5.3,
+  "place": "71 km N of Isangel, Vanuatu",
+  "time": 1796191363034,
+  "lat": -18.9,
+  "lon": 169.3,
+  "depth": 243,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uezw"
+ },
+ {
   "id": "aka2026xuzgkh",
   "mag": 5.2,
   "place": "33 km WSW of Nanwalek, Alaska",
@@ -298,6 +322,18 @@
   "tsunami": 0,
   "alert": null,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uea9"
+ },
+ {
+  "id": "us6000ueh1",
+  "mag": 5.3,
+  "place": "Prince Edward Islands region",
+  "time": 1795935115548,
+  "lat": -44.9,
+  "lon": 35,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueh1"
  },
  {
   "id": "us6000ue97",
@@ -1382,10 +1418,10 @@
  {
   "id": "us7000txxl",
   "mag": 5,
-  "place": "85 km W of Mwene-Ditu, Democratic Republic of the Congo",
-  "time": 1794532366186,
+  "place": "78 km W of Mwene-Ditu, Democratic Republic of the Congo",
+  "time": 1794532366266,
   "lat": -6.9,
-  "lon": 22.7,
+  "lon": 22.8,
   "depth": 10,
   "tsunami": 0,
   "alert": null,
@@ -1431,10 +1467,10 @@
   "id": "us7000txqr",
   "mag": 5.4,
   "place": "South Sandwich Islands region",
-  "time": 1794455156644,
+  "time": 1794455153154,
   "lat": -59,
-  "lon": -26,
-  "depth": 122,
+  "lon": -25.8,
+  "depth": 90,
   "tsunami": 0,
   "alert": "green",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000txqr"

@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000uf17",
+  "mag": 5.2,
+  "place": "40 km SSE of Severo-Kuril’sk, Russia",
+  "time": 1796209650222,
+  "lat": 50.4,
+  "lon": 156.4,
+  "depth": 72,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf17"
+ },
+ {
   "id": "us6000uf0v",
   "mag": 5.1,
   "place": "225 km E of Kuril’sk, Russia",

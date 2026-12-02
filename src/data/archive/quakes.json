@@ -1,5 +1,29 @@
 [
  {
+  "id": "us6000uf62",
+  "mag": 5.4,
+  "place": "192 km NW of Tobelo, Indonesia",
+  "time": 1796242030219,
+  "lat": 3,
+  "lon": 126.8,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": "green",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf62"
+ },
+ {
+  "id": "us6000uf5f",
+  "mag": 5.1,
+  "place": "166 km SSW of ‘Ohonua, Tonga",
+  "time": 1796238344330,
+  "lat": -22.7,
+  "lon": -175.6,
+  "depth": 35,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf5f"
+ },
+ {
   "id": "us6000uf4y",
   "mag": 5.1,
   "place": "southern Mid-Atlantic Ridge",

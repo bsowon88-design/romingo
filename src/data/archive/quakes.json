@@ -1,5 +1,17 @@
 [
  {
+  "id": "aka2026xuzgkh",
+  "mag": 5.2,
+  "place": "33 km WSW of Nanwalek, Alaska",
+  "time": 1796180245806,
+  "lat": 59.2,
+  "lon": -152.5,
+  "depth": 70,
+  "tsunami": 1,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xuzgkh"
+ },
+ {
   "id": "us6000uesn",
   "mag": 5,
   "place": "south of the Fiji Islands",

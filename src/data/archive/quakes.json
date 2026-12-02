@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000uf0v",
+  "mag": 5.1,
+  "place": "225 km E of Kuril’sk, Russia",
+  "time": 1796205701758,
+  "lat": 45.3,
+  "lon": 150.7,
+  "depth": 35,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf0v"
+ },
+ {
   "id": "us6000uf01",
   "mag": 5.1,
   "place": "264 km WSW of Adak, Alaska",
@@ -1299,10 +1311,10 @@
   "id": "us7000tyca",
   "mag": 5.5,
   "place": "Fiji region",
-  "time": 1794719702697,
-  "lat": -19.6,
-  "lon": -177.8,
-  "depth": 470,
+  "time": 1794719701238,
+  "lat": -19.5,
+  "lon": -177.9,
+  "depth": 451,
   "tsunami": 0,
   "alert": "green",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tyca"

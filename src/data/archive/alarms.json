@@ -1996,6 +1996,20 @@
   "max": 1,
   "date": null
  },
+ "SV": {
+  "iso": "SV",
+  "name": "엘살바도르",
+  "en": "El Salvador",
+  "levels": [
+   {
+    "lvl": 2,
+    "region": "전체",
+    "note": "전 지역"
+   }
+  ],
+  "max": 2,
+  "date": null
+ },
  "SY": {
   "iso": "SY",
   "name": "시리아",

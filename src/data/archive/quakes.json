@@ -1,5 +1,29 @@
 [
  {
+  "id": "us6000uf3p",
+  "mag": 5.2,
+  "place": "171 km NW of Tobelo, Indonesia",
+  "time": 1796227177071,
+  "lat": 2.9,
+  "lon": 127,
+  "depth": 35,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf3p"
+ },
+ {
+  "id": "us6000uf1n",
+  "mag": 5,
+  "place": "21 km W of Pariaman, Indonesia",
+  "time": 1796217468163,
+  "lat": -0.6,
+  "lon": 99.9,
+  "depth": 111,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf1n"
+ },
+ {
   "id": "us6000uf17",
   "mag": 5.2,
   "place": "40 km SSE of Severo-Kuril’sk, Russia",
@@ -1885,10 +1909,10 @@
  },
  {
   "id": "us7000tw76",
-  "mag": 5.1,
-  "place": "19 km NNW of Masumbwe, Tanzania",
-  "time": 1793870552714,
-  "lat": -3.5,
+  "mag": 5.3,
+  "place": "21 km ENE of Ushirombo, Tanzania",
+  "time": 1793870552515,
+  "lat": -3.4,
   "lon": 32.1,
   "depth": 10,
   "tsunami": 0,

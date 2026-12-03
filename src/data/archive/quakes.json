@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000ufdw",
+  "mag": 5,
+  "place": "7 km WNW of Tonosí, Panama",
+  "time": 1796319772208,
+  "lat": 7.4,
+  "lon": -80.5,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufdw"
+ },
+ {
   "id": "us6000ufap",
   "mag": 5.4,
   "place": "21 km ESE of Tosya, Turkey",
@@ -1958,11 +1970,11 @@
  {
   "id": "us7000twt0",
   "mag": 5.5,
-  "place": "9 km E of Shinshiro, Japan",
-  "time": 1794067475556,
+  "place": "10 km E of Shinshiro, Japan",
+  "time": 1794067475901,
   "lat": 34.9,
   "lon": 137.6,
-  "depth": 40,
+  "depth": 43,
   "tsunami": 0,
   "alert": "green",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000twt0"

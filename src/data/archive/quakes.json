@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000uf91",
+  "mag": 5.6,
+  "place": "southeast of Easter Island",
+  "time": 1796266625510,
+  "lat": -35.7,
+  "lon": -102.7,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": "green",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf91"
+ },
+ {
   "id": "us6000uf62",
   "mag": 5.4,
   "place": "192 km NW of Tobelo, Indonesia",

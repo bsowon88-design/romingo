@@ -8,7 +8,7 @@
   "lon": 34.3,
   "depth": 10,
   "tsunami": 0,
-  "alert": null,
+  "alert": "green",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufap"
  },
  {
@@ -1982,10 +1982,10 @@
  {
   "id": "us7000twg9",
   "mag": 6.1,
-  "place": "144 km SE of Hasaki, Japan",
-  "time": 1793961567869,
+  "place": "150 km SE of Hasaki, Japan",
+  "time": 1793961568051,
   "lat": 35,
-  "lon": 142.1,
+  "lon": 142.2,
   "depth": 29,
   "tsunami": 0,
   "alert": "green",

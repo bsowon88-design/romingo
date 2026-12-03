@@ -1,7 +1,7 @@
 {
  "meta": {
   "day": "2026-12-03",
-  "units": 4080
+  "units": 4896
  },
  "cities": {
   "tokyo": {
@@ -5522,14 +5522,14 @@
    ]
   },
   "phnompenh": {
-   "at": "2026-11-25T23:51:44.170Z",
+   "at": "2026-12-03T15:32:00.522Z",
    "list": [
     {
      "id": "IpEfAVUx0kc",
      "t": "관광객이 사라졌다는 캄보디아! 직접 가봤습니다.[1편 프놈펜]",
      "ch": "수길따라(sugilway)",
      "cid": "UCxQ6xsoXqeVqrDvm71rByQQ",
-     "views": 592181,
+     "views": 600522,
      "at": "2026-08-28",
      "dur": 2245
     },
@@ -5538,7 +5538,7 @@
      "t": "🇰🇭수도 한복판이 거대한 암흑가, 낮과 밤이 다른 캄보디아 프놈펜의 현실! 캄보디아 대부업 큰손 한국의 은행들",
      "ch": "대노 DENO TRIP",
      "cid": "UCKRATzeBzRTT6Y1VTHo_Fsw",
-     "views": 510530,
+     "views": 527665,
      "at": "2026-05-26",
      "dur": 2835
     },
@@ -5547,7 +5547,7 @@
      "t": "[ 캄보디아 여행 part2 ] 프놈펜 끝까지 가봤습니다… 마지막은 마음이 무거웠습니다",
      "ch": "집나간 오부장",
      "cid": "UC0Ql0RcJsUWDwCbrF_oKMug",
-     "views": 29274,
+     "views": 29504,
      "at": "2026-06-17",
      "dur": 1439
     },
@@ -5556,7 +5556,7 @@
      "t": "프놈펜에서 두시간거리 ! 당일치기 여행추천 (캄폿)",
      "ch": "홍그라운드( hong ground)",
      "cid": "UCr8u89FV3CE0R7Kxas0bSeQ",
-     "views": 22416,
+     "views": 22603,
      "at": "2026-06-16",
      "dur": 1140
     },
@@ -5565,7 +5565,7 @@
      "t": "캄보디아 최고의 휴양지 코롱섬 ! 프놈펜에서 3시간거리 여행지 추천 !",
      "ch": "홍그라운드( hong ground)",
      "cid": "UCr8u89FV3CE0R7Kxas0bSeQ",
-     "views": 11850,
+     "views": 12042,
      "at": "2026-10-18",
      "dur": 715
     },
@@ -5574,39 +5574,39 @@
      "t": "캄보디아 여행 10가지 꿀팁들! \"이것\"을 알고 와야 위험하지 않습니다 | 프놈펜 | 자유여행 | 여행 | 동남아시아",
      "ch": "키다리보부상",
      "cid": "UCe6opZc27TZtX3-etiCX6MQ",
-     "views": 6261,
+     "views": 8262,
      "at": "2026-10-16",
      "dur": 409
-    },
-    {
-     "id": "NdJypADvghU",
-     "t": "캄보디아 프놈펜 호텔, 이곳을 추천 합니다 (솔직리뷰, 가성비 호텔, 프로모션) 페닌슐라호텔 Peninsula Hotel",
-     "ch": "까로나C",
-     "cid": "UCMLLGus_MmDmtIuUvGJ-PJg",
-     "views": 4731,
-     "at": "2026-06-27",
-     "dur": 698
     },
     {
      "id": "5EumBqlM9s0",
      "t": "캄보디아 이슈 이후 1년 요즘 프놈펜과 시엠립의 여행 근황과 저희 BTS 여행사 소개합니다.",
      "ch": "다라튜브DaraTube",
      "cid": "UC6gqCMgRhVlfErO9v0ISOYg",
-     "views": 4645,
+     "views": 7478,
      "at": "2026-11-25",
      "dur": 1448
+    },
+    {
+     "id": "rEHe5dNtgf4",
+     "t": "요즘 캄보디아 쇼핑몰엔 이런 것들도 있네요 (2026 프놈펜 이온몰3 나들이 브이로그)",
+     "ch": "까로나C",
+     "cid": "UCMLLGus_MmDmtIuUvGJ-PJg",
+     "views": 5069,
+     "at": "2026-02-10",
+     "dur": 856
     }
    ]
   },
   "guam": {
-   "at": "2026-11-25T23:51:44.805Z",
+   "at": "2026-12-03T15:32:01.438Z",
    "list": [
     {
      "id": "L0tlvs_GDEs",
      "t": "괌 탐방기",
      "ch": "인생84",
      "cid": "UC1Rz7a_DWtsE9cQwSyElE0Q",
-     "views": 5384659,
+     "views": 5523931,
      "at": "2026-10-28",
      "dur": 2394
     },
@@ -5615,34 +5615,52 @@
      "t": "[괌여행]🇬🇺 10만원이면.. 간다! 괌 당일치기 🚨입국심사 독방 끌려가🚨",
      "ch": "잠티 JamTi",
      "cid": "UCtHXHVgClCLHDQ0_4mJniPw",
-     "views": 709971,
+     "views": 712583,
      "at": "2026-02-15",
      "dur": 1225
     },
     {
-     "id": "rDfD-Jcy3-M",
-     "t": "다들 망했대서 가봤더니.. 한국인이 사랑'했던' 여행지, 괌 근황",
-     "ch": "스테이",
-     "cid": "UCSK0814m2g31CNBdIjfEfcA",
-     "views": 424967,
-     "at": "2026-07-01",
-     "dur": 1631
+     "id": "vjF7EGUZWYM",
+     "t": "'괌' 여행은 얼마가 들까?",
+     "ch": "샤크창 Sharkchang",
+     "cid": "UCX-FsVe9BoVfaZ5902Opfdg",
+     "views": 489377,
+     "at": "2026-02-26",
+     "dur": 948
     },
     {
      "id": "3YeYtxB6CoQ",
      "t": "괌이 요즘 썰렁하고 항공권이 싸다길래... 괌으로 워크숍 다녀왔습니다!",
      "ch": "또 떠나는 남자 ddoddunam",
      "cid": "UCldwUablgk8KPcFPQlKnB-w",
-     "views": 225804,
+     "views": 226330,
      "at": "2026-01-03",
      "dur": 1522
+    },
+    {
+     "id": "rI9JTWrDDMM",
+     "t": "유진❤️태영 가족의 두번째 괌Vlog | 유진VS태영",
+     "ch": "유진VS태영",
+     "cid": "UCyrm3uR0i0MuUCjVOWUeJTw",
+     "views": 192054,
+     "at": "2026-02-11",
+     "dur": 1633
+    },
+    {
+     "id": "ZKr4keegYzo",
+     "t": "숙박을 하면 하루 3끼와 액티비티가 무제한이라는 괌 PIC 리조트 골드패스 리뷰",
+     "ch": "김희원 KIM HEEWON",
+     "cid": "UC48YFRNhZVnOca91BsckNuA",
+     "views": 105910,
+     "at": "2026-07-17",
+     "dur": 1329
     },
     {
      "id": "IBiPLpsLzI4",
      "t": "괌 여행 현실판",
      "ch": "gogossi 고고씨",
      "cid": "UCoySL4f6Am9ybpBY2tiTnPQ",
-     "views": 91309,
+     "views": 92883,
      "at": "2026-01-31",
      "dur": 1213
     },
@@ -5651,39 +5669,21 @@
      "t": "역대급 환율로 다녀온 괌 여행💸총경비 4박5일 코스(일정+맛집+경비 파일 공유)가족여행 태교여행",
      "ch": "프리나미",
      "cid": "UCxeNfP1Xm6SfWYnrS080L1Q",
-     "views": 82125,
+     "views": 91144,
      "at": "2026-10-05",
      "dur": 1015
-    },
-    {
-     "id": "ws2XfR9b3lA",
-     "t": "🇬🇺🇺🇸 3박 5일 괌 여행 몰아보기✨ 이 코스 그대로 가주시겠어요? 🙏🏻 (16만원대 항공권, 크라운플라자, 돌핀크루즈, 괌스투시, 여행꿀팁🍯, 경비공유💳, 타임라",
-     "ch": "오늘의 미지 Today's miji",
-     "cid": "UCW7OP2tdWDzgFRaDSbe0R_A",
-     "views": 74971,
-     "at": "2026-04-24",
-     "dur": 2616
-    },
-    {
-     "id": "whvKFwlvrB8",
-     "t": "요즘 괌이 망했다고? 만족 300%하며 다녀온 괌 가족여행 브이로그 🌊🌴",
-     "ch": "말 많은 존수씨",
-     "cid": "UC9hTR53I5vOXV3Ct3CSTHPQ",
-     "views": 60589,
-     "at": "2026-09-15",
-     "dur": 1059
     }
    ]
   },
   "saipan": {
-   "at": "2026-11-25T23:51:45.510Z",
+   "at": "2026-12-03T15:32:02.287Z",
    "list": [
     {
      "id": "h6om6HYmFQo",
      "t": "이러니까 아무도 안 가지ㄷㄷ 한국 없으면 망한다던 사이판, 직접 가봤더니…",
      "ch": "꾸준 kkujun",
      "cid": "UCxgeEPgtd5Aw7HgoEUXCauA",
-     "views": 5860667,
+     "views": 6063127,
      "at": "2026-10-30",
      "dur": 3675
     },
@@ -5692,7 +5692,7 @@
      "t": "금요일 퇴근하자마자 2박 4일 사이판 여행 시작 I 곽범 I 연차없이 어떡행 EP.8 [EN]",
      "ch": "때때때 TTT",
      "cid": "UCmva1CD0owDo2nul7CJT_Sw",
-     "views": 2832753,
+     "views": 2861853,
      "at": "2026-04-02",
      "dur": 2101
     },
@@ -5701,16 +5701,25 @@
      "t": "연차 안 쓰고 금토일월 2박 4일 사이판 여행 2일차 I 곽범 I 연차없이 어떡행 EP.9 [EN]",
      "ch": "때때때 TTT",
      "cid": "UCmva1CD0owDo2nul7CJT_Sw",
-     "views": 1486300,
+     "views": 1501526,
      "at": "2026-04-09",
      "dur": 2333
+    },
+    {
+     "id": "CKsdKUlGcbs",
+     "t": "사이판으로 혼자 도망간 아빠ㅋㅋㅋ 지금 잡으러 갑니다!!",
+     "ch": "버섯도리",
+     "cid": "UCYhUJGAH6HhOUJokzRupkpQ",
+     "views": 1057067,
+     "at": "2025-12-30",
+     "dur": 838
     },
     {
      "id": "Zr8zXTwNrvg",
      "t": "[사이판여행]🇲🇵 괌 보다 심각하다는 사이판! 한국인이 먹여 살린다는데..",
      "ch": "잠티 JamTi",
      "cid": "UCtHXHVgClCLHDQ0_4mJniPw",
-     "views": 510450,
+     "views": 512063,
      "at": "2026-04-04",
      "dur": 1610
     },
@@ -5719,7 +5728,7 @@
      "t": "추가비용 0원? 동남아보다 가성비 좋을까｜미국 사이판 PIC 골드패스 4박5일 솔직후기",
      "ch": "뚜벅뚜벅 서부남",
      "cid": "UCa3ktyzwbkR9Ej-Ux6eTfLA",
-     "views": 284317,
+     "views": 293478,
      "at": "2026-11-01",
      "dur": 481
     },
@@ -5728,7 +5737,7 @@
      "t": "동남아 갈 돈으로 사이판 왔더니…｜4인 가족 7박 8일 총비용 645만 원 현실 후기",
      "ch": "시수패밀리",
      "cid": "UCXZDc9GAzBVRaz1QUImNJhg",
-     "views": 245502,
+     "views": 247463,
      "at": "2026-01-18",
      "dur": 1308
     },
@@ -5737,57 +5746,66 @@
      "t": "사이판 3박4일 추가비용 18달러, 올인클루시브의 진실",
      "ch": "예스준 - 세계일주 하는 직장인",
      "cid": "UCV4T2UP0DnmP4ZxWY5SnpdA",
-     "views": 233292,
+     "views": 234755,
      "at": "2026-03-22",
      "dur": 925
-    },
-    {
-     "id": "1kAIMd6ug6k",
-     "t": "한때 신혼여행지 1위였던 사이판, 지금은 어떤 상황일까? (충격 반전)",
-     "ch": "노홍철",
-     "cid": "UC1Vx63SINUqLuEKdH2uKqtw",
-     "views": 182130,
-     "at": "2026-04-17",
-     "dur": 1765
     }
    ]
   },
   "honolulu": {
-   "at": "2026-11-25T23:51:46.234Z",
+   "at": "2026-12-03T15:32:03.047Z",
    "list": [
+    {
+     "id": "tenij6YGW58",
+     "t": "며느리가 준비한 하와이 효도여행이 많이 빡세다면?",
+     "ch": "순자엄마",
+     "cid": "UC2tbZfs11e-5MND58_jfDCA",
+     "views": 810657,
+     "at": "2026-01-01",
+     "dur": 3017
+    },
     {
      "id": "CiBrTI_AJ_0",
      "t": "알로하와이🌺 30년 만에 돌아온 추억의 섬 (feat. 예상 밖 병원행)",
      "ch": "이미숙_숙스러운 미숙씨",
      "cid": "UCystdrNVOsgcICROHFaipiA",
-     "views": 394389,
+     "views": 405696,
      "at": "2026-11-13",
      "dur": 2285
     },
     {
-     "id": "S24Ayzi9kNM",
-     "t": "하와이 여행🏝️ 준비 무엇이든 물어보세요! | 하와이 여행상담소 | 1편",
-     "ch": "호텔엔투어",
-     "cid": "UCJWVy7OibcGP2dsni2t8_qw",
-     "views": 265234,
-     "at": "2026-08-05",
-     "dur": 952
+     "id": "nAmwWeTcz2A",
+     "t": "일년을 기다린 우리의 커플휴가🏝️ | 돌고돌아 하와이🌺 | DM 폭주한 하와이 정보.zip📌 숙소,식당,액티비티,수영복, 돌고래 자만추 스팟",
+     "ch": "일단이나연 NAYEON",
+     "cid": "UCbFbzOHmp04AS2ZkFSpQ4Og",
+     "views": 366695,
+     "at": "2026-05-15",
+     "dur": 1764
     },
     {
-     "id": "f5DoFG6bneg",
-     "t": "하와이 가족여행 준비 중? 초보여행객을 위한 하와이 기초가이드 ⭕ | ❌",
-     "ch": "호텔엔투어",
-     "cid": "UCJWVy7OibcGP2dsni2t8_qw",
-     "views": 222074,
-     "at": "2026-06-24",
-     "dur": 650
+     "id": "K-BB1r4SnVo",
+     "t": "먹고 자고 하루 35만원에 모든게 포함?!! 미친 물가 하와이를 가장 저렴하게 여행하는 방법 [몰아보기]",
+     "ch": "시칠리안 SICILIAN",
+     "cid": "UCchu6XLsbV9PISj5b7XArQA",
+     "views": 258928,
+     "at": "2026-01-11",
+     "dur": 6221
+    },
+    {
+     "id": "7LhIxNN5CKU",
+     "t": "썸 아니고 쌈이였던 우리 관계ㅣ하와이 브이로그",
+     "ch": "해피해은 HAEPPY",
+     "cid": "UCI5ZLTYfIfXaeubb2ny0kNA",
+     "views": 167482,
+     "at": "2026-07-31",
+     "dur": 1433
     },
     {
      "id": "5pVjSAV3fAs",
      "t": "하와이의 경이로움 | 실제로 존재한다는 것이 믿기지 않는 가장 놀라운 여행지 | 4K 여행 다큐멘터리",
      "ch": "Planet 신비",
      "cid": "UCZ7oF07UaayGsAiPOqMdNIA",
-     "views": 164763,
+     "views": 166312,
      "at": "2026-07-23",
      "dur": 2449
     },
@@ -5796,66 +5814,66 @@
      "t": "하와이 신혼여행 기초 가이드ㅣQ&A",
      "ch": "허니문리조트",
      "cid": "UCcECqjOZsxf1teQXCBeUycw",
-     "views": 163405,
+     "views": 163891,
      "at": "2026-06-08",
      "dur": 793
     },
     {
-     "id": "YjdzSDQZbcc",
-     "t": "한국인들이 여행하기 쉬운 최고의 여행지  【하와이 1】",
-     "ch": "어또니 Ottoni",
-     "cid": "UCR_uEayWNkzxak_Dx0K-F3w",
-     "views": 101308,
-     "at": "2026-02-28",
-     "dur": 862
-    },
-    {
-     "id": "GwipuCRIVgQ",
-     "t": "물난리 난 하와이, 섬 80%가 마비되면 생기는 일  【하와이 2】",
-     "ch": "어또니 Ottoni",
-     "cid": "UCR_uEayWNkzxak_Dx0K-F3w",
-     "views": 97940,
-     "at": "2026-03-06",
-     "dur": 1315
-    },
-    {
-     "id": "hYuX6EFBWVk",
-     "t": "하와이 신혼여행 EP.1  코스트코/웨일러스빌리지/메리맨스카팔루아/카아나팔리비치/칼라마빌리지/할레아칼라일출",
-     "ch": "안녕하세미",
-     "cid": "UCDFHdj0KvSoJ8id97zn3DOQ",
-     "views": 78676,
-     "at": "2026-11-22",
-     "dur": 3020
+     "id": "X7_gk2RUCM8",
+     "t": "설명이 필요 없는 완벽한 지상 낙원, 알로하! 하와이 여행| KBS 걸어서 세계 속으로 20250919 방송",
+     "ch": "KBS 다큐",
+     "cid": "UC4LW3sOslC14Vn5bcoNUBkg",
+     "views": 115124,
+     "at": "2026-07-09",
+     "dur": 3082
     }
    ]
   },
   "newyork": {
-   "at": "2026-11-25T23:51:47.011Z",
+   "at": "2026-12-03T15:32:03.689Z",
    "list": [
     {
      "id": "WZGbtJYHtWI",
      "t": "미국 시댁에서 1박2일하고 신나는 뉴욕 여행(브루클린 빈티지 쇼핑, 아토믹스, 우드버리 아울렛에서 하나도 못 건진 얘기...)",
      "ch": "이해리해리",
      "cid": "UCZdttNEAL5szMBSpbTYyPCA",
-     "views": 550189,
+     "views": 624525,
      "at": "2026-11-18",
      "dur": 2514
+    },
+    {
+     "id": "HsZG424EgME",
+     "t": "공원과 베이글 좋아하는 사람의 뉴욕 여행 🍎ㅣ센트럴파크, 카페, 로컬 맛집, 미술관, 주택가 산책하기ㅣNew York Vlog",
+     "ch": "하미마미 Hamimommy",
+     "cid": "UCy0229ISL-677SAuK_1In_A",
+     "views": 426204,
+     "at": "2026-06-28",
+     "dur": 3509
     },
     {
      "id": "X8gDOtYdzYI",
      "t": "인생 첫 퍼스트 클래스 타고 세계 1위 도시, 뉴욕 여행 시작합니다",
      "ch": "시칠리안 SICILIAN",
      "cid": "UCchu6XLsbV9PISj5b7XArQA",
-     "views": 320279,
+     "views": 340994,
      "at": "2026-11-08",
      "dur": 2581
+    },
+    {
+     "id": "iejORFSz50g",
+     "t": "VLOG 뉴욕 여행 이렇게까지 망한다고.. ?ㅣ아만 뉴욕ㅣ그냥 날려버린 뮤지컬 티켓 ",
+     "ch": "곰민영",
+     "cid": "UCeuDXPTV54EIM1G8ZOzZBrQ",
+     "views": 229182,
+     "at": "2026-02-16",
+     "dur": 2234
     },
     {
      "id": "kQvzvbDlM3Y",
      "t": "🇺🇸 뉴욕 여행은 진짜 끝내주지만 또 은근 아쉬운 18가지 이유",
      "ch": "트립콤파니",
      "cid": "UC0EQX5Z2TlaKeIw4O3ieZAQ",
-     "views": 214060,
+     "views": 218483,
      "at": "2026-07-17",
      "dur": 1672
     },
@@ -5864,7 +5882,7 @@
      "t": "뉴욕 여행🗽인생 여행지 갱신••너무 좋아,맛있어,예뻐🇺🇸브루클린 맨하탄 핫한 맛집들",
      "ch": "끼리 KKIRI",
      "cid": "UC43EFvC4FNZD9ZAcWq3k2eA",
-     "views": 191502,
+     "views": 198602,
      "at": "2026-10-31",
      "dur": 3957
     },
@@ -5873,134 +5891,107 @@
      "t": "뉴욕 여행 1편🗽🇺🇸 뉴저지 숙박 현실.. 그래도 너무 좋다..... ",
      "ch": "HYUNJIN현진",
      "cid": "UCA1MVioFnBn_bqS2ilm_xxQ",
-     "views": 168951,
+     "views": 171393,
      "at": "2026-01-08",
      "dur": 1951
     },
     {
-     "id": "N5Y6K7TiBw4",
-     "t": "🇺🇸🗽 나 혼자 뉴욕 여행 ep.1 하루에 6만 걸음이 가능한 마성의 도시,, ㅣ 뉴욕 여행 코스, 뮤지컬, 로컬 맛집 카페 모아모아",
-     "ch": "들숨날숨신숨",
-     "cid": "UC42_ZBWYTaFj-SqDSUPy0NQ",
-     "views": 134280,
-     "at": "2026-10-05",
-     "dur": 1670
-    },
-    {
-     "id": "crdDN4unPZY",
-     "t": "이러니 뉴욕을 사랑할 수 밖에...",
-     "ch": "수사샤suesasha",
-     "cid": "UCK4e43j54PTfTkZAt8-et3A",
-     "views": 92519,
-     "at": "2026-11-19",
-     "dur": 1340
-    },
-    {
-     "id": "G3KJwL-vCJE",
-     "t": "뉴욕 여행 브이로그 ep.1🗽| 영화 같았던 10월의 뉴욕🎃",
-     "ch": "맹로그maenglog",
-     "cid": "UCaUMTYrnVeYDyg7ZI26mOnw",
-     "views": 92428,
-     "at": "2026-10-31",
-     "dur": 1294
+     "id": "X13nh6eUhzk",
+     "t": "20살 뉴욕 여행 브이로그🇺🇸🗽🍕🛍️",
+     "ch": "키마이에진",
+     "cid": "UCFO0wWh1LTsFIwhma1-Zhaw",
+     "views": 144021,
+     "at": "2026-05-31",
+     "dur": 757
     }
    ]
   },
   "losangeles": {
-   "at": "2026-11-25T23:51:47.736Z",
+   "at": "2026-12-03T15:32:04.386Z",
    "list": [
     {
-     "id": "J73juezEbC4",
-     "t": "\"처음 느끼는 LA의 위기\" 라틴계 이민자들이 사라진, 미국 LA의 완전히 달라진 일상[1]🇺🇸",
-     "ch": "희철리즘Heechulism",
-     "cid": "UCwjMQYL9vgbqGzxYW6dVhTw",
-     "views": 444085,
-     "at": "2026-01-04",
-     "dur": 1941
-    },
-    {
-     "id": "CQ819dGJvnA",
-     "t": "전 LA주민의 참새 방아간 대오픈 ",
-     "ch": "원지의하루",
-     "cid": "UC9gxOp_-R78phMHmv2bW_sg",
-     "views": 425180,
-     "at": "2026-03-18",
-     "dur": 2151
+     "id": "t9IYvLFpMGQ",
+     "t": "은혜의 퍼스널 도시가 너무 LA야..🌞| 엘에이 9박 10일 여행 브이로그 1편🌵🏜️🌴",
+     "ch": "윤은혜의 EUNHYELOGIN",
+     "cid": "UC-Za12q87wv8Eg7iiyfER0A",
+     "views": 517278,
+     "at": "2025-12-09",
+     "dur": 2738
     },
     {
      "id": "ik1PlL5Ue7E",
      "t": "왕년에 한국인들이 넘쳐났던 도시, 미국 LA는 어떻게 달라졌을까?",
      "ch": "찬고리 Changori",
      "cid": "UCPyAhZQuHbEVlyX6LfBun4A",
-     "views": 304606,
+     "views": 317202,
      "at": "2026-11-03",
      "dur": 1709
+    },
+    {
+     "id": "72IB-H6IUBg",
+     "t": "먹어서 LA 정복한 김숙의 놀먹놀먹 여행🍔🎡🌴 (인앤아웃+라라랜드 투어+할리우드 거리+파머스마켓+산타모니카 해변)",
+     "ch": "김숙티비kimsookTV",
+     "cid": "UCvAewWPqooIUgQUsjhTmUVw",
+     "views": 307333,
+     "at": "2026-04-06",
+     "dur": 964
     },
     {
      "id": "bStbZd3xryg",
      "t": "일주일 LA여행➊🇺🇸 뜨거운 광선 쏟아져 아 따끔해 (에어비앤비추천/미국렌트카/웨이모/인앤아웃/치폴레)",
      "ch": "좋은희Joeunhee",
      "cid": "UCchl4cNkzAqwp_n3Qf-_Gag",
-     "views": 275669,
+     "views": 282598,
      "at": "2026-11-02",
      "dur": 3618
-    },
-    {
-     "id": "WTQ0SMvEvqE",
-     "t": "살인 물가 + 치안 최악 엘레이에서 살아남기. (LA 여행 전 필수 영상)",
-     "ch": "예또세상 Yeddo World",
-     "cid": "UCfCU2Gzl7KFx33fhk9imTDw",
-     "views": 219446,
-     "at": "2026-04-06",
-     "dur": 1698
     },
     {
      "id": "P5nFRS_ZSzY",
      "t": "일주일 LA여행➋🇺🇸엘에이 할게 왜 이렇게 많아(식스플래그/렌트근교여행/오하이/더게티/UCLA/LA맛집)",
      "ch": "좋은희Joeunhee",
      "cid": "UCchl4cNkzAqwp_n3Qf-_Gag",
-     "views": 219368,
+     "views": 224418,
      "at": "2026-11-05",
      "dur": 3647
+    },
+    {
+     "id": "WTQ0SMvEvqE",
+     "t": "살인 물가 + 치안 최악 엘레이에서 살아남기. (LA 여행 전 필수 영상)",
+     "ch": "예또세상 Yeddo World",
+     "cid": "UCfCU2Gzl7KFx33fhk9imTDw",
+     "views": 220675,
+     "at": "2026-04-06",
+     "dur": 1698
+    },
+    {
+     "id": "04m7Ji3ynB0",
+     "t": "외동아들 레오제이, 우당탕탕 부모님이랑 해외여행✈️ㅣ라스베가스+LA 편",
+     "ch": "LeoJ Makeup",
+     "cid": "UCnFFOjljp1_sacTz7PfIIyg",
+     "views": 192590,
+     "at": "2025-12-09",
+     "dur": 1684
     },
     {
      "id": "a2DJQhScWF8",
      "t": "맵싹한 시차적응도 못 막는 나의 식욕🙄 LA 완전 정복🇺🇸❤️‍🔥 왕초보 미국운전 도전 • 미국 마트 털기 • 크럼블 쿠키 • 인앤아웃 • 헤일리비버 스무디 • 메타안경",
      "ch": "콩빈Cong Been",
      "cid": "UCTmK4iKaaLWfh2gXrt1fH9g",
-     "views": 170627,
+     "views": 178568,
      "at": "2026-11-14",
      "dur": 2910
-    },
-    {
-     "id": "TlFUN5vz33U",
-     "t": "먹스케쥴 꽉 들어찬 두 여자의 LA여행🇺🇸✨ 빈티지 샵 • 아메바 뮤직💿 • 라구나 비치🌊• 타코맛 불닭 • 웨이모🚕 • LACMA • 식스플래그 • 태국음식 맛집",
-     "ch": "콩빈Cong Been",
-     "cid": "UCTmK4iKaaLWfh2gXrt1fH9g",
-     "views": 148937,
-     "at": "2026-11-16",
-     "dur": 2813
     }
    ]
   },
   "seattle": {
-   "at": "2026-11-26T01:13:54.602Z",
+   "at": "2026-12-03T15:32:05.130Z",
    "list": [
-    {
-     "id": "56pnrD8CNX0",
-     "t": "브랜드 전문가 노희영이 본 아마존, 코스트코, 스타벅스를 탄생시킨 '시애틀'의 비밀 (K-브랜드, K-뷰티)",
-     "ch": "큰손 노희영",
-     "cid": "UCqnYeCdELqXQulBZuK2y7sA",
-     "views": 437022,
-     "at": "2026-11-05",
-     "dur": 1402
-    },
     {
      "id": "V2t8fm_AlAU",
      "t": "[vlog]나 시애틀 사랑하네..🩶☂️(스테이크+와인/브런치 냠냠/절망의 씨푸드 보일../느좋 와인바🍷/인생 라자냐/쇼핑하고 햄버거 먹고/짧은 미국 여행/우중충하긴 해..🩶ㅎ",
      "ch": "김가을",
      "cid": "UCUWU2sdN5y8hxvpWn2ZWiuA",
-     "views": 212638,
+     "views": 213613,
      "at": "2026-09-21",
      "dur": 3518
     },
@@ -6009,7 +6000,7 @@
      "t": "🇺🇸시애틀까지 가서 관광을 안 해..🫐 첫 미국 가을방학",
      "ch": "윤그린",
      "cid": "UCx82ohu9ATU_xBbz-464w0g",
-     "views": 186872,
+     "views": 188561,
      "at": "2026-09-26",
      "dur": 3011
     },
@@ -6018,7 +6009,7 @@
      "t": "이정도면 진짜 시애틀 관광청에서 준하형한테 상 줘야 함",
      "ch": "정준하하하",
      "cid": "UC8dFtyqgm7UqLcJD_sYVJ4w",
-     "views": 62128,
+     "views": 62354,
      "at": "2026-01-20",
      "dur": 828
     },
@@ -6027,7 +6018,7 @@
      "t": "미국에서 가장 오래된 재래시장?! 시애틀 파이크 플레이스 마켓 [걸어서 세계속으로] KBS 081129 방송",
      "ch": "KBS 트래블-걸어서 세계속으로",
      "cid": "UCFw4M1BJYYdN1YtS8SzlDzg",
-     "views": 52794,
+     "views": 52966,
      "at": "2025-12-29",
      "dur": 3063
     },
@@ -6036,7 +6027,7 @@
      "t": "아빠 은퇴 기념, 차 없이 2박 3일 시애틀 여행🇺🇸 | 미국 여행 브이로그 1편",
      "ch": "신태디",
      "cid": "UCywgkH0EHJ9KAWrWBs-DTJA",
-     "views": 51065,
+     "views": 52805,
      "at": "2026-11-08",
      "dur": 1612
     },
@@ -6045,7 +6036,7 @@
      "t": "미국 시애틀 여행 [걸어서세계속으로] KBS 081129 방송",
      "ch": "KBS 트래블-걸어서 세계속으로",
      "cid": "UCFw4M1BJYYdN1YtS8SzlDzg",
-     "views": 22838,
+     "views": 23401,
      "at": "2026-03-18",
      "dur": 3078
     },
@@ -6054,21 +6045,39 @@
      "t": "[미국여행] 시애틀에서 일주일 살기 | 미국일상 | 시애틀여행 | 시애틀브이로그 | 가스웍스파크 | 워싱턴대학교 | 치홀레 🇺🇸",
      "ch": "로지씨 ロ-ジ-さん",
      "cid": "UCMrbTikF_J1OKcx8q1SZ6EA",
-     "views": 7578,
+     "views": 7691,
      "at": "2026-02-16",
      "dur": 1606
+    },
+    {
+     "id": "mNBMf00FihQ",
+     "t": "미국여행을 왜 시애틀로 가? 뉴욕·LA 놔두고 미국여행을 시애틀로 간 이유 🙃",
+     "ch": "허군채널HeogoonCH",
+     "cid": "UCHXC-NJIKhsjmb8EHUfBu1g",
+     "views": 6798,
+     "at": "2026-01-11",
+     "dur": 1444
     }
    ]
   },
   "vancouver": {
-   "at": "2026-11-26T01:13:55.340Z",
+   "at": "2026-12-03T15:32:05.943Z",
    "list": [
+    {
+     "id": "D3CiE6QuvM8",
+     "t": "캐나다 전여친 얘기에 우는 딘딘  | [밴쿠버 프로젝트] 캐나다편 Ep.01",
+     "ch": "딘딘은 딘딘",
+     "cid": "UCTnTzaL_7heOCUs63ErMCUA",
+     "views": 1818822,
+     "at": "2026-05-15",
+     "dur": 3171
+    },
     {
      "id": "tmow4E_F3xo",
      "t": "\"캐나다는 몰락하고 있어요\" 보고도 믿기지 않는, 추락하는 도시 밴쿠버의 일상[1]🇨🇦",
      "ch": "희철리즘Heechulism",
      "cid": "UCwjMQYL9vgbqGzxYW6dVhTw",
-     "views": 1212965,
+     "views": 1217087,
      "at": "2025-12-21",
      "dur": 1679
     },
@@ -6077,7 +6086,7 @@
      "t": "누가 밴쿠버를 계획 없이 가? 안녕하세요 누입니다 🇨🇦",
      "ch": "혜리",
      "cid": "UC2tfQfxl_wmAosF4ES_zULw",
-     "views": 467655,
+     "views": 469601,
      "at": "2026-10-02",
      "dur": 1272
     },
@@ -6086,54 +6095,45 @@
      "t": "힙찔이가 밴쿠버 슈퍼스타가 되기까지🇨🇦 [밴쿠버 프로젝트 2] EP.03",
      "ch": "딘딘은 딘딘",
      "cid": "UCTnTzaL_7heOCUs63ErMCUA",
-     "views": 375928,
+     "views": 388358,
      "at": "2026-09-04",
      "dur": 2503
-    },
-    {
-     "id": "qXJQxc3VSuc",
-     "t": "구독자가 떠먹여주는 밴쿠버 날먹 여행",
-     "ch": "레오티비 LEOTV",
-     "cid": "UCj32fFKNF-KLFgeKXmjrKag",
-     "views": 244650,
-     "at": "2025-11-30",
-     "dur": 2222
     },
     {
      "id": "ThaXEtUPKN4",
      "t": "밴쿠버에서 걸어서 자연속으로 🍁🏔️#유라 (먹)여행 브이로그",
      "ch": "유라유라해",
      "cid": "UCwpIzOFxmuOt3AuIua6B8ZA",
-     "views": 55467,
+     "views": 55842,
      "at": "2026-06-12",
      "dur": 1535
     },
     {
-     "id": "BCNxt887MQs",
-     "t": "밴쿠버 여행 브이로그 ep.1 | 타임아웃 마켓 • 팀홀튼 • 대한항공 비즈니스 후기",
+     "id": "1sjhh6oC9T4",
+     "t": "캐나다 밴프 • 밴쿠버 브이로그 ep.2 .°𓅪 | 레이크루이스 • 모레인호수 • 미네완카 • 잉글리시베이 • 스탠리공원",
      "ch": "유은 yueun",
      "cid": "UCT25innTBV1kD8c0LhDnnDA",
-     "views": 38883,
+     "views": 48154,
+     "at": "2026-08-16",
+     "dur": 992
+    },
+    {
+     "id": "BCNxt887MQs",
+     "t": "밴쿠버 여행 브이로그 ep.1 | 타임아웃 마켓 • 팀홀튼",
+     "ch": "유은 yueun",
+     "cid": "UCT25innTBV1kD8c0LhDnnDA",
+     "views": 39554,
      "at": "2026-08-09",
      "dur": 1370
     },
     {
-     "id": "5XvOiKX-YYc",
-     "t": "캐나다 여행 vlog ep.1 l 신혼여행으로 9박 10일 캐나다 다녀오기🇨🇦 l 밴쿠버 핫플 돌아다니기🔥 l 이스트 헤이스팅스 간접 방문기(?)😵 l",
-     "ch": "자영스러움",
-     "cid": "UCQ0EZH19NLytqdb80KzARfA",
-     "views": 11289,
-     "at": "2026-06-07",
-     "dur": 1253
-    },
-    {
-     "id": "SUkCkHIMGSo",
-     "t": "🇨🇦 안싸우면 다행이지. 밴쿠버에서만 일주일 있었던 일상! 여행 코스 강력추천⭐️ 캐나다 워홀 vlog",
-     "ch": "디두부",
-     "cid": "UCGyiEKzyKvyTwYenZup8NNw",
-     "views": 4100,
-     "at": "2026-01-09",
-     "dur": 1571
+     "id": "4A9qNwe8Akg",
+     "t": "🇨🇦 캐나다 밴쿠버 브이로그 EP.1  /  버킷리스트였던 캐나다 여행, 그리고 가을 촬영 🍁",
+     "ch": "밍찌이 MINKYOUNG",
+     "cid": "UCkuOphCDlPFk9uUKtHyVlGA",
+     "views": 13487,
+     "at": "2026-09-06",
+     "dur": 673
     }
    ]
   },

@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000ufli",
+  "mag": 5.1,
+  "place": "west of Macquarie Island",
+  "time": 1796382427348,
+  "lat": -54.2,
+  "lon": 144,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufli"
+ },
+ {
   "id": "us6000ufjc",
   "mag": 5.4,
   "place": "121 km S of Unalaska, Alaska",

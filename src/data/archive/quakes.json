@@ -1500,13 +1500,25 @@
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tyf4"
  },
  {
+  "id": "us6000ud0r",
+  "mag": 5.5,
+  "place": "8 km S of Union, Philippines",
+  "time": 1794750135042,
+  "lat": 9.7,
+  "lon": 126.1,
+  "depth": 35,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud0r"
+ },
+ {
   "id": "us7000tyek",
   "mag": 5.5,
-  "place": "9 km E of Union, Philippines",
-  "time": 1794750095701,
-  "lat": 9.8,
-  "lon": 126.2,
-  "depth": 10,
+  "place": "17 km E of Pilar, Philippines",
+  "time": 1794750099470,
+  "lat": 9.9,
+  "lon": 126.3,
+  "depth": 35,
   "tsunami": 0,
   "alert": "green",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tyek"

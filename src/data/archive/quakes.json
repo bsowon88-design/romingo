@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000uflx",
+  "mag": 5.3,
+  "place": "113 km WNW of Lata, Solomon Islands",
+  "time": 1796388444141,
+  "lat": -10.5,
+  "lon": 164.8,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uflx"
+ },
+ {
   "id": "us6000ufli",
   "mag": 5.1,
   "place": "west of Macquarie Island",

@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000ufjc",
+  "mag": 5.4,
+  "place": "121 km S of Unalaska, Alaska",
+  "time": 1796354601690,
+  "lat": 52.8,
+  "lon": -166.6,
+  "depth": 17,
+  "tsunami": 0,
+  "alert": "green",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufjc"
+ },
+ {
   "id": "us6000ufdw",
   "mag": 5,
   "place": "7 km WNW of Tonosí, Panama",

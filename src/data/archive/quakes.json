@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000ufsm",
+  "mag": 6.4,
+  "place": "Fiji region",
+  "time": 1796422557478,
+  "lat": -21.9,
+  "lon": -179.6,
+  "depth": 575,
+  "tsunami": 0,
+  "alert": "green",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufsm"
+ },
+ {
   "id": "us6000ufpy",
   "mag": 5,
   "place": "Prince Edward Islands region",
@@ -1490,11 +1502,11 @@
  {
   "id": "us7000tyf4",
   "mag": 5.1,
-  "place": "169 km NW of Gorontalo, Indonesia",
-  "time": 1794757274978,
-  "lat": 1.8,
-  "lon": 122.1,
-  "depth": 487,
+  "place": "164 km NW of Gorontalo, Indonesia",
+  "time": 1794757274666,
+  "lat": 1.7,
+  "lon": 122.2,
+  "depth": 484,
   "tsunami": 0,
   "alert": null,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tyf4"
@@ -1508,7 +1520,7 @@
   "lon": 126.1,
   "depth": 35,
   "tsunami": 0,
-  "alert": null,
+  "alert": "green",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud0r"
  },
  {

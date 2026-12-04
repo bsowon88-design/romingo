@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000ufpy",
+  "mag": 5,
+  "place": "Prince Edward Islands region",
+  "time": 1796409030971,
+  "lat": -43.8,
+  "lon": 41.6,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufpy"
+ },
+ {
   "id": "us6000uflx",
   "mag": 5.3,
   "place": "113 km WNW of Lata, Solomon Islands",
@@ -1683,10 +1695,10 @@
   "id": "us7000txm8",
   "mag": 5.1,
   "place": "81 km W of Panguna, Papua New Guinea",
-  "time": 1794418704225,
+  "time": 1794418704060,
   "lat": -6.3,
   "lon": 154.8,
-  "depth": 74,
+  "depth": 73,
   "tsunami": 0,
   "alert": null,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000txm8"

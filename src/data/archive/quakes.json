@@ -1,12 +1,24 @@
 [
  {
+  "id": "us6000ufvn",
+  "mag": 6.1,
+  "place": "southern East Pacific Rise",
+  "time": 1796449775412,
+  "lat": -56.1,
+  "lon": -124.4,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": "green",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufvn"
+ },
+ {
   "id": "us6000ufsm",
   "mag": 6.4,
   "place": "Fiji region",
-  "time": 1796422557478,
-  "lat": -21.9,
+  "time": 1796422557515,
+  "lat": -21.8,
   "lon": -179.6,
-  "depth": 575,
+  "depth": 571,
   "tsunami": 0,
   "alert": "green",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufsm"
@@ -1022,11 +1034,11 @@
  {
   "id": "us6000ucrb",
   "mag": 5.4,
-  "place": "224 km NE of Bitung, Indonesia",
-  "time": 1795334080056,
-  "lat": 3,
-  "lon": 126.4,
-  "depth": 44,
+  "place": "225 km NW of Tobelo, Indonesia",
+  "time": 1795334079757,
+  "lat": 3.1,
+  "lon": 126.5,
+  "depth": 41,
   "tsunami": 0,
   "alert": "green",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ucrb"

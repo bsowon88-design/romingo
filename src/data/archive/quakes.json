@@ -1286,10 +1286,10 @@
  {
   "id": "us7000tz1n",
   "mag": 5.3,
-  "place": "4 km N of Tsunagi, Japan",
-  "time": 1795022543428,
+  "place": "7 km NNW of Tsunagi, Japan",
+  "time": 1795022543486,
   "lat": 32.3,
-  "lon": 130.5,
+  "lon": 130.4,
   "depth": 10,
   "tsunami": 0,
   "alert": null,

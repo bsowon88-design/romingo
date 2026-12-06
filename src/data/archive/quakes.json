@@ -1,5 +1,29 @@
 [
  {
+  "id": "us6000ug4w",
+  "mag": 5,
+  "place": "west of the Galapagos Islands",
+  "time": 1796581884661,
+  "lat": 2.1,
+  "lon": -99.1,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug4w"
+ },
+ {
+  "id": "us6000ug4r",
+  "mag": 5.3,
+  "place": "71 km NW of Baa, Indonesia",
+  "time": 1796578432141,
+  "lat": -10.2,
+  "lon": 122.6,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug4r"
+ },
+ {
   "id": "us6000ug3n",
   "mag": 5.2,
   "place": "249 km ESE of Tadine, New Caledonia",

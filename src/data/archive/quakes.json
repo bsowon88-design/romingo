@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000ug1q",
+  "mag": 5.6,
+  "place": "108 km NNE of Bangkalan, Indonesia",
+  "time": 1796536999431,
+  "lat": -6.1,
+  "lon": 113.1,
+  "depth": 589,
+  "tsunami": 0,
+  "alert": "green",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug1q"
+ },
+ {
   "id": "us6000ufvn",
   "mag": 6.1,
   "place": "southern East Pacific Rise",

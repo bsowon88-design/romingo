@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000ug3n",
+  "mag": 5.2,
+  "place": "249 km ESE of Tadine, New Caledonia",
+  "time": 1796561258883,
+  "lat": -22,
+  "lon": 170.2,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3n"
+ },
+ {
   "id": "us6000ug3j",
   "mag": 5.6,
   "place": "D'Entrecasteaux Islands region",

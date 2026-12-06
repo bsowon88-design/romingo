@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000ug3j",
+  "mag": 5.6,
+  "place": "D'Entrecasteaux Islands region",
+  "time": 1796559693670,
+  "lat": -9.9,
+  "lon": 154.2,
+  "depth": 10,
+  "tsunami": 0,
+  "alert": "green",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3j"
+ },
+ {
   "id": "us6000ug1q",
   "mag": 5.6,
   "place": "108 km NNE of Bangkalan, Indonesia",

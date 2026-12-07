@@ -9,6 +9,26 @@
 
 ---
 
+## ⛔ 12/7 운영 일시 중단 — 자동 작업 전부 끔 · 사이트 점검 화면
+
+**왜**: GitHub 계정 전체 Actions 무료분이 12/7에 바닥남(romingo 12월 $1.58). 트립베리는 운영 보류라 자동 작업을 0으로.
+
+**끈 것 (GitHub Actions, 파일은 그대로 · disable 만)**
+
+| 작업 | 파일 | id |
+|---|---|---|
+| 재난 자료 자동 수집 | collect.yml | 428693194 |
+| 페이스북 자동 게시 | facebook.yml | 431690715 |
+| 인스타그램 자동 게시 | instagram.yml | 431655914 |
+| 스레드 자동 게시 | threads.yml | 431517070 |
+| 검색엔진 알림 IndexNow | indexnow.yml | 433875453 |
+
+- 끄기: `gh api -X PUT repos/bsowon88-design/romingo/actions/workflows/<id>/disable`
+- **다시 켜기**: `gh api -X PUT repos/bsowon88-design/romingo/actions/workflows/<id>/enable` (5개 모두). 화면으로는 https://github.com/bsowon88-design/romingo/actions 에서 작업 고르기 → 오른쪽 위 `Enable workflow`.
+- 스레드 토큰(THREADS_TOKEN)은 실행할 때만 연장되므로, 오래 쉬었다 켜면 60일 기한이 지났을 수 있음 → 새로 만들어 넣기.
+
+**사이트**: `functions/_middleware.js` 가 모든 주소(romingo.pages.dev 포함)에 '점검 중' 화면을 503 + noindex 로 보여 줌. **다시 열 때는 이 파일을 지우고 push**(빌드 1번).
+
 ## 목차
 
 1. [한눈에 보기](#1-한눈에-보기)

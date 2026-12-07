@@ -1,5 +1,17 @@
 [
  {
+  "id": "us6000ug75",
+  "mag": 5,
+  "place": "6 km WNW of Santa Ana Huista, Guatemala",
+  "time": 1796605725021,
+  "lat": 15.7,
+  "lon": -91.9,
+  "depth": 223,
+  "tsunami": 0,
+  "alert": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug75"
+ },
+ {
   "id": "us6000ug4w",
   "mag": 5,
   "place": "west of the Galapagos Islands",
